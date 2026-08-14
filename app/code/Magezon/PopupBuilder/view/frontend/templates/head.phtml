@@ -1,0 +1,42 @@
+<?php
+$handles = $this->getLayout()->getUpdate()->getHandles();
+?>
+<script>window.popupbuilder = {};</script>
+<script>require(['jquery', 'underscore'], function($, _) {
+	var ids = [];
+    $('*[class*="pb-popup-"]').each(function(index, el) {
+        var classes = $(this).attr('class');
+        classes = classes.split(' ');
+        for (var i = 0; i < classes.length; i++) {
+            var popupClass = classes[i];
+            if (popupClass.indexOf('pb-popup-') !== -1) {
+                var id = parseInt(popupClass.replace('pb-popup-', ''));
+                $(this).addClass('pb-popup' + id);
+                ids.push(id);
+            }
+        }
+    });
+	$.ajax({
+        url: '<?= $this->getUrl('popupbuilder/ajax/load') ?>',
+        data: {
+        	ids: ids,
+        	handles: <?= json_encode($handles) ?>
+        },
+        type: 'post',
+        dataType: 'json',
+        success: function(res) {
+        	if (res.status) {
+        		var valid = false;
+	        	_.each(res.list, function(item, id) {
+    				$('body').append(item);
+    				valid = true;
+    				$('.pb-popup' + id).click(function(e) {
+    					e.preventDefault();
+    					$('#popupbuilder-popup-' + id).trigger('showPopup');
+    				});
+	    		});
+	    		if (valid) $('body').trigger('contentUpdated');
+	    	}
+        }
+    });
+})</script>

@@ -1,0 +1,9 @@
+<?php
+$brands   = $this->getBrands();
+$showName = true;
+?>
+<div class="product-brands">
+	<?php foreach ($brands as $k => $_brand) { ?>
+		<a href="<?= $_brand->getUrl() ?>" title="<?= $block->escapeHtml($_brand->getName()) ?>"><?= $block->escapeHtml($_brand->getName()) ?></a><?= isset($brands[$k+1]) ? ', ' : '' ?>
+	<?php } ?>
+</div>

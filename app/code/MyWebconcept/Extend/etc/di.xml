@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Magezon\Blog\Helper\Data" type="MyWebconcept\Extend\Helper\Data"/>
+	<preference for="Magento\Catalog\Helper\Product\Configuration" type="MyWebconcept\Extend\Helper\Product\Configuration"/>
+	<preference for="Magento\Checkout\Block\Onepage\Success" type="MyWebconcept\Extend\Block\Onepage\Success"/>
+</config>

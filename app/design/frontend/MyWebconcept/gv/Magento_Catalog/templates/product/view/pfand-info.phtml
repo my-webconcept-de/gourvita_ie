@@ -1,0 +1,5 @@
+<?php
+/** @var \MyWebconcept\Gourvita\Block\Catalog\Pfand $block */
+if ($amount = $block->getWeee()) {
+    echo '<div class="attribute pfand">' . __("Pfand +%1 (pro Artikel)", $amount) . '</div>';
+}

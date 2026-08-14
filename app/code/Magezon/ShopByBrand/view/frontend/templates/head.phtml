@@ -1,0 +1,30 @@
+<?php
+$dataHelper = $this->helper('\Magezon\ShopByBrand\Helper\Data');
+$mainColor  = $dataHelper->getConfig('general/main_color');
+?>
+<?php if ($mainColor) { ?>
+<style>
+	.shopbybrand-block .block-title,
+	.shopbybrand-block .owl-nav [class*=owl-]:hover,
+	.shopbybrand-block .owl-dots .owl-dot.active span,
+	.shopbybrand-block .owl-dots .owl-dot:hover span,
+	#brand-filter .brand-category li a.selected .cat-close,
+	#brand-filter .brand-items .brand-item-block .brand-item-title strong {
+		background: <?= $mainColor ?>;
+	}
+	.shopbybrand-block ul li.brand-item .brand-item-inner:hover a,
+	.shopbybrand-block a:hover,
+	#brand-filter .brand-items .brand-item-block ul li:hover a,
+	.product-brands ul li:hover a {
+		color: <?= $mainColor ?>;
+	}
+	.shopbybrand-block ul li.brand-item .brand-item-inner:hover,
+	#brand-filter .brand-items .brand-item-block ul li .brand-item-inner.show-logo:hover,
+	.brand-searchform #brand-search:focus {
+		border-color: <?= $mainColor ?>;
+	}
+	#brand-filter .brand-items .brand-item-block .brand-item-title {
+		border-bottom-color: <?= $mainColor ?>;
+	}
+</style>
+<?php } ?>

@@ -1,0 +1,256 @@
+//common additionals
+
+.gv_backgroundcolor_eilles_green {
+  background-color: #579475 !important;
+
+  *  {
+    background-color: #579475 !important;
+
+    *  {
+      background-color: #579475 !important;
+    }
+  }
+}
+
+.gv_textcolor_eilles_green{
+  color: #0e3c25;
+
+  * {
+    color: #0e3c25;
+
+    * {
+      color: #0e3c25;
+
+      * {
+        color: #0e3c25;
+
+      }
+    }
+  }
+}
+
+// Individual less for individual theme changes
+.page-wrapper {
+  .panel.wrapper {
+    background-color: #cba85c !important;
+  }
+
+  .panel.header {
+    div.panel.headpromo {
+      float: left;
+      color: #fff;
+      padding: 12px;
+      font-size: 90%;
+      &>li {
+        display: inline-block;
+        border-right: 1px solid #ffffff;
+        padding-right: 15px;
+        margin-right: 15px;
+        a.about-us {
+          color: #ffffff !important;
+        }
+      }
+    }
+    div.header_right {
+      float: right !important;
+    }
+    ul.header.links {
+      float:right !important;
+      li.authorization-link {
+        border-left: none;
+      }
+
+      li > a,
+      li > a:visited,
+      li span,
+      li span:visited,
+      li:after {
+        color: #ffffff !important;
+      }
+
+      li > a:hover {
+        color: #000000 !important;
+      }
+
+      .authorization-link {
+        border-left: 1px solid #fff;
+        margin-left: 15px;
+        padding-left: 15px;
+      }
+    }
+    ul.header.links.custom {
+      float: none !important;
+      vertical-align: 5px;
+      .social-icon-link {
+        float:right !important;
+        padding: 3px 0px;
+
+        img {
+          width: 15px;
+        }
+      }
+    }
+  }
+}
+.navigation {font-size: 16px;}
+.navigation .level0 .submenu a {text-decoration: none;}
+.navigation .megamenu a:hover {text-shadow: none !important;}
+
+@media screen and (min-width: 768px){
+body:not(.mobile-nav) .nav-sections .navigation ul li.level0 ul.level0.submenu.fullwidth.ui-corner-all {background-color: #f2f2f2 !important;}
+	.navigation .megamenu.level-top-fullwidth .level0.fullwidth .fullwidth-wrapper {background-color: #f2f2f2 !important; box-shadow: none !important;}
+	body:not(.mobile-nav) .nav-sections .navigation ul li.level0:hover > a {background-color: #f2f2f2 !important;}
+	.navigation .megamenu.level0.active>.level-top.ui-corner-all {color: #cca85c !important;}
+	.theme-pearl.product-page-v1 .product-info-main {margin-top: 0px !important;}
+	.navigation .level0.parent > .level-top {padding-right: 20px !important; padding-left: 20px !important;}
+	.page-header-v4 .page-header .panel.header {padding-top: 0px !important;padding-bottom: 0px !important;}
+}
+.page-wrapper .page-header .header.content .action.nav-toggle {
+	&:before,
+	&:hover:before {
+		color:#CCA85C !important
+	}
+}
+.myslider button {background-color:#ffffff !important; border:0px !important;}
+
+/* Checkout */
+body.checkout-index-index {
+  .header.content {
+    .logo {
+      display: block;
+    }
+  }
+}
+
+
+/* catalog */
+.products-grid .product-item {
+	.price-container span {
+		font-family: 'Poppins', sans-serif;
+	}
+}
+
+
+/* product detail fontdefinitions */
+.catalog-product-view .product-info-main .price-box .price-container,
+.catalog-product-view .product-info-main .price-box .price-container .price,
+.gv_font_pricing_itemdetail,
+.gv_font_pricing_itemdetail *,
+.gv_font_pricing_itemdetail * * {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 36px !important;
+  color: #232323 !important;
+  font-weight: 700 !important;
+  text-transform: lowercase !important;
+  text-decoration: none !important;
+  letter-spacing: -0.5pt;
+}
+.catalog-product-view .product-info-main .info-essentials .info-essentials-inner {background-color: #F2F2F2 !important;}
+.theme-pearl.catalog-product-view .product.info.detailed>.items>.item {background-color: #f2f2f2 !important;}
+.catalog-product-view .product.info.detailed-wrapper .product.info.detailed .product.data.items .data.item.title.active a {background-color: #f2f2f2 !important;}
+
+
+/* home page */
+.nosa {
+  .product-item-info {
+    &:hover {
+      box-shadow: none !important;
+    }
+  }
+  .mgz-carousel.owl-carousel {
+    .owl-stage-outer {
+      padding-bottom: 0;
+    }
+  }
+}
+
+/* Blog */
+.blog-post-list {
+	.blog-post-listing {
+		.blog-post-box {
+			.blog-post-box-inner {
+				.blog-post-more-link {
+					color: #CCA85C !important;
+				}
+			}
+		}
+	}
+}
+.sidebar {
+	.blog-block {
+		&.blog-categories,
+		&.blog-archives {
+			.block-block-content {
+				ul {
+					li {
+						a {
+							text-decoration: none;
+							color: #CCA85C !important;
+							font-weight: 600;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@media screen and (min-width: 768px) {
+    .theme-pearl.store-view-eilles_de .breadcrumbs,
+    .theme-pearl.store-view-eilles_de .page-wrapper .breadcrumbs,
+    .theme-pearl.store-view-eilles_de.page-products .breadcrumbs {
+        max-width: 1500px !important;
+    }
+}
+
+.nav-sections .navigation ul li.level0 > a {
+	color: #646464 !important;
+	&:hover {
+		color: #c5c5c5 !important;
+	}
+}
+
+.nav-sections .navigation ul li.level1 > a {
+	color: #646464 !important;
+
+	&:hover {
+		color: #c5c5c5 !important;
+	}
+}
+@media screen and (max-width: 767px) {
+.page-wrapper .page-header {
+    margin-bottom: 20px !important;
+}
+}
+body:not(.mobile-nav) .nav-sections .navigation ul li.parent>a span:nth-child(2), body:not(.mobile-nav) .nav-sections .navigation ul li:not(.parent)>a span:first-child {
+    font-size: 16px !important;
+    letter-spacing: 1.5px;
+}
+//Linie hinter Überschrift
+@media screen and (min-width: 768px) {
+	#maincontent > .page-title-wrapper > h1.page-title#page-title-heading {
+		overflow: hidden;
+		position: relative;
+		display: block !important;
+
+		&:before {
+			content: "";
+			position: absolute;
+			width: 10000px;
+			top: 50%;
+			left: 0;
+			border-bottom: 1px solid #656565;
+		}
+		span {
+			background-color: #fff;
+			position: relative;
+			padding: 10px;
+		}
+	}
+}
+//Überschirft in den kategorien immer Mittig
+#maincontent > .page-title-wrapper > h1.page-title#page-title-heading {text-align: center;}
+.catalog-product-view .product-info-main .productfeatures {margin-top:0px !important;}
+.page-wrapper .page-header a {color: #fff !important;font-size: 13px;}
+.page-wrapper .page-header .link.authorization-link {color: #fff !important;font-size: 13px;}
+.firecheckout .panel.wrapper .panel.headpromo {display:none !important;}

@@ -1,0 +1,28 @@
+<?php
+    /** @var \GEnt\Gourvita\Block\Catalog\Icons $block */
+    $zubereitung = $block->getCoffeeAttribute('kaffeezubereitung');
+    $coffeeAttributes = [];
+    if ($scaleAttributes = $block->getScaleAttributes()) {
+        foreach ($scaleAttributes as $scaleAttribute) {
+            if ($coffeeAttribute = $block->getCoffeeAttribute($scaleAttribute))
+            {
+                $coffeeAttributes[] = '<div class="scale"><div class="scale-label">'.$block->getLabel($scaleAttribute).'</div><div class="scale-value">'.$coffeeAttribute.'</div></div>';
+            }
+        }
+    }
+?>
+
+<?php if ($zubereitung OR $coffeeAttributes): ?>
+    <div style="background-color: #ffffff;">&nbsp;</div>
+    <div class="attribute-icons">
+        <?php if ($zubereitung): ?>
+            <div class="icons"><?= $zubereitung ?></div>
+        <?php endif; ?>
+
+        <?php if ($coffeeAttributes): ?>
+            <div class="attribute-scale"><?= implode('', $coffeeAttributes) ?></div>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+
+

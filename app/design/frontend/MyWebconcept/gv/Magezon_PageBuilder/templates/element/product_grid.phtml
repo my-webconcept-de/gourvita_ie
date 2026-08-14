@@ -1,0 +1,115 @@
+<?php
+use Magento\Framework\App\Action\Action;
+
+$coreHelper           = $this->helper('\Magezon\Core\Helper\Data');
+$compareHelper        = $this->helper('Magento\Catalog\Helper\Product\Compare');
+$element              = $this->getElement();
+$title                = $coreHelper->filter($element->getData('title'));
+$titleAlign           = $element->getData('title_align');
+$titleTag             = $element->getData('title_tag') ? $element->getData('title_tag') : 'h2';
+$description          = $coreHelper->filter($element->getData('description'));
+$showLine             = $element->getData('show_line');
+$linePosition         = $element->getData('line_position');
+$items                = $this->getItems();
+$imageId              = 'category_page_grid';
+$templateType         = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+$showImage            = $element->getData('product_image');
+$showName             = $element->getData('product_name');
+$showPrice            = $element->getData('product_price');
+$showShortDescription = $element->getData('product_shortdescription');
+$showWishlist         = $element->getData('product_wishlist');
+$showCompare          = $element->getData('product_compare');
+$showCart             = $element->getData('product_addtocart');
+$showReview           = $element->getData('product_review');
+$swatches             = $element->getData('product_swatches');
+$displayStyle         = $element->getData('display_style');
+$options['item_xl']   = $options['item_lg'] = $options['item_md'] = $options['item_sm'] = $options['item_xs'] = 1;
+$options['dots'] = $element->getData('owl_dots') ? true : false;
+$options['lazyLoad'] = true;
+$lazyLoad = true;
+$itemXl = $element->getData('item_xl');
+$itemLg = $element->getData('item_lg');
+$itemMd = $element->getData('item_md');
+$itemSm = $element->getData('item_sm');
+$itemXs = $element->getData('item_xs');
+$xl = $this->getResponsiveClass($itemXl);
+$lg = $this->getResponsiveClass($itemLg);
+$md = $this->getResponsiveClass($itemMd);
+$sm = $this->getResponsiveClass($itemSm);
+$xs = $this->getResponsiveClass($itemXs);
+?>
+<div class="mgz-block">
+	<?php if ($title || $description) { ?>
+	<div class="mgz-block-heading mgz-block-heading-align-<?= $titleAlign ?><?= $showLine ? ' mgz-block-heading-line' : '' ?> mgz-block-heading-line-position-<?= $linePosition ?>">
+		<?php if ($title) { ?>
+			<<?= $titleTag ?> class="title"><?= $title ?></<?= $titleTag ?>>
+		<?php } ?>
+		<?php if ($description) { ?>
+			<div class="info"><?= $description ?></div>
+		<?php } ?>
+	</div>
+	<?php } ?>
+	<div class="mgz-block-content">
+		<div class="mgz-grid mgz-grid-col-xl-<?= $itemXl ?> mgz-grid-col-lg-<?= $itemLg ?> mgz-grid-col-md-<?= $itemMd ?> mgz-grid-col-sm-<?= $itemSm ?> mgz-grid-col-xs-<?= $itemXs ?> mgz-product-items <?= $displayStyle=='pagination' ? 'mgz-carousel owl-carousel' : '' ?>"
+			 <?php if ($displayStyle=='pagination') { ?>data-mage-init='{"Magezon_Builder/js/carousel":<?= json_encode($options) ?>}'<?php } ?>
+			>
+			<?php foreach ($items as $_items) { ?>
+				<div class="mgz-grid-page">
+				<?php foreach ($_items as $_product) { ?>
+					<div class="item product product-item mgz-grid-item mgz-col-xl-<?= $xl ?> mgz-col-lg-<?= $lg ?> mgz-col-md-<?= $md ?> mgz-col-sm-<?= $sm ?> mgz-col-xs-<?= $xs ?>">
+						<div class="product-item-info">
+							<?php if ($showImage) { ?>
+							<?php $productImage = $block->getImage($_product, $imageId); ?>
+		                    <a href="<?= $_product->getProductUrl() ?>" class="product photo product-item-photo" tabindex="-1">
+		                    	<?php
+		                    	$imgHtml = $productImage->toHtml();
+		                    	if ($displayStyle == 'pagination' && $lazyLoad) $imgHtml = $coreHelper->filterCarouselLazyImage($imgHtml);
+		                    	?>
+		                        <?= $imgHtml ?>
+		                    </a>
+							<?php } ?>
+							<div class="product details product-item-details">
+								<?php if ($showName) { ?>
+                                    <strong class="product-item-name">
+                                        <a title="<?= $block->escapeHtml(strip_tags($_product->getName())) ?>"
+                                           href="<?= $block->getProductUrl($_product) ?>"
+                                           class="product-item-link">
+                                            <?= $_product->getName() ?>
+                                        </a>
+                                    </strong>
+								<?php } ?>
+
+								<?= $showPrice ? $block->getProductPrice($_product) : '' ?>
+
+								<?= $swatches ? $this->getSwatchesHtml($_product) : '' ?>
+
+								<?= ($templateType && $showReview) ? $block->getReviewsSummaryHtml($_product, $templateType) : '' ?>
+
+								<?php if ($showShortDescription) { ?>
+									<div class="product-item-shortdescription"><?= $coreHelper->filter($_product->getShortDescription()) ?></div>
+								<?php } ?>
+
+								<?php if ($showWishlist || $showCompare || $showCart) { ?>
+									<div class="product-item-actions">
+										<?php if ($showCart) { ?>
+											<div class="actions-primary">
+												<?php if (!$_product->isSaleable()) { ?>
+													<?php if ($_product->getIsSalable()) { ?>
+														<div class="stock available"><span><?= __('In stock') ?></span></div>
+													<?php } else { ?>
+														<div class="stock unavailable"><span><?= __('Out of stock') ?></span></div>
+													<?php } ?>
+												<?php } ?>
+											</div>
+										<?php } ?>
+									</div>
+								<?php } ?>
+							</div>
+						</div>
+					</div>
+				<?php } ?>
+				</div>
+			<?php } ?>
+		</div>
+	</div>
+</div>

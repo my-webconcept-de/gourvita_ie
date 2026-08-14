@@ -1,0 +1,249 @@
+# =========================================================
+# Magento 2 – .gitignore (projektfertig)
+# =========================================================
+# Ziel: Quellcode, Konfiguration im Code und Lock-Dateien versionieren.
+#       Build-/Cache-/Server-/Benutzer-Artefakte, Secrets & Medien ignorieren.
+#
+# Am Ende: ROOT-Whitelist (/* + !…) – im Projektroot nur explizit erlaubte
+# Dateien/Ordner. vendor/ bleibt ignoriert (kein !/vendor/).
+#
+# Wichtig:
+# - app/etc/config.php       -> VERSIONIEREN
+# - app/etc/env.php          -> NICHT versionieren (Secrets!)
+# - composer.json / lock     -> VERSIONIEREN (Lock immer einchecken)
+# - pub/static, var, generated -> Immer ignorieren (werden erzeugt)
+# - pub/media                -> in der Regel ignorieren (Uploads)
+# =========================================================
+
+############################
+# OS / Editor / IDE
+############################
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+*.iml
+*.swp
+*.swo
+
+############################
+# Benutzer-/Server-Umgebung
+############################
+.bash_history
+.bashrc
+.profile
+.user.ini
+.ftpquota
+.php-ini
+.php-version
+.ssh/
+.subversion/
+.composer/
+.config/
+
+############################
+# Composer & Auth
+############################
+/vendor/
+composer.phar
+auth.json
+auth.json.gvm
+auth.json.sample
+# composer.json & composer.lock -> werden versioniert!
+
+############################
+# Environment & Secrets
+############################
+app/etc/env.php
+/.env
+/.env.*
+!.env.example
+!.env.dist
+!.env.docker.example
+
+############################
+# Logs / Reports / Temp
+############################
+*.log
+error_log
+tmp/
+var/*
+!var/.htaccess
+var/cache/
+var/page_cache/
+var/session/
+var/view_preprocessed/
+var/report/
+var/tmp/
+var/composer_home/
+
+############################
+# Generated Code & Metadata
+############################
+generated/*
+!generated/.htaccess
+
+############################
+# Static Content (Deployment)
+############################
+pub/static/*
+!pub/static/.htaccess
+# Optional erlauben (nur falls bewusst genutzt):
+# !pub/static/.well-known/
+
+# Preprocessed static view files
+var/view_preprocessed/*
+!var/view_preprocessed/.htaccess
+
+############################
+# Medien (Uploads)
+############################
+pub/media/*
+!pub/media/.htaccess
+# Falls ihr bestimmte, feste Assets versionieren wollt:
+# !pub/media/wysiwyg/
+# !pub/media/attribute/
+# !pub/media/custom/
+
+############################
+# Webserver/Hoster-Dateien
+############################
+.htaccess.bkp
+.htaccess.orig
+.htaccess.m245-p5
+# Root-.htaccess meist versionieren:
+# (entferne die nächste Zeile, wenn du .htaccess NICHT versionieren willst)
+# .htaccess
+
+# Fehlerseiten/Hoster-spezifisch – nur versionieren, wenn bewusst gewünscht
+400.shtml
+401.shtml
+403.shtml
+404.shtml
+413.shtml
+500.shtml
+cp_errordocument.shtml
+
+# ACME/Ownership – normalerweise nicht im Repo
+.well-known/
+
+############################
+# Diagnose-/Admin-Helfer (Sicherheitsrisiko)
+############################
+info.php
+mysqltuner.pl
+
+############################
+# Patches / Backups / Sonstiges
+############################
+*.bkp
+*.orig
+*.patch
+!m2-hotfixes/**
+diff.text
+patches.txt
+vulnerabilities.csv
+composer.json.orig
+
+# Eigene Hotfix-Ordner (falls ihr sie NICHT bewusst versioniert)
+# m2-hotfixes/  # Jetzt versioniert - alle Dateien werden versioniert
+
+# Beispiel-/Sample-Konfigs aus Core dürfen idR versioniert bleiben:
+# Grunt/NGINX/Package Samples -> wenn nicht genutzt, können sie im Repo bleiben
+# Gruntfile.js.sample
+# grunt-config.json.sample
+# nginx.conf.sample
+# package.json.sample
+
+############################
+# PHPUnit / Tools
+############################
+/phpunit.xml
+# /phpunit.xml.dist bleibt versioniert
+
+############################
+# Node/Frontend
+############################
+node_modules/
+npm-debug.log*
+yarn-error.log*
+# yarn.lock -> projektabhängig; häufig versionieren. Standard: NICHT ignorieren
+
+############################
+# Projekt-spezifische Dateien (optional anpassen)
+############################
+# Code-Style (nur ignorieren, wenn ihr CS-Fixer nicht projektspezifisch nutzt)
+.php_cs.dist
+# .php-cs-fixer.dist.php -> Root-Whitelist versioniert (siehe Ende)
+
+# Markdown Dokumentation (Anleitungen, Notizen)
+*.md
+!README.md
+!CHANGELOG.md
+!CONTRIBUTING.md
+!LICENSE.md
+!SECURITY.md
+!deploy/**/*.md
+
+# Sonstige Skripte – nur ignorieren, wenn server-/geheimnis-spezifisch
+# cf.sh
+# sdc.sh
+# su.sh
+# schutz
+
+############################
+# Docker (lokale Entwicklung)
+############################
+.env.docker
+docker-compose.override.yml
+.docker/
+docker-compose.yml
+bin/docker-*
+app/etc/env.php.docker
+.env.docker.example
+docker-compose.override.yml.sample
+bin/fix-perms.sh
+*.sql.zip
+*.sql
+
+############################
+# ROOT: nur explizit erlaubte Einträge (Whitelist)
+# Steht am Ende: zuerst alles unter / ignorieren, dann Pfade wieder erlauben.
+# Hinweis: /* trifft keine versteckten Dateien (.) – die sind separat geregelt.
+############################
+/*
+!/.github/
+!/app/
+!/bin/
+!/deploy/
+!/dev/
+!/generated/
+!/lib/
+!/m2-hotfixes/
+!/phpserver/
+!/pub/
+!/setup/
+!/var/
+# vendor/ absichtlich NICHT erlauben – weiter durch /vendor/ bzw. /* ignoriert
+!/.editorconfig
+!/.gitignore
+!/redeploy.txt
+!/.htaccess
+!/.htaccess.sample
+!/.magebox.yaml
+!/.php-cs-fixer.dist.php
+!/CHANGELOG.md
+!/COPYING.txt
+!/Gruntfile.js.sample
+!/LICENSE.txt
+!/LICENSE_AFL.txt
+!/SECURITY.md
+!/grunt-config.json.sample
+!/nginx.conf.sample
+!/package.json.sample
+!/auth.json.sample
+!/composer.json
+!/composer.lock
+!/m2-deploy-staging.sh
+!/m2-deploy-production.sh

@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+  <table name="eav_attribute" resource="default">
+    <column xsi:type="boolean" name="fme_email" nullable="true" comment="Add checkout order attribute to Email"/>
+    <column xsi:type="text" name="fme_country" nullable="true" comment="Dependent country"/>
+    <column xsi:type="boolean" name="fme_pdf" nullable="true" comment="Add checkout order attribute to PDF"/>
+    <column xsi:type="varchar" name="fme_extensions" nullable="true" length="255" default="" comment="Allowed file extensions"/>
+    <column xsi:type="varchar" name="fme_max_size" nullable="true" length="255" default="" comment="Allowed file max size"/>
+    <column xsi:type="boolean" name="fme_dependable" nullable="true" comment="Is Dependable"/>
+    <column xsi:type="varchar" name="fme_dpath" nullable="true" length="255" default="" comment="Dependency Path"/>
+    <column xsi:type="varchar" name="fme_dcode" nullable="true" length="255" default="" comment="Dependency Code"/>
+    <column xsi:type="int" name="fme_did" padding="11" unsigned="false" nullable="true" identity="false" default="0" comment="Dependable id"/>
+    <column xsi:type="varchar" name="fme_dvalue" nullable="true" length="255" default="" comment="Dependency Value"/>
+  </table>
+  <table name="quote" resource="default">
+    <column xsi:type="text" name="coaf" nullable="true" comment="Add checkout order attribute to quote"/>
+  </table>
+  <table name="sales_order" resource="default">
+    <column xsi:type="text" name="coaf" nullable="true" comment="Add checkout order attribute to order"/>
+  </table>
+  <table name="fme_checkoutorderattributesfields_stores" resource="default" engine="innodb" comment="Assigned stores">
+    <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="true" comment="Store ID"/>
+    <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Store ID"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="attribute_id"/>
+      <column name="store_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_STORES_ATTR_ID_EAV_ATTR_ATTR_ID" table="fme_checkoutorderattributesfields_stores" column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+    <index referenceId="FME_CHECKOUTORDERATTRIBUTESFIELDS_STORES_ATTRIBUTE_ID" indexType="btree">
+      <column name="attribute_id"/>
+    </index>
+  </table>
+  <table name="fme_checkoutorderattributesfields_customer_group" resource="default" engine="innodb" comment="Assigned Customers Group">
+    <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="true" comment="Attribute Id"/>
+    <column xsi:type="int" name="group_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Customer Group ID"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="attribute_id"/>
+      <column name="group_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_CSTR_GROUP_ATTR_ID_EAV_ATTR_ATTR_ID" table="fme_checkoutorderattributesfields_customer_group" column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+    <index referenceId="FME_CHECKOUTORDERATTRIBUTESFIELDS_CUSTOMER_GROUP_ATTRIBUTE_ID" indexType="btree">
+      <column name="attribute_id"/>
+    </index>
+  </table>
+  <table name="fme_checkoutorderattributesfields_orders" resource="default" engine="innodb" comment="Attribute Values for orders">
+    <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Record Id"/>
+    <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Order Id"/>
+    <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Attribute Id"/>
+    <column xsi:type="smallint" name="fme_email" padding="5" unsigned="true" nullable="false" identity="false" comment="Include in emails"/>
+    <column xsi:type="smallint" name="fme_pdf" padding="5" unsigned="true" nullable="false" identity="false" comment="Include in pdf"/>
+    <column xsi:type="varchar" name="attribute_code" nullable="false" length="255" comment="Attribute Code"/>
+    <column xsi:type="varchar" name="admin_label" nullable="false" length="255" comment="Attribute Admin Label"/>
+    <column xsi:type="varchar" name="label" nullable="false" length="255" comment="Attribute Label"/>
+    <column xsi:type="text" name="value" nullable="true" comment="Attribute Value"/>
+    <column xsi:type="text" name="value_id" nullable="true" comment="Attribute Value ids"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="entity_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_ORDERS_ORDER_ID_SALES_ORDER_ENTT_ID" table="fme_checkoutorderattributesfields_orders" column="order_id" referenceTable="sales_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+    <index referenceId="FME_CHECKOUTORDERATTRIBUTESFIELDS_ORDERS_ORDER_ID" indexType="btree">
+      <column name="order_id"/>
+    </index>
+  </table>
+  <table name="fme_checkoutorderattributesfields_product" resource="default" engine="innodb" comment="Assigned Customers Group">
+    <column xsi:type="int" name="product_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Attribute Id"/>
+    <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Attribute Id"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="product_id"/>
+      <column name="attribute_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_PRD_PRD_ID_CAT_PRD_ENTT_ENTT_ID" table="fme_checkoutorderattributesfields_product" column="product_id" referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_PRD_ATTR_ID_EAV_ATTR_ATTR_ID" table="fme_checkoutorderattributesfields_product" column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+  </table>
+  <table name="fme_checkoutorderattributesfields_category" resource="default" engine="innodb" comment="Assigned Customers Group">
+    <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Attribute Id"/>
+    <column xsi:type="smallint" name="attribute_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Attribute Id"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="category_id"/>
+      <column name="attribute_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_CTGR_CTGR_ID_CAT_CTGR_ENTT_ENTT_ID" table="fme_checkoutorderattributesfields_category" column="category_id" referenceTable="catalog_category_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+    <constraint xsi:type="foreign" referenceId="FME_CHKTORDERATTRSFIELDS_CTGR_ATTR_ID_EAV_ATTR_ATTR_ID" table="fme_checkoutorderattributesfields_category" column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+  </table>
+</schema>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+        <referenceContainer name="top.container">
+            <container name="top.cmsblock" htmlTag="div" htmlClass="cmsblock">
+                <block class="MyWebconcept\Gourvita\Block\CustomHeader" name="top.cmsblock.block"
+                       template="WeltPixel_CustomHeader::cmsblock.phtml"/>
+            </container>
+        </referenceContainer>
+        <referenceContainer name="header.right">
+            <block class="GEnt\Customer\Block\Account\Link" name="my-account-link-right" template="GEnt_Customer::customer/link/my-account.phtml">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">My Account</argument>
+                    <argument name="sortOrder" xsi:type="number">110</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Customer\Block\Account\AuthorizationLink" name="authorization-link-login-right" template="Magento_Customer::account/link/authorization.phtml"/>
+        </referenceContainer>
+    <body>
+        <referenceBlock name="blog.link" remove="true"/>
+        <referenceBlock name="store.settings" remove="true"/>
+    </body>
+</page>

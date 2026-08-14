@@ -1,0 +1,63 @@
+.lib-font-face(@family-name, @font-path, @font-weight: normal, @font-style: normal, @font-display: swap) {
+	@font-face {
+		font-family: @family-name;
+		src: url('@{font-path}.woff2') format('woff2'), url('@{font-path}.woff') format('woff'), url('@{font-path}.ttf') format('truetype'), url('@{font-path}.svg#@{family-name}') format('svg'), url('@{font-path}.eot?#iefix') format('embedded-opentype');
+		font-weight: @font-weight;
+		font-style: @font-style;
+		font-display: swap;
+	}
+}
+
+.lib-font-face(
+	@family-name: 'Poppins',
+	@font-path: '@{baseDir}fonts/poppins-v20-latin-ext_latin-regular',
+	@font-weight: 400
+);
+.lib-font-face(
+	@family-name: 'Poppins',
+	@font-path: '@{baseDir}fonts/poppins-v20-latin-ext_latin-500',
+	@font-weight: 500
+);
+.lib-font-face(
+	@family-name: 'Poppins',
+	@font-path: '@{baseDir}fonts/poppins-v20-latin-ext_latin-700',
+	@font-weight: 700
+);
+.lib-font-face(
+	@family-name: 'Poppins',
+	@font-path: '@{baseDir}fonts/poppins-v20-latin-ext_latin-800',
+	@font-weight: 800
+);
+
+.lib-font-face(
+	@family-name: 'Montserrat',
+	@font-path: '@{baseDir}fonts/montserrat-v25-latin-ext_latin-regular',
+	@font-weight: 400
+);
+.lib-font-face(
+	@family-name: 'Montserrat',
+	@font-path: '@{baseDir}fonts/montserrat-v25-latin-ext_latin-700',
+	@font-weight: 700
+);
+.lib-font-face(
+	@family-name: 'Montserrat',
+	@font-path: '@{baseDir}fonts/montserrat-v25-latin-ext_latin-800',
+	@font-weight: 800
+);
+
+.lib-font-face(
+	@family-name: 'Noto Sans',
+	@font-path: '@{baseDir}fonts/noto-sans-v27-latin-ext_latin-regular',
+	@font-weight: 400
+);
+.lib-font-face(
+	@family-name: 'Noto Sans',
+	@font-path: '@{baseDir}fonts/noto-sans-v27-latin-ext_latin-900',
+	@font-weight: 900
+);
+
+.lib-font-face(
+	@family-name: 'Abril Fatface',
+	@font-path: '@{baseDir}fonts/abril-fatface-v19-latin-regular',
+	@font-weight: 400
+);

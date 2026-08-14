@@ -1,0 +1,83 @@
+<?php
+    /** @var \GEnt\Gourvita\Block\Catalog\Specialoffer $block */
+?>
+<?php if ($block->getPlusproduct()): ?>
+    <div class="specialoffer">
+        <div class="bundle b2">
+            <div class="pictures">
+                <img src="<?= $block->getProductImageUrl() ?>" class="left" alt="" />
+                <div class="center plus">+</div>
+                <a href="<?= $block->getPlusproduct()->getProductUrl() ?>" class="right"><img src="<?= $block->getPlusproductImageUrl() ?>" alt="" /></a>
+            </div>
+            <div class="teaser">
+                <?= $block->getBundleTeaser() ?>
+                <form action="<?= $block->escapeUrl($block->getSubmitUrl($block->getProduct())) ?>" method="post" id="bundle_addtocart_form" novalidate="novalidate">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <input type="hidden" name="product" value="<?= $block->getProduct()->getId() ?>">
+                    <input type="hidden" name="item" value="<?= $block->getProduct()->getId() ?>">
+                    <input type="hidden" name="plusproduct" value="<?= $block->getPlusproduct()->getId() ?>">
+                    <input type="hidden" name="qty" value="1">
+                    <input type="hidden" name="type" value="bundle">
+                    <button type="submit" title="<?= __('Add to Cart') ?>" class="action primary tocart" id="bundle-addtocart">
+                        <span><?= __('Add to Cart') ?></span>
+                    </button>
+                </form>
+            </div>
+            <div class="description">
+                <?= $block->getProductDescription() ?><br />
+                <?= $block->getPlusproductDescription() ?>
+            </div>
+        </div>
+
+        <div class="bundle b4">
+            <?php $setProductDescription = $block->getSetProductDescription() ?>
+            <div class="">
+                <div class="pictures">
+                    <?= $block->getSetProductImages() ?>
+                </div>
+            </div>
+            <div class="teaser">
+                <?= $block->getSetTeaser() ?>
+                <form action="<?= $block->escapeUrl($block->getSubmitUrl($block->getSetProduct())) ?>" method="post" id="set_addtocart_form" novalidate="novalidate">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <input type="hidden" name="product" value="<?= $block->getSetProduct()->getId() ?>">
+                    <input type="hidden" name="item" value="<?= $block->getSetProduct()->getId() ?>">
+                    <input type="hidden" name="qty" value="<?= $block->getSetProductQuantity() ?>">
+                    <input type="hidden" name="type" value="<?= $block->getSetProductType() ?>">
+                    <button type="submit" title="<?= __('Add to Cart') ?>" class="action primary tocart" id="set-addtocart">
+                        <span><?= __('Add to Cart') ?></span>
+                    </button>
+                </form>
+                <div class="description">
+                    <?= $setProductDescription ?>
+                </div>
+            </div>
+            <div class="description">
+                <?= $setProductDescription ?>
+            </div>
+        </div>
+    </div>
+    <script>
+        require([
+            'jquery',
+            'mage/mage',
+            'Magento_Catalog/product/view/validation',
+            'Magento_Catalog/js/catalog-add-to-cart'
+        ], function ($) {
+            'use strict';
+
+            $('#set_addtocart_form, #bundle_addtocart_form').mage('validation', {
+                radioCheckboxClosest: '.nested',
+                submitHandler: function (form) {
+                    var widget = $(form).catalogAddToCart({
+                        bindSubmit: true
+                    });
+
+                    widget.catalogAddToCart('submitForm', $(form));
+
+                    return false;
+                }
+            });
+        });
+    </script>
+<?php endif; ?>

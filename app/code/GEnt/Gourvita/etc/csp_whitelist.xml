@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="matomo" type="host">analytics.gourvita.com</value>
+                <value id="recaptcha" type="host">www.gstatic.com</value>
+                <value id="pay1" type="host">secure.pay1.de</value>
+                <value id="ratepay" type="host">*.ratepay.com</value>
+                <value id="dwin1" type="host">www.dwin1.com</value>
+                <value id="usemax" type="host">www.usemaxserver.de</value>
+                <value id="tm" type="host">*.ad-srv.net</value>
+                <value id="doubleclick" type="host">*.doubleclick.net</value>
+                <value id="facebook" type="host">connect.facebook.net</value>
+                <value id="pinterest" type="host">*.pinimg.com</value>
+                <value id="trustedshops" type="host">widgets.trustedshops.com</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="matomo" type="host">analytics.gourvita.com</value>
+                <value id="ratepay" type="host">*.ratepay.com</value>
+                <value id="pinterest" type="host">*.pinterest.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="tm" type="host">*.ad-srv.net</value>
+                <value id="usemax" type="host">www.usemaxserver.de</value>
+                <value id="red" type="host">*.redintelligence.net</value>
+                <value id="ratepay" type="host">www.jsctool.com</value>
+                <value id="pinterest1" type="host">www.pinterest.com</value>
+                <value id="pinterest2" type="host">www.pinterest.de</value>
+                <value id="facebook" type="host">www.facebook.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="google1" type="host">www.google.com</value>
+                <value id="google2" type="host">www.google.de</value>
+                <value id="facebook" type="host">*.facebook.com</value>
+                <value id="pinterest" type="host">*.pinterest.com</value>
+                <value id="usemax" type="host">www.usemaxserver.de</value>
+                <value id="dwin1" type="host">*.awin1.com</value>
+                <value id="googleadservice" type="host">*.googleadservices.com</value>
+                <value id="doubleclick" type="host">*.doubleclick.net</value>
+                <value id="trustedshops" type="host">widgets.trustedshops.com</value>
+            </values>
+        </policy>
+        <policy id="form-action">
+            <values>
+                <value id="paypal" type="host">www.paypal.com</value>
+                <value id="facebook" type="host">www.facebook.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

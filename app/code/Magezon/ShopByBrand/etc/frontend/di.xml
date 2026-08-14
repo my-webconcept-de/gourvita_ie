@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<type name="Magento\Framework\App\RouterList">
+		<arguments>
+			<argument name="routerList" xsi:type="array">
+				<item name="shopbybrand" xsi:type="array">
+					<item name="class" xsi:type="string">Magezon\ShopByBrand\Controller\Router</item>
+					<item name="disable" xsi:type="boolean">false</item>
+					<item name="sortOrder" xsi:type="string">0</item>
+				</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Magento\Theme\Block\Html\Topmenu">
+		<plugin name="shopbybrandTopmenu" type="Magezon\ShopByBrand\Plugin\Block\TopMenu"/>
+	</type>
+	<type name="\Magento\Catalog\Model\Layer\FilterList">
+		<plugin name="brandFilter" type="\Magezon\ShopByBrand\Plugin\Model\Layer\FilterList"/>
+	</type>
+	<virtualType name="Magezon\ShopByBrand\Block\Navigation\Brand" type="Magento\LayeredNavigation\Block\Navigation">
+		<arguments>
+			<argument name="filterList" xsi:type="object">brandFilterList</argument>
+		</arguments>
+	</virtualType>
+	<type name="Magento\CatalogSearch\Model\Adapter\Aggregation\Checker\Query\CatalogView">
+		<plugin name="shopbybrandTopmenu" type="Magezon\ShopByBrand\Plugin\Model\Adapter\Aggregation\Checker\Query\CatalogView"/>
+	</type>
+
+	<!-- LOAD BRAND LOGO -->
+	<type name="Magento\Catalog\Block\Product\ListProduct">
+		<plugin name="loadBrandLogo" type="Magezon\ShopByBrand\Plugin\Block\Category\ListProduct"/>
+	</type>
+	<type name="Magento\Catalog\Block\Product\ProductList\Related">
+		<plugin name="loadBrandLogo" type="Magezon\ShopByBrand\Plugin\Block\ProductList\Related"/>
+	</type>
+	<type name="Magento\Catalog\Block\Product\ProductList\Upsell">
+		<plugin name="loadBrandLogo" type="Magezon\ShopByBrand\Plugin\Block\ProductList\Upsell"/>
+	</type>
+	<type name="Magento\Checkout\Block\Cart\Crosssell">
+		<plugin name="loadBrandLogo" type="Magezon\ShopByBrand\Plugin\Block\ProductList\Crosssell"/>
+	</type>
+	<type name="Magento\CatalogWidget\Block\Product\ProductsList">
+		<plugin name="loadBrandLogo" type="Magezon\ShopByBrand\Plugin\Block\ProductList\CatalogWidget"/>
+	</type>
+	<type name="Magento\Framework\Pricing\Render">
+        <plugin name="loadBrandLogo" type="Magezon\ShopByBrand\Plugin\Pricing\Render" />
+    </type>
+
+    <preference for="Magento\Catalog\Model\Layer\ContextInterface" type="Magento\Catalog\Model\Layer\Context" />
+    <preference for="Magento\Catalog\Model\Layer\ItemCollectionProviderInterface" type="Magento\Catalog\Model\Layer\Category\ItemCollectionProvider" />
+    <preference for="Magento\Catalog\Model\Layer\StateKeyInterface" type="Magento\Catalog\Model\Layer\Category\StateKey" />
+    <preference for="Magento\Catalog\Model\Layer\CollectionFilterInterface" type="Magento\Catalog\Model\Layer\Category\CollectionFilter" />
+    <preference for="Magento\Catalog\Model\Layer\FilterableAttributeListInterface" type="Magento\Catalog\Model\Layer\Category\FilterableAttributeList" />
+    <preference for="Magento\Catalog\Model\Layer\AvailabilityFlagInterface" type="Magento\Catalog\Model\Layer\Category\AvailabilityFlag" />
+    <preference for="Magento\Catalog\Model\ResourceModel\Layer\Filter\Price" type="Magezon\ShopByBrand\Model\ResourceModel\Layer\Filter\Price" />
+</config>

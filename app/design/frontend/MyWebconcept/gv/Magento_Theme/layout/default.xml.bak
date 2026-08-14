@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="top.links">
+            <referenceBlock name="header" remove="true"/>
+            <!--<block class="Magento\Theme\Block\Html\Header" name="header" as="header" before="-"></block>-->
+        </referenceBlock>
+
+        <referenceBlock name="header.panel">
+            <block class="MyWebconcept\Extend\Block\Theme\NavigationSortable" name="custom.links"  after="-">
+                <arguments>
+                    <argument name="css_class" xsi:type="string">header links custom</argument>
+                </arguments>
+
+                <block class="MyWebconcept\Extend\Block\Theme\LinkSortable" name="customer-care-link" href="https://www.hussel-unternehmen.de/unternehmen" target="_blank">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Kontakt</argument>
+                        <argument name="path" xsi:type="string" translate="true">contact</argument>
+                        <argument name="sortOrder" xsi:type="number">0</argument>
+                    </arguments>
+                </block>
+                <block class="MyWebconcept\Extend\Block\Theme\LinkSortable" name="comapny-link">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Unternehmen</argument>
+                        <argument name="href" xsi:type="string">https://www.hussel-unternehmen.de/unternehmen</argument>
+                        <argument name="target" xsi:type="string">_blank</argument>
+                        <argument name="sortOrder" xsi:type="number">1</argument>
+                    </arguments>
+                </block>
+                <block class="MyWebconcept\Extend\Block\Theme\LinkSortable" name="magazine-link">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Magazin</argument>
+                        <argument name="href" xsi:type="string">http://www.hussel-unternehmen.de/magazin</argument>
+                        <argument name="target" xsi:type="string">_blank</argument>
+                        <argument name="sortOrder" xsi:type="number">2</argument>
+                    </arguments>
+                </block>
+
+                <block class="MyWebconcept\Gourvita\Block\SocialIconLinks" name="social-icons" />
+            </block>
+        </referenceBlock>
+
+        <referenceBlock name="store.links">
+            <arguments>
+                <argument name="title" translate="true" xsi:type="string"><![CDATA[Account & Service]]></argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

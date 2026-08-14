@@ -1,0 +1,9 @@
+<?php if (!$this->helper('\Anowave\Pair\Helper\Data')->isPairItem($block->getItem())): ?>
+    <?php if ($block->isProductVisibleInSiteVisibility()) :?>
+        <a class="action action-edit"
+           href="<?= $block->escapeUrl($block->getConfigureUrl()) ?>"
+           title="<?= $block->escapeHtmlAttr(__('Edit item parameters')) ?>">
+            <span><?= $block->escapeHtml(__('Edit')) ?></span>
+        </a>
+    <?php endif ?>
+<?php endif ?>

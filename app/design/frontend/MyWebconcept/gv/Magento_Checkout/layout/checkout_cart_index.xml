@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.cart.form">
+            <container name="checkout.cart.cms.belowitems" htmlTag="div" htmlClass="cms-info-below-items" label="Shopping Cart With-Items Below Table">
+                <block class="Magento\Cms\Block\Block" name="cms.belowitems.block">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">cart_cms_below_items</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceBlock>
+
+        <referenceContainer name="checkout.cart.items">
+            <block class="Magento\Cms\Block\Block" name="cms.belowitems.cross.block">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">cart_cms_footer</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <referenceContainer name="checkout.cart.noitems">
+            <container name="checkout.cart.cms.summary" htmlTag="div" htmlClass="cms-info-below-noitems" label="Shopping Cart No-Items Below-Message">
+                <block class="Magento\Cms\Block\Block" name="cms.belownoitems.block">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">cart_cms_below_noitems</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,40 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\LayeredNavigation\RenderLayered
+ */
+$filter      = $block->getFilter();
+$filterItems = $filter->getItems();
+$brandHelper = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$showLogo    = $brandHelper->getConfig('sidebar/layerednavigation/show_logo');
+$logoWidth   = 30;
+$logoHeight  = 30;
+?>
+<ol class="items brand-layered-items">
+    <?php foreach ($filterItems as $filterItem): ?>
+        <?php $brand = $block->getItemBrand($filterItem); ?>
+        <li class="item">
+            <?php if ($filterItem->getCount() > 0): ?>
+                <a href="<?= $block->escapeUrl($block->urlBuilder($filterItem)) ?>">
+                    <?php if ($brand && $showLogo) { ?>
+                        <?php if (!$logoWidth) $logoWidth = 80; ?>
+                        <?php $logoUrl = $brand->getLogoUrl($logoWidth, $logoHeight); ?>
+                        <?php if ($logoUrl) { ?>
+                            <img src="<?php echo $logoUrl ?>" width="<?php echo  $logoWidth ?>" <?php if ($logoHeight): ?>height="<?php echo  $logoHeight ?>"<?php endif; ?> alt="<?php echo $block->escapeHtml($filterItem->getLabel()) ?>"/>
+                        <?php } ?>
+                    <?php } ?>
+                    <span><?= /* @escapeNotVerified */ $filterItem->getLabel() ?></span>
+                    <?php if ($this->helper('\Magento\Catalog\Helper\Data')->shouldDisplayProductCountOnLayer()): ?>
+                        <span class="count"><?= /* @escapeNotVerified */ $filterItem->getCount() ?><span class="filter-count-label">
+                            <?php if ($filterItem->getCount() == 1):?> <?= /* @escapeNotVerified */ __('item') ?><?php else:?> <?= /* @escapeNotVerified */ __('items') ?><?php endif;?></span></span>
+                    <?php endif; ?>
+                </a>
+            <?php else:?>
+                <?= /* @escapeNotVerified */ $filterItem->getLabel() ?>
+                <?php if ($this->helper('\Magento\Catalog\Helper\Data')->shouldDisplayProductCountOnLayer()): ?>
+                    <span class="count"><?= /* @escapeNotVerified */ $filterItem->getCount() ?><span class="filter-count-label">
+                        <?php if ($filterItem->getCount() == 1):?><?= /* @escapeNotVerified */ __('item') ?><?php else:?><?= /* @escapeNotVerified */ __('items') ?><?php endif;?></span></span>
+                <?php endif; ?>
+            <?php endif; ?>
+        </li>
+    <?php endforeach ?>
+</ol>

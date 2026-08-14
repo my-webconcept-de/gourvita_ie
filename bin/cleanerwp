@@ -1,0 +1,19 @@
+#!/bin/bash
+
+php bin/magento maintenance:enable
+
+php bin/magento cache:flush
+
+rm var/cache/* -rf
+rm var/cache/page_cache/* -rf
+rm var/view_preprocessed/* -rf
+rm generated/* -rf
+rm pub/static/* -rf
+
+php bin/magento weltpixel:less:generate
+php bin/magento weltpixel:css:generate --store eilles_de
+php bin/magento weltpixel:css:generate --store de
+# php bin/magento setup:static-content:deploy -f
+
+php bin/magento maintenance:disable
+

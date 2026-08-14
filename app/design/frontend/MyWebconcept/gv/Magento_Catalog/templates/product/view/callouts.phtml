@@ -1,0 +1,15 @@
+<?php
+// @codingStandardsIgnoreFile
+
+/** @var \MyWebconcept\Gourvita\Block\Catalog\Productcallout $block */
+
+$cblockHTML = $block->getCalloutBlock();
+?>
+
+<?php if(trim($cblockHTML ?? '') != ''): ?>
+    <div class="callout-block <?php echo $block->getData('callout_type'); ?>">
+        <?php echo $cblockHTML; ?>
+    </div>
+<?php endif; ?>
+
+

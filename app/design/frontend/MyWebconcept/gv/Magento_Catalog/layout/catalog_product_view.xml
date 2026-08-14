@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="page.main.title">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Magento_Catalog::product/view/title.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <!-- gourvita product slagline -->
+        <block class="MyWebconcept\Gourvita\Block\Catalog\Productattributes" name="product.headline"
+               template="Magento_Catalog::product/view/headline.phtml"/>
+        <move element="product.headline" destination="page.main.title" after="-"/>
+
+        <!-- gourvita product maininfo-layout -->
+        <referenceBlock name="product.info.main">
+            <!--<referenceBlock name="product.info.delivery" remove="true"/>-->
+            <referenceBlock name="product.info.sku" remove="true"/>
+            <!--<referenceBlock name="product.info.brand" remove="true"/>-->
+            <referenceBlock name="product.info.overview" remove="true"/>
+
+            <container name="info.essentials" htmlTag="div" htmlClass="info-essentials" after="-">
+                <container name="info.essentials.contained" htmlTag="div" htmlClass="info-essentials-inner"
+                           after="-"></container>
+            </container>
+            <container name="info.tierprices-container" htmlTag="div" htmlClass="info-tierprices" after="-">
+            </container>
+        </referenceBlock>
+
+        <move element="product.info.price" destination="info.essentials.contained" before="-"/>
+        <move element="product.info" destination="info.essentials.contained" after="product.info.price"/>
+        <move element="product.price.tier" destination="info.tierprices-container" before="-"/>
+        <move element="product.info.extrahint.qtyincrements" destination="info.essentials.contained"
+              after="product.info"/>
+
+        <container name="price.details.itemview.wrapper" htmlTag="div" htmlClass="price-details-itemview-wrapper" />
+
+        <move element="magesetup.product.price.details" destination="price.details.itemview.wrapper" after="product.info.delivery"/>
+
+        <container name="essential.details.wrapper" htmlTag="div" htmlClass="essential-details-wrapper">
+            <block class="Magento\Cms\Block\Block" name="essential.details">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">preisbox_hinweistext</argument>
+                </arguments>
+            </block>
+        </container>
+        <move element="price.details.itemview.wrapper" destination="info.essentials.contained" after="-"/>
+        <move element="essential.details.wrapper" destination="info.essentials.contained" after="-"/>
+        <move element="product.info.delivery" destination="price.details.itemview.wrapper" before="-"/>
+
+        <block class="Magezon\ShopByBrand\Block\Product\Related" name="product.features.brand" template="Magento_Catalog::product/view/brand.phtml"/>
+        <move element="product.features.brand" destination="product.info.main" before="page.main.title"/>
+        <move element="product.info.review" destination="product.info.main" before="page.main.title"/>
+
+        <move element="product.info.social" destination="product.info.main" after="info.essentials"/>
+        <move element="alert.urls" destination="info.essentials.contained" after="product.price.tier"/>
+
+        <!-- gourvita not-saleable block -->
+        <block class="Magento\Cms\Block\Block" name="product.info.notsaleable">
+            <arguments>
+                <argument name="block_id" xsi:type="string">product_detail_notsaleable</argument>
+            </arguments>
+        </block>
+
+        <!-- gourvita product-detailinfo-layout -->
+        <referenceContainer name="content">
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productattributes" name="product.info.details.wrapper" template="Magento_Catalog::product/view/infodetailswrapper.phtml" after="product.info.details.clearfix.before"/>
+            <block class="GEnt\Gourvita\Block\Catalog\Icons" name="product.attribute.icons" template="Magento_Catalog::product/view/icons.phtml" before="product.info.description" />
+            <block class="GEnt\Gourvita\Block\Catalog\Specialoffer" name="product.specialoffer" template="Magento_Catalog::product/view/specialoffer.phtml" after="product.info.design.description" />
+            <block class="GEnt\Gourvita\Block\Catalog\Specialoffer" name="product.info.design.description" template="Magento_Catalog::product/view/design_description.phtml" after="product.info.details.wrapper" />
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productattributes" name="product.features" template="Magento_Catalog::product/view/features.phtml"/>
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productattributes" name="product.features.top" template="Magento_Catalog::product/view/features.phtml"/>
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productattributes" name="product.features.pfand" template="Magento_Catalog::product/view/pfand.phtml"/>
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productattributes" name="product.features.coolinfo" template="Magento_Catalog::product/view/coolinfo.phtml" after="product.specialoffer"/>
+        </referenceContainer>
+
+        <referenceBlock name="product.info.details">
+            <block class="GEnt\Gourvita\Block\Catalog\Feinkost" name="product.description.feinkost" template="Magento_Catalog::product/view/feinkost.phtml" group="detailed_info" after="product.attributes">
+                <arguments>
+                    <argument translate="true" name="title" xsi:type="string">Feinkost-Paket dazu?</argument>
+                    <argument name="at_code" xsi:type="string">feinkostpaket_beschreibung</argument>
+                    <argument name="sort_order" xsi:type="string">21</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Block" name="product.infotab.service" group="detailed_info" after="product.attributes" >
+                <arguments>
+                    <argument translate="true" name="title" xsi:type="string">Shop &amp; Service</argument>
+                    <argument name="block_id" xsi:type="string">product_detail_tab_shop_service</argument>
+                    <argument name="sort_order" xsi:type="string">40</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <move element="product.info.details" destination="product.info.details.wrapper" before="-"/>
+        <move element="catalog.product.related" destination="product.attributes" after="-"/>
+        <move element="product.info.upsell" destination="content" after="product.info.design.description"/>
+
+        <referenceBlock name="product.info.description">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Magento_Catalog::product/view/description.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <move element="product.info.brand" destination="product.info.description" after="-"/>
+        <move element="product.attribute.icons" destination="product.info.description" after="-" />
+        <move element="tag.product.tagproduct" destination="product.info.description" after="-" />
+        <move element="shopbybrand.product.brands" destination="product.attributes" after="-" />
+        <move element="product.features" destination="product.info.description" after="-" />
+        <move element="product.features.top" destination="product.info.main" before="info.essentials"/>
+        <move element="product.features.pfand" destination="product.info.description" after="product.attribute.icons" />
+
+        <referenceBlock name="product.review.form">
+            <container name="product.review.form.fields.after" as="form_fields_after" label="Review Form Fields After"/>
+        </referenceBlock>
+        <move element="msp-recaptcha" destination="product.review.form.fields.after" />
+
+        <referenceBlock name="product.attributes">
+            <arguments>
+                <argument name="title" translate="true" xsi:type="string">Wichtige Produktinfos</argument>
+            </arguments>
+        </referenceBlock>
+
+        <referenceContainer name="price.details.itemview.wrapper">
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Pfand" name="product.info.pfand" template="Magento_Catalog::product/view/pfand-info.phtml" after="magesetup.product.price.details"/>
+        </referenceContainer>
+
+        <!-- gourvita callouts-, related-, banners- and upsells-layout -->
+        <referenceContainer name="content.aside">
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productcallout" name="product.callouts.first"
+                   template="Magento_Catalog::product/view/callouts.phtml" before="-">
+                <arguments>
+                    <argument name="callout_type" xsi:type="string">product_banner_block_first</argument>
+                </arguments>
+            </block>
+            <block class="MyWebconcept\Gourvita\Block\Catalog\Productcallout" name="product.callouts.closure"
+                   template="Magento_Catalog::product/view/callouts.phtml" after="-">
+                <arguments>
+                    <argument name="callout_type" xsi:type="string">product_banner_block_closure</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

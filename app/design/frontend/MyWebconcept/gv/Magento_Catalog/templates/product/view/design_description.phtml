@@ -1,0 +1,14 @@
+<?php
+/** @var GEnt\Gourvita\Block\Catalog\Specialoffer $block */
+?>
+
+<?php if ($attributes = $block->getProduct()->getAttributes()): ?>
+    <?php /** @var Magento\Catalog\Model\ResourceModel\Eav\Attribute\Interceptor $attribute */?>
+    <?php foreach ($attributes as $code => $attribute): ?>
+        <?php if ($code == 'design_description'): ?>
+        <div class="design-description">
+            <?php echo $attribute->getFrontend()->getValue($block->getProduct()) ?>
+        </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+<?php endif; ?>

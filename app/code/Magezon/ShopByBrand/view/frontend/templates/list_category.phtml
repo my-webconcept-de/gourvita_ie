@@ -1,0 +1,25 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\ListCategory
+ */
+$brandHelper = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$collection  = $block->getCollection();
+$title       = $brandHelper->getConfig('sidebar/brandcategory/title');
+$count       = $collection->count();
+?>
+<?php if ($count): ?>
+<div class="block shopbybrand-block brand-category">
+	<?php if ($title): ?>
+		<div class="block-title">
+			<strong><?php echo $block->escapeHtml($title); ?></strong>
+		</div>
+	<?php endif; ?>
+	<div class="block-content">
+		<ul>
+			<?php foreach ($collection as $_category) { ?>
+				<li><a href="<?php echo $_category->getUrl() ?>" title="<?php echo $block->escapeHtml($_category->getName()) ?>"><?php echo $_category->getName() ?></a>	
+			<?php } ?>
+		</ul>
+	</div>
+</div>
+<?php endif; ?>

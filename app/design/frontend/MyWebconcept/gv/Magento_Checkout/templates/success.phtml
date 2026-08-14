@@ -1,0 +1,152 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+?>
+<style type="text/css">
+    h1.page-title { padding-left: 17px !important; }
+    .checkout-success { vertical-align: top; padding: 20px; }
+</style>
+<?php /** @var $block \Magento\Checkout\Block\Onepage\Success */ ?>
+<div class="checkout-success col-sm-6">
+    Wir schicken Dir eine E-Mail mit allen Details zu Deiner Bestellung und geben nun ordentlich Gas, damit Dein Paket so schnell wie möglich bei Dir ankommt.
+    <br /><br />
+    Jetzt Dein Kundenkonto bestätigen und alle Bestellungen auf einen Blick haben, Deine Adressen verwalten und viel mehr.
+    <br /><br />
+
+    <?= $block->getAdditionalInfoHtml() ?>
+
+    <div class="actions-toolbar">
+        <div class="primary">
+            <a class="action primary continue" href="<?= $block->getUrl('checkout/account/delegateCreate') ?>"><span>Konto bestätigen</span></a>
+        </div>
+    </div>
+
+    <br />
+    <br />
+</div>
+
+<div class="checkout-cms col-sm-6">
+    <?= $block->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('checkout-success')->toHtml() ?>
+</div>
+
+<?php if ($block->getData('storeCode') == 'de'): ?>
+
+	<!-- Event snippet for Kauf conversion page x-->
+	<script type="text/javascript">
+        require(['Amasty_GdprFrontendUi/js/model/cookie'], function (cookieModel) {
+            if (cookieModel.isCookieAllowed('gtag')) {
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                if (document.getElementById('gtag') == null) {
+                    $('<script>').attr('type', 'text/javascript')
+                        .attr('id', 'gtag')
+                        .attr('async', false)
+                        .attr('src', 'https://www.googletagmanager.com/gtag/js?id=AW-374702560')
+                        .appendTo('head');
+                }
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-374702560/duPiCMb1rY0CEOCD1rIB',
+                    'value': '<?php echo $block->getData('grandtotal'); ?>',
+                    'currency': 'EUR',
+                    'transaction_id': '<?php echo $block->getOrderId(); ?>'
+                });
+            }
+        });
+	</script>
+
+    <?php // Adbutler-Tracking
+    $_sub = $block->getData('subtotalInclTax');
+    ?>
+    <?php // Affilinet ?>
+    <!-- ConversionTag (obligatorisch)-->
+    <script type= "text/javascript">
+        require(['jquery', 'Amasty_GdprFrontendUi/js/model/cookie'], function ($, cookieModel) {
+            if (cookieModel.isCookieAllowed('dwin')) {
+                // <![CDATA[
+                /*** Do not change ***/
+                var AWIN = {};
+                AWIN.Tracking = {};
+                AWIN.Tracking.Sale = {};
+                /*** Set your transaction parameters ***/
+                AWIN.Tracking.Sale.amount = "<?php echo $_sub ?>";
+                AWIN.Tracking.Sale.channel = "aw";
+                AWIN.Tracking.Sale.currency = "EUR";
+                AWIN.Tracking.Sale.orderRef = "<?php echo $block->getOrderId() ?>";
+                AWIN.Tracking.Sale.parts = <?= ($_sub > 79) ? "L0002:$_sub" : "L0001:$_sub" ?>;
+                /*AWIN.Tracking.Sale.voucher = "{{voucherCode}}";
+                AWIN.Tracking.Sale.custom = ["{ {customparameter1} }","{ {customparameter2} }"];*/
+                // ]]>
+            }
+        }, function (errorMessage) {
+            console.log('Fehler: Modul Amasty/GdprFrontendUi nicht gefunden!');
+        });
+    </script>
+    <?php if (!isset($_COOKIE['amcookie_disallowed']) OR (isset($_COOKIE['amcookie_disallowed']) AND (strpos($_COOKIE['amcookie_disallowed'] ?? '', 'dwin') === false))): ?>
+        <img src="https://www.awin1.com/sread.img?tt=ns&tv=2&merchant=14403&amount=<?php  echo $_sub ?>&ch=aw&parts=<?= ($_sub > 79) ? "L0002:$_sub" : "L0001:$_sub" ?>&cr=EUR&ref=<?php  echo $block->getOrderId() ?>&testmode=0" style="visibility: hidden;"/>
+    <?php endif; ?>
+<!--    <IMG SRC="https://partners.webmasterplan.com/TrackOrder.aspx?site=3098&event=lead&order_id=--><?php //echo $block->getOrderId() ?><!--&rate_number=1" WIDTH="1" HEIGHT="1">-->
+
+    <script type="text/javascript">
+        require(['jquery', 'Amasty_GdprFrontendUi/js/model/cookie'], function ($, cookieModel) {
+            if (cookieModel.isCookieAllowed('dwin')) {
+                $('<script>').attr('type', 'text/javascript')
+                    .attr('id', 'dwin')
+                    .attr('defer', true)
+                    .attr('src', 'https://www.dwin1.com/14403.js')
+                    .appendTo('head');
+            }
+        }, function (errorMessage) {});
+    </script>
+
+    <?php
+    $awc_cks=isset($_COOKIE['awc_cks']) ? $_COOKIE['awc_cks']:''; //read the cookie written by advertiser
+    $url = "https://www.awin1.com/sread.php?tt=ss&tv=2&merchant=14403";
+    $url .= "&amount=". $_sub;
+    $url .= "&ch=";
+    if (isset($channel)) {
+        $url .= "aw"; // Populate the traffic source if one is associated with the conversion
+    } else {
+        $url .= "aw"; // lf the conversion does not belong to a specific channel according your measures
+    }
+    if (isset($awc_cks)) {
+        $url .= "&cks=" . $awc_cks; // Populate the Awin dick checksum if one is associated with the conversion
+    }
+
+    $url .= "&cr=EUR";
+    $url .= "&ref=". $block->getOrderId();
+    $url .= "&parts=L0001:" . $_sub;
+    $url .= "&testmode=0&vc=";
+    $c = curl_init();
+    curl_setopt($c, CURLOPT_CONNECTTIMEOUT, 10);
+    curl_setopt($c, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($c, CURLOPT_URL, $url);
+    curl_exec($c);
+    curl_close($c);
+    ?>
+<?php elseif ($block->getData('storeCode') == 'kaese_de'): ?>
+    <script type="text/javascript">
+        require(['jquery', 'Amasty_GdprFrontendUi/js/model/cookie'], function ($, cookieModel) {
+            if (cookieModel.isCookieAllowed('_fbp')) {
+                console.log('Purchase');
+                fbq('track','Purchase', {currency: 'EUR', value: '<?= $block->getData('subtotalInclTax') ?>'});
+            }
+            if (cookieModel.isCookieAllowed('_pin_unauth')) {
+                console.log('checkout');
+                pintrk('track', 'checkout', {value: '<?= $block->getData('subtotalInclTax') ?>', currency: 'EUR'});
+            }
+        }, function (errorMessage) {
+            console.log('Fehler: Modul Amasty/GdprFrontendUi nicht gefunden!');
+        });
+    </script>
+<?php elseif ($block->getData('storeCode') == 'arko_de'): ?>
+    <script type="text/javascript">
+        <!-- arko_de -->
+    </script>
+<?php elseif ($block->getData('storeCode') == 'hussel_de'): ?>
+    <script type="text/javascript">
+        <!-- hussel_de -->
+    </script>
+<?php endif; ?>

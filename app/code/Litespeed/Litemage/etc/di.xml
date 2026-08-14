@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package   LiteSpeed_LiteMage
+ * @copyright  Copyright (c) LiteSpeed Technologies, Inc. All rights reserved. (https://www.litespeedtech.com)
+ * @license     https://opensource.org/licenses/GPL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Litespeed\Litemage\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="Litespeed\Litemage\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">LiteMage</argument>
+            <argument name="handlers"  xsi:type="array">
+                <item name="core" xsi:type="object">Litespeed\Litemage\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="litemageFlushTagsCommand" xsi:type="object">Litespeed\Litemage\Console\Command\LitemageFlushTags</item>
+                <item name="litemageFlushProdsCommand" xsi:type="object">Litespeed\Litemage\Console\Command\LitemageFlushProds</item>
+                <item name="litemageFlushCatsCommand" xsi:type="object">Litespeed\Litemage\Console\Command\LitemageFlushCats</item>
+                <item name="litemageCliFlushCommand" xsi:type="object">Litespeed\Litemage\Console\Command\LitemageCliFlush</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="litemage/dev/basic_auth" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>    
+</config>

@@ -1,0 +1,56 @@
+<style>
+    .accordion {
+        max-width: 800px;
+    }
+    .accordion .section-config {
+        border-bottom: none;
+    }
+    .accordion .section-config a:before {
+        content: '' !important;
+    }
+    .accordion .page-actions-buttons {
+        margin-right: 39px;
+    }
+</style>
+
+<div class="admin__scope-old">
+    <form name="tierprices" action="<?= $block->getUrl('*/*/save') ?>">
+        <div class="accordion">
+            <div class="section-config active">
+                <div class="entry-edit-head admin__collapsible-block">
+                    <a href="#" class="open" onclick="return false;">prozentualen Abzug für Staffelpreise
+                        für <?= $block->getProductCount() ?> Produkt(e) setzen</a>
+                </div>
+
+                <input type="hidden" name="selected" value="<?= $block->getProductIds() ?>"/>
+
+                <fieldset class="config admin__collapsible-block">
+                    <table cellspacing="0" class="form-list">
+                        <tbody>
+                        <?php foreach ([4, 12, 48] as $qty): ?>
+                            <tr>
+                                <td class="label">
+                                    <label for="tierprice<?= $qty ?>">Preisnachlass für <?= $qty ?> Stück</label>
+                                </td>
+                                <td class="value">
+                                    <input type="text" class="input-text admin__control-text" name="tierprice<?= $qty ?>"
+                                           id="tierprice<?= $qty ?>"/>
+                                    <p class="note"><span>(z.B. 5,5 für 5,5% Nachlass, leer lassen zum Entfernen)</span></p>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </fieldset>
+
+                <div class="page-actions">
+                    <div class="page-actions-inner">
+                        <div class="page-actions-buttons">
+                            <input type="submit" class="action-default primary ui-button" value="Preise setzen"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

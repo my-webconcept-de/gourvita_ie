@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+	<menu>
+		<add id="Magezon_ShopByBrand::shopbybrand" title="Shop By Brand" translate="title" module="Magezon_ShopByBrand" sortOrder="0" dependsOnModule="Magezon_ShopByBrand" resource="Magezon_ShopByBrand::shopbybrand" parent="Magezon_Core::extensions"/>
+		<add id="Magezon_ShopByBrand::brand_add" title="Add New Brand" translate="title" module="Magezon_ShopByBrand" sortOrder="10" parent="Magezon_ShopByBrand::shopbybrand" action="shopbybrand/brand/new" resource="Magezon_ShopByBrand::brand_save"/>
+		<add id="Magezon_ShopByBrand::brand" title="Manage Brands" translate="title" module="Magezon_ShopByBrand" sortOrder="20" parent="Magezon_ShopByBrand::shopbybrand" action="shopbybrand/brand" resource="Magezon_ShopByBrand::brand"/>
+		<add id="Magezon_ShopByBrand::category" title="Manage Categories" translate="title" module="Magezon_ShopByBrand" sortOrder="30" parent="Magezon_ShopByBrand::shopbybrand" action="shopbybrand/category" resource="Magezon_ShopByBrand::category"/>
+		<add id="Magezon_ShopByBrand::settings" title="Settings" translate="title" module="Magezon_ShopByBrand" sortOrder="1000" parent="Magezon_ShopByBrand::shopbybrand" action="adminhtml/system_config/edit/section/shopbybrand" resource="Magezon_ShopByBrand::settings"/>
+	</menu>
+</config>

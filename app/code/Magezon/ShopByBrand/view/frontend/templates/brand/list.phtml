@@ -1,0 +1,189 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\Product\ListProduct
+ */
+$brandHelper           = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$items                 = $block->getItems();
+$count                 = count($items);
+$id                    = 'block' . time() . uniqid();
+$blockId               = $this->getData('id');
+$customClass           = $this->getData('custom_class');
+$title                 = $this->getData('title');
+$orderBy               = $this->getData('order_by');
+$showProductCount      = $this->getData('show_product_count');
+$logoWidth             = (int) $this->getData('logo_width');
+$logoHeight            = (int) $this->getData('logo_width');
+$showName              = $this->getData('show_name');
+$hideWithoutProduct    = $this->getData('hide_without_product');
+$showShortDescription  = $this->getData('show_short_description');
+$owlItem320            = (int) $this->getData('owl_item_320');
+$owlItem480            = (int) $this->getData('owl_item_480');
+$owlItem768            = (int) $this->getData('owl_item_768');
+$owlItem992            = (int) $this->getData('owl_item_992');
+$owlItem1200           = $this->hasData('owl_item_1200') ? (int) $this->getData('owl_item_1200'):5;
+$owlAutoplay           = $this->getData('owl_autoplay');
+$owlAutoplayHoverPause = $this->getData('owl_autoplay_hover_pause');
+$owlAutoplayTimeout    = (int) $this->getData('owl_autoplay_timeout');
+$owlNav                = $this->getData('owl_nav');
+$owlDots               = $this->getData('owl_dots');
+$owlLazyload           = $this->getData('owl_lazyload');
+$owlRtl                = $this->getData('owl_rtl');
+$owlLoop               = $this->getData('owl_loop');
+$owlMargin             = (int) $this->getData('owl_margin');
+$owlMousedrag          = $this->hasData('owl_mousedrag') ? $this->getData('owl_mousedrag'):true;
+$owlTouchdrag          = $this->hasData('owl_touchdrag') ? $this->getData('owl_touchdrag'):true;
+$owlPulldrag           = $this->hasData('owl_pulldrag') ? $this->getData('owl_pulldrag'):true;
+
+$column                = $owlItem1200;
+$itemsPerColumn        = 1;
+if ((int)$this->getData('items_per_column')) {
+	$itemsPerColumn = (int)$this->getData('items_per_column');
+}
+if ($count <= $owlItem1200) {
+	$itemsPerColumn = 1;
+}
+if ($count%$itemsPerColumn == 0) {
+	$column = $count/$itemsPerColumn;
+} else {
+	$column = floor($count/$itemsPerColumn) + 1;
+}
+$collection = [];
+$i          = $x = 0;
+foreach ($items as $_item) {
+	if ($hideWithoutProduct && !$_item->getProductCount()) continue;
+	if ($i<$column) {
+		$i++;
+	} else {
+		$i = 1;
+		$x++;
+	}
+	$collection[$i][$x] = $_item;
+}
+?>
+<?php if ($count) { ?>
+<div <?php if ($blockId) { ?>id="<?php echo $blockId ?>"<?php } ?> class="block shopbybrand-block <?php echo $customClass ?>">
+	<?php if ($title) { ?>
+	<div class="block-title">
+		<strong><?php echo $block->escapeHtml($title) ?></strong>
+	</div>
+	<?php } ?>
+	<div class="block-content">
+		<ul id="<?php echo $id ?>" class="owl-carousel">
+			<?php $z = 1; ?>
+			<?php foreach ($collection as $_items) { ?>
+			<li class="brand-item <?php echo (count($_items) > 1) ? 'brand-item-multi' : '' ?>">
+				<?php foreach ($_items as $k => $_brand) { ?>
+					<div class="brand-item-inner brand-item-<?php echo $k ?>" data-index="<?php echo $k ?>">
+						<a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>">
+							<?php if ($_brand->getLogo()) { ?>
+								<?php $logoUrl = $_brand->getLogoUrl($logoWidth, $logoHeight); ?>
+							<img 
+							<?php if ($owlLazyload) { ?>
+							class="owl-lazy"
+							src="<?php echo $block->getViewFileUrl('Magezon_ShopByBrand/images/ajax-loader.gif'); ?>"
+							data-src="<?php echo $logoUrl ?>" alt="<?php echo $block->escapeHtml($_brand->getName()) ?>"
+							<?php } else { ?>
+							src="<?php echo $logoUrl ?>" alt="<?php echo $block->escapeHtml($_brand->getName()) ?>"
+							<?php } ?>
+							<?php echo $logoWidth ? 'width="' . $logoWidth . '"' : '' ?>
+							<?php echo $logoHeight ? 'height="' . $logoHeight . '"' : '' ?>
+							/>
+							<?php } ?>
+						</a>
+						<?php if ($showName || $showProductCount) { ?>
+							<p>
+								<a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>">
+									<?php if ($showName) { ?>
+									<span><?php echo $block->escapeHtml($_brand->getName()) ?></span> 
+									<?php } ?>
+									<?php if ($showProductCount) { ?><span class="brand-productcount">(<?php echo $_brand->getProductCount() ?>)</span><?php } ?>
+								</a>
+							</p>
+						<?php } ?>
+
+						<?php if ($showShortDescription && $_brand->getShortDescription()) { ?>
+		                    <div class="brand-item-description">
+		                        <?php echo $_brand->getShortDescription(true) ?>
+		                    </div>
+		                <?php } ?>
+		            </div>
+				<?php } ?>
+				<?php
+				if (count($_items) > $z) {
+					$z = count($_items);
+				}
+				?>
+			</li>
+			<?php } ?>
+		</ul>
+		<script>
+			require([
+				'jquery',
+				'Magezon_Core/js/owl.carousel.min'
+			], function($) {
+
+				<?php if (!$owlLazyload) { ?>
+					var callItemHeight = function(element) {
+						for (var i = 0; i < <?php echo $z ?>; i++) {
+							$(element + ' .brand-item-' + i).css('height', '');
+							var $height = 0;
+							$(element).find('.brand-item-' + i).each(function(index, el) {
+								if ($height < $(this).height()) {
+									$height = $(this).height();
+								}
+							});
+							$(element + ' .brand-item-' + i).height($height);
+						}
+					}
+					$('#<?php echo $id ?>').on('initialized.owl.carousel', function(event) {
+						callItemHeight('#<?php echo $id ?>');
+					});
+				<?php } ?>
+				$('#<?php echo $id ?>').owlCarousel({
+					loop: <?php echo $owlLoop ? 'true' : 'false'; ?>,
+					autoplay: <?php echo $owlAutoplay ? 'true' : 'false'; ?>,
+					autoplayHoverPause: <?php echo $owlAutoplayHoverPause ? 'true' : 'false'; ?>,
+					<?php if ($owlAutoplayTimeout) { ?>autoplayTimeout: <?php echo $owlAutoplayTimeout ?>,<?php } ?>
+					dots: <?php echo $owlDots ? 'true' : 'false'; ?>,
+					nav: <?php echo $owlNav ? 'true' : 'false'; ?>,
+					lazyLoad: <?php echo $owlLazyload ? 'true' : 'false'; ?>,
+					rtl: <?php echo $owlRtl ? 'true' : 'false'; ?>,
+					<?php if ($owlMargin) { ?>margin: <?php echo $owlMargin ?>,<?php } ?>
+					mouseDrag: <?php echo $owlMousedrag ? 'true' : 'false'; ?>,
+					touchDrag: <?php echo $owlTouchdrag ? 'true' : 'false'; ?>,
+					pullDrag: <?php echo $owlPulldrag ? 'true' : 'false'; ?>,
+					responsiveClass:true,
+				    responsive:{
+				    	<?php if ($owlItem320) { ?>
+				        0:{
+				            items:<?php echo $owlItem320 ?>
+				        },<?php } ?>
+				        <?php if ($owlItem480) { ?>
+				        480:{
+				            items:<?php echo $owlItem480 ?>
+				        },<?php } ?>
+				        <?php if ($owlItem768) { ?>
+				        768:{
+				            items:<?php echo $owlItem768 ?>
+				        },<?php } ?>
+				        <?php if ($owlItem992) { ?>
+				        992:{
+				            items:<?php echo $owlItem992 ?>
+				        },<?php } ?>
+				        <?php if ($owlItem1200) { ?>
+				        1200:{
+				            items:<?php echo $owlItem1200 ?>
+				        },<?php } ?>
+				    },
+				    navText: []
+				});
+				<?php if (!$owlLazyload) { ?>
+					$('#<?php echo $id ?>').on('refreshed.owl.carousel', function(event) {
+						callItemHeight('#<?php echo $id ?>');
+					});
+				<?php } ?>
+			});
+		</script>
+	</div>
+</div>
+<?php } ?>

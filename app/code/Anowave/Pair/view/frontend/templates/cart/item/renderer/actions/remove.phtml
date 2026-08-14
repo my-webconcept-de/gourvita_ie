@@ -1,0 +1,9 @@
+<?php if (!$this->helper('\Anowave\Pair\Helper\Data')->isPairItem($block->getItem())): ?>
+    <a href="#" title="<?= $block->escapeHtml(__('Remove item')) ?>" class="action action-delete" data-post='<?= /* @noEscape */ $block->getDeletePostJson() ?>'>
+        <span>
+            <?= $block->escapeHtml(__('Remove item')) ?>
+        </span>
+    </a>
+<?php else: ?>
+	<span style="float:right" class="tooltip fade" data-title="<?php echo $this->helper('\Anowave\Pair\Helper\Data')->getPairNoteTooltip() ?>"><?php echo $this->helper('\Anowave\Pair\Helper\Data')->getPairNote() ?></span>
+<?php endif ?>

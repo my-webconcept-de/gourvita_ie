@@ -1,0 +1,26 @@
+<?php
+// config
+// farbe
+/** @var MyWebconcept\Gourvita\Block\CustomHeader $block */
+$status = $block->getConfigValue('mwcgourvita/subnavblockoptions/status');
+$color = $block->getConfigValue('mwcgourvita/subnavblockoptions/container_color');
+$blockId = $block->getConfigValue('mwcgourvita/subnavblockoptions/cmsblock_id');
+?>
+<?php if (!empty($color)): ?>
+    <style type="text/css">
+        .top-container .cmsblock {
+            background-color: <?= $color ?>;
+        }
+    </style>
+<?php endif; ?>
+
+<?php $html = $this->getLayout()
+    ->createBlock('Magento\Cms\Block\Block')
+    ->setBlockId($blockId)
+    ->toHtml();
+?>
+<?php if ($html): ?>
+    <div class="content <?= ($status == '0') ? 'hidemobile' : '' ?>">
+        <?= $html; ?>
+    </div>
+<?php endif; ?>

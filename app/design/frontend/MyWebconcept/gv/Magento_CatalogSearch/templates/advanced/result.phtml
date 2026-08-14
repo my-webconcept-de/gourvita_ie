@@ -1,0 +1,18 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+?>
+<?php
+/**
+ * @var $block \Magento\CatalogSearch\Block\Advanced\Result
+ */
+/** this changes need for valid apply filters and configuration before search process is started */
+$productList = $block->getProductListHtml();
+?>
+<?php $searchCriterias = $block->getSearchCriterias(); ?>
+<?php if ($block->getResultCount()) : ?>
+    <div class="search results"><?= /* @noEscape */ $productList ?></div>
+<?php endif; ?>
+<?php $block->getSearchCriterias(); ?>

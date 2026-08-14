@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+	<default>
+		<shopbybrand>
+			<general>
+				<enable>1</enable>
+				<route>brands</route>
+				<url_suffix>.html</url_suffix>
+				<show_toplinks>1</show_toplinks>
+			</general>
+			<menu>
+				<enable>1</enable>
+				<title>Brands</title>
+				<show_logo>1</show_logo>
+				<show_product_count>1</show_product_count>
+				<hide_without_product>1</hide_without_product>
+				<limit>10</limit>
+			</menu>
+			<brandspage>
+				<seo>
+					<page_title>Brands</page_title>
+					<meta_description>Brands</meta_description>
+					<meta_keywords>Brands</meta_keywords>
+				</seo>
+				<featuredbrands>
+					<enable>1</enable>
+					<title>Featured Brands</title>
+					<limit>12</limit>
+					<hide_without_product>1</hide_without_product>
+					<show_name>1</show_name>
+					<logo_width>300</logo_width>
+					<logo_height>300</logo_height>
+					<show_product_count>0</show_product_count>
+					<owl_item_320>1</owl_item_320>
+					<owl_item_480>2</owl_item_480>
+					<owl_item_768>3</owl_item_768>
+					<owl_item_992>4</owl_item_992>
+					<owl_item_1200>6</owl_item_1200>
+					<owl_nav>0</owl_nav>
+					<owl_dots>1</owl_dots>
+					<owl_loop>1</owl_loop>
+					<owl_margin>10</owl_margin>
+					<order_by>alphabetically</order_by>
+				</featuredbrands>
+				<search_filter>
+					<title>Shop By Brand Filter</title>
+					<show_searchform>1</show_searchform>
+					<show_alphabet>1</show_alphabet>
+					<show_category>1</show_category>
+					<hide_without_brand>0</hide_without_brand>
+				</search_filter>
+				<brand_listing>
+					<column>1</column>
+					<brand_column>8</brand_column>
+					<group_by>grid</group_by>
+					<hide_without_product>1</hide_without_product>
+					<show_logo>1</show_logo>
+					<logo_width>300</logo_width>
+					<logo_height>300</logo_height>
+					<show_name>1</show_name>
+					<show_product_count>1</show_product_count>
+					<order_by>alphabetically</order_by>
+				</brand_listing>
+			</brandspage>
+			<productpage>
+				<show_name>0</show_name>
+				<show_product_count>0</show_product_count>
+				<enable_logo>1</enable_logo>
+				<show_logo>1</show_logo>
+				<enable_related_products>1</enable_related_products>
+				<related_products_title>More from same brands</related_products_title>
+				<related_products_limit>12</related_products_limit>
+				<owl_item_320>1</owl_item_320>
+				<owl_item_480>2</owl_item_480>
+				<owl_item_768>3</owl_item_768>
+				<owl_item_992>4</owl_item_992>
+				<owl_item_1200>6</owl_item_1200>
+				<owl_nav>0</owl_nav>
+				<owl_dots>1</owl_dots>
+				<owl_loop>1</owl_loop>
+			</productpage>
+			<sidebar>
+				<layerednavigation>
+					<show_logo>1</show_logo>
+				</layerednavigation>
+				<featuredbrands>
+					<enable>1</enable>
+					<title>Featured Brands</title>
+					<limit>8</limit>
+					<hide_without_product>1</hide_without_product>
+					<show_name>1</show_name>
+					<logo_width>400</logo_width>
+					<logo_height>400</logo_height>
+					<show_product_count>1</show_product_count>
+					<owl_item_320>1</owl_item_320>
+					<owl_item_480>1</owl_item_480>
+					<owl_item_768>1</owl_item_768>
+					<owl_item_992>1</owl_item_992>
+					<owl_item_1200>1</owl_item_1200>
+					<owl_nav>0</owl_nav>
+					<owl_dots>1</owl_dots>
+					<owl_loop>1</owl_loop>
+					<owl_margin>0</owl_margin>
+				</featuredbrands>
+				<brandcategory>
+					<enable>1</enable>
+					<title>Brand Category</title>
+					<limit>10</limit>
+				</brandcategory>
+			</sidebar>
+			<searchform>
+				<enable>1</enable>
+				<title>Brand Search</title>
+				<placeholder>Search by name</placeholder>
+				<show_short_description>0</show_short_description>
+				<show_product_count>1</show_product_count>
+				<show_logo>1</show_logo>
+				<logo_width>150</logo_width>
+				<logo_height>150</logo_height>
+				<order_by>productcount</order_by>
+				<hide_without_product>1</hide_without_product>
+			</searchform>
+			<brandpage>
+				<show_logo>1</show_logo>
+				<logo_width></logo_width>
+				<logo_height></logo_height>
+				<show_description>1</show_description>
+				<show_banner>1</show_banner>
+			</brandpage>
+			<categorypage>
+				<show_featuredbrands>1</show_featuredbrands>
+				<show_description>1</show_description>
+				<show_banner>1</show_banner>
+			</categorypage>
+			<productlisting>
+				<category>1</category>
+				<relatedproducts>1</relatedproducts>
+				<upsellproducts>1</upsellproducts>
+				<crosssellproducts>1</crosssellproducts>
+				<catalogwidget>1</catalogwidget>
+			</productlisting>
+		</shopbybrand>
+	</default>
+</config>

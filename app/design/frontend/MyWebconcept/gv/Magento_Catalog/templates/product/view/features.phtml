@@ -1,0 +1,73 @@
+<?php
+// @codingStandardsIgnoreFile
+
+/** @var \MyWebconcept\Gourvita\Block\Catalog\Productattributes $block */
+$beschaffenheit = [];
+$valuesBeschaffenheit = $block->getMultiselect('beschaffenheit', true);
+$valuesProductoption = $block->getMultiselect('productoption', true);
+$values = array_merge((array)$valuesBeschaffenheit, (array)$valuesProductoption);
+
+if(!empty($values)) {
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $fileSystem = $objectManager->create('\Magento\Framework\Filesystem');
+    $mediaPath = $fileSystem->getDirectoryRead(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA)->getAbsolutePath();
+
+    foreach($values as $k=>$d) {
+        $key = strtolower(preg_replace('#[^0-9a-z]+#i', '', $d['admin']));
+        if ($block->getNameInLayout() == 'product.features.top') {
+            // nur BIO- und Fairtrade ausgeben
+            if (in_array($key, ['bio', 'fairgehandelt', 'khlpflichtig']))
+            {
+                if (file_exists($mediaPath.DIRECTORY_SEPARATOR.'productfeatures'.DIRECTORY_SEPARATOR."icon_$key.svg"))
+                {
+                    $values[$k]['icon'] = $block->getUrl('media/productfeatures/')."icon_$key.svg";
+                } elseif(file_exists($mediaPath.DIRECTORY_SEPARATOR.'productfeatures'.DIRECTORY_SEPARATOR."icon_$key.png"))
+                {
+                    $values[$k]['icon'] = $block->getUrl('media/productfeatures/')."icon_$key.png";
+                } else {
+                    $values[$k]['icon'] = null;
+                }
+                $beschaffenheit[] = $values[$k];
+            }
+        }
+        else
+        {
+            // alles außer Bio, Fairtrade, Kühlpflichtig ausgeben
+            if (!in_array($key, ['bio', 'fairgehandelt', 'khlpflichtig']))
+            {
+                if (file_exists($mediaPath.DIRECTORY_SEPARATOR.'productfeatures'.DIRECTORY_SEPARATOR."icon_$key.svg"))
+                {
+                    $values[$k]['icon'] = $block->getUrl('media/productfeatures/')."icon_$key.svg";
+                } elseif(file_exists($mediaPath.DIRECTORY_SEPARATOR.'productfeatures'.DIRECTORY_SEPARATOR."icon_$key.png"))
+                {
+                    $values[$k]['icon'] = $block->getUrl('media/productfeatures/')."icon_$key.png";
+                } else
+                {
+                    $values[$k]['icon'] = null;
+                }
+                $beschaffenheit[] = $values[$k];
+            }
+        }
+    }
+}
+?>
+
+<div class="productfeatures">
+    <?php if (empty($beschaffenheit)): ?>
+        <p class="cleanlist featurelist">&nbsp;</p>
+    <?php else: ?>
+        <ul class="cleanlist featurelist clearfix">
+            <?php foreach($beschaffenheit as $k=>$d):
+                if (isset($d['icon'])): ?>
+                    <li class="feature feature<?= $k; ?> has-icon"><img src="<?= $d['icon']; ?>" alt="<?= $d['store']; ?>" title="<?= $d['store']; ?>" /></li>
+                <?php endif; ?>
+            <?php endforeach; ?>
+            <?php foreach($beschaffenheit as $k=>$d):
+                if(!isset($d['icon'])): ?>
+                    <li class="feature feature<?= $k; ?> no-icon"><span><?= $d['store']; ?></span></li>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+    <?php echo $block->getChildHtml() ?>
+</div>

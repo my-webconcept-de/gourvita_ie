@@ -1,0 +1,263 @@
+<?php
+/**
+ * @var $block \Magezon/ShopByBrand/Block/Adminhtml/Brand/Tab/SoldItems
+ */
+$numColumns = sizeof($block->getColumns());
+?>
+<?php if ($block->getCollection()): ?>
+    <?php if ($block->canDisplayContainer()): ?>
+    <div id="<?= /* @escapeNotVerified */ $block->getId() ?>">
+        <?php else: ?>
+            <?= $block->getLayout()->getMessagesBlock()->getGroupedHtml() ?>
+        <?php endif; ?>
+        <?php if ($block->getStoreSwitcherVisibility() || $block->getDateFilterVisibility()): ?>
+            <div class="admin__data-grid-header admin__data-grid-toolbar">
+                <div class="admin__data-grid-header-row">
+                    <?php if ($block->getDateFilterVisibility()): ?>
+                        <div class="admin__filter-actions" data-role="filter-form" id="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_range') ?>">
+                            <span class="field-row">
+                                <label for="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from') ?>"
+                                       class="admin__control-support-text">
+                                    <span><?= /* @escapeNotVerified */ __('From') ?>:</span>
+                                </label>
+                                <input class="input-text no-changes required-entry admin__control-text"
+                                       type="text"
+                                       id="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from') ?>"
+                                       name="from"
+                                       value="<?= /* @escapeNotVerified */ $block->getFilter('from') ?>">
+                                <span id="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from_advice') ?>"></span>
+                            </span>
+
+                            <span class="field-row">
+                                <label for="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to') ?>"
+                                       class="admin__control-support-text">
+                                    <span><?= /* @escapeNotVerified */ __('To') ?>:</span>
+                                </label>
+                                <input class="input-text no-changes required-entry admin__control-text"
+                                       type="text"
+                                       id="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to') ?>"
+                                       name="to"
+                                       value="<?= /* @escapeNotVerified */ $block->getFilter('to') ?>"/>
+                                <span id="<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to_advice') ?>"></span>
+                            </span>
+
+                            <span class="field-row admin__control-filter">
+                                <label for="<?= /* @escapeNotVerified */ $block->getSuffixId('report_period') ?>"
+                                        class="admin__control-support-text">
+                                     <span><?= /* @escapeNotVerified */ __('Show By') ?>:</span>
+                                 </label>
+                                <select name="report_period" id="<?= /* @escapeNotVerified */ $block->getSuffixId('report_period') ?>" class="admin__control-select">
+                                    <?php foreach ($block->getPeriods() as $_value => $_label): ?>
+                                        <option value="<?= /* @escapeNotVerified */ $_value ?>" <?php if ($block->getFilter('report_period') == $_value): ?> selected<?php endif; ?>><?= /* @escapeNotVerified */ $_label ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <label for="<?= /* @escapeNotVerified */ $block->getSuffixId('show_empty_rows') ?>"
+                                        class="admin__control-support-text">
+                                     <span><?= /* @escapeNotVerified */ __('Empty Rows') ?>:</span>
+                                 </label>
+                                <select name="show_empty_rows" id="<?= /* @escapeNotVerified */ $block->getSuffixId('show_empty_rows') ?>" class="admin__control-select">
+                                    <option value="1" <?php echo ((int)$block->getFilter('show_empty_rows')==1) ? 'selected="selected"' : '' ?>><?php echo __('Yes'); ?></option>
+                                    <option value="0" <?php echo ((int)$block->getFilter('show_empty_rows')!=1) ? 'selected="selected"' : '' ?>><?php echo __('No'); ?></option>
+                                </select>
+                                <?= $block->getRefreshButtonHtml() ?>
+                            </span>
+                            <script>
+                                require([
+                                    "jquery",
+                                    "mage/calendar"
+                                ], function($){
+
+                                    $("#<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_range') ?>").dateRange({
+                                        dateFormat:"<?= /* @escapeNotVerified */ $block->getDateFormat() ?>",
+                                        buttonText:"<?= /* @escapeNotVerified */ __('Select Date') ?>",
+                                        from:{
+                                            id:"<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from') ?>"
+                                        },
+                                        to:{
+                                            id:"<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to') ?>"
+                                        }
+                                    });
+                                });
+                            </script>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($block->getChildBlock('grid.export')): ?>
+                        <?= $block->getChildHtml('grid.export') ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endif; ?>
+        <div class="admin__data-grid-wrap admin__data-grid-wrap-static">
+        <table class="data-grid" id="<?= $block->escapeHtml($block->getId()) ?>_table">
+            <?php
+            /* This part is commented to remove all <col> tags from the code. */
+            /* foreach ($block->getColumns() as $_column): ?>
+            <col <?= $_column->getHtmlProperty() ?> />
+            <?php endforeach; */
+            ?>
+            <?php if ($block->getHeadersVisibility() || $block->getFilterVisibility()): ?>
+                <thead>
+                <?php if ($block->getHeadersVisibility()): ?>
+                    <tr>
+                        <?php foreach ($block->getColumns() as $_column): ?>
+                            <?php if ($_column->getHeaderHtml() == '&nbsp;'):?>
+                                <th class="data-grid-th" data-column="<?= /* @escapeNotVerified */ $_column->getId() ?>"
+                                    <?= $_column->getHeaderHtmlProperty() ?>>&nbsp;</th>
+                            <?php else: ?>
+                                <?= $_column->getHeaderHtml() ?>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </tr>
+                <?php endif; ?>
+                <?php if ($block->getFilterVisibility()): ?>
+                    <tr class="data-grid-filters" data-role="filter-form">
+                        <?php $i = 0;
+                        foreach ($block->getColumns() as $_column): ?>
+                            <td data-column="<?= /* @escapeNotVerified */ $_column->getId() ?>" <?= $_column->getHeaderHtmlProperty() ?>>
+                                <?= $_column->getFilterHtml() ?>
+                            </td>
+                        <?php endforeach; ?>
+                    </tr>
+                <?php endif ?>
+                </thead>
+            <?php endif; ?>
+            <?php if ($block->getCountTotals()): ?>
+                <tfoot>
+                <tr class="totals">
+                    <?php foreach ($block->getColumns() as $_column): ?>
+                        <th class="<?= /* @escapeNotVerified */ $_column->getCssProperty() ?>">
+                            <?= /* @escapeNotVerified */ ($_column->hasTotalsLabel()) ? $_column->getTotalsLabel() : $_column->getRowField($_column->getGrid()->getTotals()) ?>
+                        </th>
+                    <?php endforeach; ?>
+                </tr>
+                </tfoot>
+            <?php endif; ?>
+
+            <tbody>
+            <?php if (($block->getCollection()->getSize() > 0) && (!$block->getIsCollapsed())): ?>
+                <?php foreach ($block->getCollection() as $_index => $_item): ?>
+                    <tr title="<?= /* @escapeNotVerified */ $block->getRowUrl($_item) ?>"<?php if ($_class = $block->getRowClass($_item)): ?>
+                        class="<?= /* @escapeNotVerified */ $_class ?>"<?php endif; ?> ><?php
+                        $i = 0;
+                        foreach ($block->getColumns() as $_column):
+                            if ($block->shouldRenderCell($_item, $_column)):
+                                $_rowspan = $block->getRowspan($_item, $_column);
+                                ?>
+                            <td <?= ($_rowspan ? 'rowspan="' . $_rowspan . '" ' : '') ?>
+                                class="<?= /* @escapeNotVerified */ $_column->getCssProperty() ?>
+                                        <?= /* @escapeNotVerified */ $_column->getId() == 'massaction' ? 'data-grid-checkbox-cell': '' ?>">
+                                <?= (($_html = $_column->getRowField($_item)) != '' ? $_html : '&nbsp;') ?>
+                                </td><?php
+                                if ($block->shouldRenderEmptyCell($_item, $_column)):
+                                    ?>
+                                    <td colspan="<?= /* @escapeNotVerified */ $block->getEmptyCellColspan($_item) ?>"
+                                        class="last"><?= /* @escapeNotVerified */ $block->getEmptyCellLabel() ?></td><?php
+                                endif;
+                            endif;
+                        endforeach; ?>
+                    </tr>
+                    <?php if ($_multipleRows = $block->getMultipleRows($_item)): ?>
+                        <?php foreach ($_multipleRows as $_i): ?>
+                            <tr>
+                                <?php $i = 0;
+                                foreach ($block->getMultipleRowColumns($_i) as $_column): ?>
+                                    <td class="<?= /* @escapeNotVerified */ $_column->getCssProperty() ?>
+                                        <?= /* @escapeNotVerified */ $_column->getId() == 'massaction' ? 'data-grid-checkbox-cell': '' ?>">
+                                        <?= (($_html = $_column->getRowField($_i)) != '' ? $_html : '&nbsp;') ?>
+                                    </td>
+                                <?php endforeach; ?>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+
+                    <?php if ($block->shouldRenderSubTotal($_item)): ?>
+                        <tr class="subtotals">
+                            <?php $i = 0;
+                            foreach ($block->getSubTotalColumns() as $_column): ?>
+                                <td class="<?= /* @escapeNotVerified */ $_column->getCssProperty() ?>
+                                           <?= /* @escapeNotVerified */ $_column->getId() == 'massaction' ? 'data-grid-checkbox-cell': '' ?>">
+                                    <?php /* @escapeNotVerified */ echo($_column->hasSubtotalsLabel() ? $_column->getSubtotalsLabel() :
+                                        $_column->getRowField($block->getSubTotalItem($_item))
+                                    );
+                                    ?>
+                                </td>
+                            <?php endforeach; ?>
+                        </tr>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php elseif ($block->getEmptyText()): ?>
+                <tr class="data-grid-tr-no-data">
+                    <td class="<?= /* @escapeNotVerified */ $block->getEmptyTextClass() ?>"
+                        colspan="<?= /* @escapeNotVerified */ $numColumns ?>"><?= /* @escapeNotVerified */ $block->getEmptyText() ?></td>
+                </tr>
+            <?php endif; ?>
+            </tbody>
+        </table>
+
+    </div>
+    </div>
+    <?php if ($block->canDisplayContainer()): ?>
+        <script>
+            require([
+                "jquery",
+                "validation",
+                "mage/mage",
+                "mage/adminhtml/grid"
+            ], function(jQuery){
+
+                //<![CDATA[
+                <?= /* @escapeNotVerified */ $block->getJsObjectName() ?> = new varienGrid('<?= /* @escapeNotVerified */ $block->getId() ?>', '<?= /* @escapeNotVerified */ $block->getGridUrl() ?>', '<?= /* @escapeNotVerified */ $block->getVarNamePage() ?>', '<?= /* @escapeNotVerified */ $block->getVarNameSort() ?>', '<?= /* @escapeNotVerified */ $block->getVarNameDir() ?>', '<?= /* @escapeNotVerified */ $block->getVarNameFilter() ?>');
+                <?= /* @escapeNotVerified */ $block->getJsObjectName() ?>.useAjax = '<?php if ($block->getUseAjax()): /* @escapeNotVerified */ echo $block->getUseAjax(); endif; ?>';
+                <?php if ($block->getDateFilterVisibility()): ?>
+                <?= /* @escapeNotVerified */ $block->getJsObjectName() ?>.doFilterCallback = validateFilterDate;
+                var period_date_from = $('<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from') ?>');
+                var period_date_to = $('<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to') ?>');
+                period_date_from.adviceContainer = $('<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from_advice') ?>');
+                period_date_to.adviceContainer = $('<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to_advice') ?>');
+
+                var validateFilterDate = function() {
+                    if (period_date_from && period_date_to) {
+                        var valid = true;
+                        jQuery(period_date_from).add(period_date_to).each(function() {
+                            valid = Validation.validate(this) && valid;
+                        });
+                        return valid;
+                    }
+                    else {
+                        return true;
+                    }
+                }
+                <?php endif;?>
+                <?php if ($block->getStoreSwitcherVisibility()): ?>
+                /* Overwrite function from switcher.phtml widget*/
+                switchStore = function(obj) {
+                    if (obj.options[obj.selectedIndex].getAttribute('website') == 'true') {
+                        var selectionType = 'website';
+                    } else if (obj.options[obj.selectedIndex].getAttribute('group') == 'true') {
+                        var selectionType = 'group';
+                    } else {
+                        var selectionType = 'store';
+                    }
+                    var storeParam = obj.value ? selectionType + '/' + obj.value + '/' : '';
+                    if (obj.switchParams) {
+                        storeParam += obj.switchParams;
+                    }
+                    var formParam = new Array('<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_from') ?>', '<?= /* @escapeNotVerified */ $block->getSuffixId('period_date_to') ?>', '<?= /* @escapeNotVerified */ $block->getSuffixId('report_period') ?>');
+                    var paramURL = '';
+                    var switchURL = '<?= /* @escapeNotVerified */ $block->getAbsoluteGridUrl(['_current' => false]) ?>'.replace(/(store|group|website)\/\d+\//, '');
+
+                    for (var i = 0; i < formParam.length; i++) {
+                        if ($(formParam[i]).value && $(formParam[i]).name) {
+                            paramURL += $(formParam[i]).name + '=' + escape($(formParam[i]).value) + '&';
+                        }
+                    }
+                    alert(paramURL);
+                    setLocation(switchURL + storeParam + '?' + paramURL);
+                }
+                <?php endif; ?>
+                //]]>
+
+            });
+        </script>
+    <?php endif; ?>
+<?php endif; ?>

@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+	<system>
+		<tab id="anowave" translate="label" sortOrder="1">
+			<label>Anowave Extensions</label>
+		</tab>
+		<section id="pair" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+			<label>Pair Products</label>
+			<tab>anowave</tab>
+			<resource>Anowave_Pair::anowave</resource>
+			<group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>General Options</label>
+				<field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="license" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>License</label>
+                    <frontend_model>Anowave\Package\Block\License\Field</frontend_model>
+                    <depends>
+                        <field id="*/*/active">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="settings" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Product settings</label>
+                <field id="attribute_pair" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom pair attribute</label>
+                    <source_model>Anowave\Pair\Model\System\Config\Source\Attributes</source_model>
+                    <comment>Must indicate an attribute that contains the PAIR SKU</comment>
+                </field>
+                <field id="pair_note" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Pair note</label>
+                    <comment>A note that will appear next to pair product. Used to clarify why product cannot be removed from cart.</comment>
+                </field>
+                <field id="pair_note_tooltip" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Pair note tooltip</label>
+                    <comment>Clarification tooltip text</comment>
+                </field>
+                <field id="pair_zero_price" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Force zero price</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>If enabled, the extra product will be automatically set to zero price e.g. 0</comment>
+                </field>
+                <field id="sync_quantity" translate="label" type="select" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sync quantity</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>If enabled, the extra product will be automatically set the same quantity as the main product. When this option is disabled, the extra product will always have quantity of 1.</comment>
+                </field>
+            </group>
+		</section>
+	</system>
+</config>

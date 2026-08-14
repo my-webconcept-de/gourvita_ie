@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+	<referenceContainer name="product.info.main">
+		<block class="Magezon\ShopByBrand\Block\Product\Related" name="shopbybrand.product.brands" as="brands" template="product/related.phtml"  ifconfig="shopbybrand/general/enable">
+			<arguments>
+                <argument name="block_type" xsi:type="string">logo</argument>
+            </arguments>
+		</block>
+	</referenceContainer>
+	<referenceContainer name="content">
+		<block class="Magezon\ShopByBrand\Block\Product\Related" name="brand.product.related" template="product/items.phtml" ifconfig="shopbybrand/general/enable">
+			<arguments>
+                <argument name="block_type" xsi:type="string">related</argument>
+            </arguments>
+            <block class="Magento\Catalog\Block\Product\ProductList\Item\Container" name="related.product.addto" as="addto">
+                <block class="Magento\Catalog\Block\Product\ProductList\Item\AddTo\Compare"
+                       name="related.product.addto.compare" as="compare"
+                       template="Magento_Catalog::product/list/addto/compare.phtml"/>
+            </block>
+		</block>
+	</referenceContainer>
+</page>

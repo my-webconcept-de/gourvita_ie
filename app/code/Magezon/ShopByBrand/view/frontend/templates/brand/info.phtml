@@ -1,0 +1,47 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\Brand\View
+ */
+$brand           = $block->getCurrentBrand();
+$brandHelper     = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$showLogo        = $brandHelper->getConfig('brandpage/show_logo');
+$logoWidth       = (int) $brandHelper->getConfig('brandpage/logo_width');
+$logoHeight      = (int) $brandHelper->getConfig('brandpage/logo_height');
+$showDescription = $brandHelper->getConfig('brandpage/show_description');
+$showBanner      = $brandHelper->getConfig('brandpage/show_banner');
+?>
+<?php if ($brand->getImage() || $brand->getDescription()) { ?>
+	<div class="brand-view">
+		<?php if ($brand->getImage() && $showBanner) { ?>
+			<div class="brand-image">
+				<img src="<?= $brand->getImageUrl() ?>" title="<?= $block->escapeHtml($brand->getName()) ?>" class="image" />
+			</div>
+		<?php } ?>
+		<?php if ($brand->getLogo() || $brand->getDescription()) { ?>
+			<div class="brand-info-bottom">
+				<?php if ($showLogo) { ?>
+					<?php $logoUrl = $brand->getLogoUrl(); ?>
+					<div class="brand-logo">
+						<?php
+						$styles = '';
+						if ($logoWidth) {
+							$styles .= 'width: ' . $logoWidth . 'px;';
+						}
+						if ($logoHeight) {
+							$styles .= 'height: ' . $logoHeight . 'px;';
+						}
+						if ($styles) {
+							$styles = 'style="' . $styles . '"';
+						}
+						?>
+						<img src="<?= $logoUrl ?>" alt="<?= $block->escapeHtml($brand->getName()) ?>" <?= $logoWidth ? 'width="' . $logoWidth . '"' : '' ?> <?= $logoHeight ? 'height="' . $logoHeight . '"' : '' ?> <?= $styles ?>
+						/>
+					</div>
+				<?php } ?>		
+				<?php if ($brand->getDescription() && $showDescription) { ?>
+					<div class="brand-description"><?= $brand->getDescription(true); ?></div>
+				<?php } ?>
+			</div>
+		<?php } ?>
+	</div>
+<?php } ?>

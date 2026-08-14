@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Api/etc/extension_attributes.xsd">
+    <extension_attributes for="Magento\Sales\Api\Data\OrderInterface">
+        <attribute code="wunschdatum" type="string"/>
+        <attribute code="dsgvo_dhl" type="int"/>
+        <attribute code="productoption" type="int"/>
+        <attribute code="erstbesteller" type="int"/>
+    </extension_attributes>
+</config>

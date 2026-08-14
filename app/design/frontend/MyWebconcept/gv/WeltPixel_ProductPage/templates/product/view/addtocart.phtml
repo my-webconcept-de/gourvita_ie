@@ -1,0 +1,93 @@
+<?php
+// @codingStandardsIgnoreFile
+
+/** @var $block \Magento\Catalog\Block\Product\View */
+?>
+<?php $_helper = $this->helper('WeltPixel\ProductPage\Helper\Data'); ?>
+<?php $_gentHelper = $this->helper('GEnt\Gourvita\Helper\Data'); ?>
+<?php $selectMaxValue = $_helper->getQtySelectMaxValue(); ?>
+<?php $_product = $block->getProduct(); ?>
+<?php $lieferrueckstand = ((string)$_product->getAttributeText('lieferrueckstand') == 'Ja') ?>
+<?php $_hidden = $_gentHelper->isWunschtext($_product) ? ' style="visibility: hidden; height: 0;"' : '' ?>
+<?php $buttonTitle = __('Add to Cart'); ?>
+<?php $addToCartClass = !$block->shouldRenderQuantity() ? 'full-width-btn' : ''; ?>
+<?php if ($_product->isSaleable()): ?>
+    <div class="box-tocart clearfix">
+        <div class="fieldset">
+            <?php if ($block->shouldRenderQuantity()): ?>
+                <div class="field qty"<?= $_hidden ?>>
+                    <label class="label" for="qty"><span><?php /* @escapeNotVerified */ echo __('Qty') ?></span></label>
+                    <div class="control">
+                        <div id="gv_qtycontrols_decrease" class="qtycontrols decrease">-</div>
+                        <input
+                            type="number"
+                            name="qty"
+                            id="qty"
+                            title="<?php /* @escapeNotVerified */ echo __('Qty') ?>"
+                            class="input-text qty"
+                            value="1" min="1"
+                            max="<?php echo $selectMaxValue ?>"
+                        />
+                        <div id="gv_qtycontrols_increase" class="qtycontrols increase">+</div>
+                    </div>
+                </div>
+            <?php endif; ?>
+            <div class="actions  <?php echo $addToCartClass; ?>" <?= $_hidden ?>>
+                <button type="submit"
+                        title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
+                        class="action primary tocart"
+                        id="product-addtocart-button">
+                    <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
+                </button>
+                <?php echo $block->getChildHtml('', true) ?>
+            </div>
+        </div>
+    </div>
+<?php elseif (!$lieferrueckstand): ?>
+    <div class="box-tocart not-saleable clearfix">
+        <?php echo $block->getBlockHtml('product.info.notsaleable') ?>
+    </div>
+<?php endif; ?>
+<?php if ($block->isRedirectToCartEnabled()) : ?>
+    <script type="text/x-magento-init">
+    {
+        "#product_addtocart_form": {
+            "Magento_Catalog/product/view/validation": {
+                "radioCheckboxClosest": ".nested"
+            }
+        }
+    }
+</script>
+<?php else : ?>
+    <script>
+        require([
+            'jquery',
+            'mage/mage',
+            'Magento_Catalog/product/view/validation',
+            'Magento_Catalog/js/catalog-add-to-cart'
+        ], function ($) {
+            'use strict';
+
+            $('#product_addtocart_form').mage('validation', {
+                radioCheckboxClosest: '.nested',
+                submitHandler: function (form) {
+                    var widget = $(form).catalogAddToCart({
+                        bindSubmit: false
+                    });
+
+                    widget.catalogAddToCart('submitForm', $(form));
+
+                    return false;
+                }
+            });
+
+            var qtyInput = $('#qty');
+            $('#gv_qtycontrols_increase').on('click', function() {
+                qtyInput.get(0).stepUp(1);
+            });
+            $('#gv_qtycontrols_decrease').on('click', function() {
+                qtyInput.get(0).stepDown(1);
+            });
+        });
+    </script>
+<?php endif; ?>

@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Magezon\ShopByBrand\Api\Data\CategorySearchResultsInterface" type="Magento\Framework\Api\SearchResults" />
+	<preference for="Magezon\ShopByBrand\Api\CategoryRepositoryInterface" type="Magezon\ShopByBrand\Model\CategoryRepository" />
+	<preference for="Magezon\ShopByBrand\Api\Data\CategoryInterface" type="Magezon\ShopByBrand\Model\Category" />
+	<preference for="Magezon\ShopByBrand\Api\Data\BrandSearchResultsInterface" type="Magento\Framework\Api\SearchResults" />
+	<preference for="Magezon\ShopByBrand\Api\BrandRepositoryInterface" type="Magezon\ShopByBrand\Model\BrandRepository" />
+	<preference for="Magezon\ShopByBrand\Api\Data\BrandInterface" type="Magezon\ShopByBrand\Model\Brand" />
+	<type name="Magento\Framework\EntityManager\MetadataPool">
+		<arguments>
+			<argument name="metadata" xsi:type="array">
+				<item name="Magezon\ShopByBrand\Api\Data\CategoryInterface" xsi:type="array">
+					<item name="entityTableName" xsi:type="string">shopbybrand_category_entity</item>
+					<item name="eavEntityType" xsi:type="string">shopbybrand_category</item>
+					<item name="identifierField" xsi:type="string">entity_id</item>
+					<item name="entityContext" xsi:type="array">
+						<item name="store" xsi:type="string">Magento\Store\Model\StoreScopeProvider</item>
+					</item>
+				</item>
+				<item name="Magezon\ShopByBrand\Api\Data\BrandInterface" xsi:type="array">
+					<item name="entityTableName" xsi:type="string">shopbybrand_brand_entity</item>
+					<item name="eavEntityType" xsi:type="string">shopbybrand_brand</item>
+					<item name="identifierField" xsi:type="string">entity_id</item>
+					<item name="entityContext" xsi:type="array">
+						<item name="store" xsi:type="string">Magento\Store\Model\StoreScopeProvider</item>
+					</item>
+				</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Magento\Framework\EntityManager\HydratorPool">
+		<arguments>
+			<argument name="hydrators" xsi:type="array">
+				<item name="Magezon\ShopByBrand\Api\Data\CategoryInterface" xsi:type="string">Magento\Framework\EntityManager\AbstractModelHydrator</item>
+				<item name="Magezon\ShopByBrand\Api\Data\BrandInterface" xsi:type="string">Magento\Framework\EntityManager\AbstractModelHydrator</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Magento\Catalog\Plugin\Model\Attribute\Backend\AttributeValidation">
+		<arguments>
+			<argument name="allowedEntityTypes" xsi:type="array">
+				<item name="shopbybrandCategory" xsi:type="string">Magezon\ShopBybrand\Api\Data\CategoryInterface</item>
+				<item name="shopbybrandBrand" xsi:type="string">Magezon\ShopBybrand\Api\Data\BrandInterface</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Magento\Framework\Model\Entity\RepositoryFactory">
+		<arguments>
+			<argument name="entities" xsi:type="array">
+				<item name="Magezon\ShopByBrand\Api\Data\CategoryInterface" xsi:type="string">Magezon\ShopByBrand\Api\CategoryRepositoryInterface</item>
+				<item name="Magezon\ShopByBrand\Api\Data\BrandInterface" xsi:type="string">Magezon\ShopByBrand\Api\BrandRepositoryInterface</item>
+			</argument>
+		</arguments>
+	</type>
+	<virtualType name="Magento\Catalog\EntityCreator\MetadataPool" type="Magento\Framework\EntityManager\MetadataPool">
+		<arguments>
+			<argument name="metadata" xsi:type="array">
+				<item name="Magezon\ShopByBrand\Api\Data\CategoryInterface" xsi:type="array">
+					<item name="entityContext" xsi:type="array">
+						<item name="store" xsi:type="string">Magento\Store\Model\DefaultStoreScopeProvider</item>
+					</item>
+				</item>
+				<item name="Magezon\ShopByBrand\Api\Data\BrandInterface" xsi:type="array">
+					<item name="entityContext" xsi:type="array">
+						<item name="store" xsi:type="string">Magento\Store\Model\DefaultStoreScopeProvider</item>
+					</item>
+				</item>
+			</argument>
+		</arguments>
+	</virtualType>
+	<virtualType name="Magezon\ShopByBrand\Model\ResourceModel\UpdateHandler" type="Magento\Eav\Model\ResourceModel\UpdateHandler">
+		<arguments>
+			<argument name="attributePersistor" xsi:type="object">Magezon\ShopByBrand\Model\ResourceModel\AttributePersistor</argument>
+		</arguments>
+	</virtualType>
+	<type name="Magento\Framework\EntityManager\Operation\AttributePool">
+		<arguments>
+			<argument name="extensionActions" xsi:type="array">
+				<item name="eav" xsi:type="array">
+					<item name="Magezon\ShopByBrand\Api\Data\CategoryInterface" xsi:type="array">
+						<item name="update" xsi:type="string">Magezon\ShopByBrand\Model\ResourceModel\UpdateHandler</item>
+					</item>
+					<item name="Magezon\ShopByBrand\Api\Data\BrandInterface" xsi:type="array">
+						<item name="update" xsi:type="string">Magezon\ShopByBrand\Model\ResourceModel\UpdateHandler</item>
+					</item>
+				</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Magento\Framework\EntityManager\Operation\ExtensionPool">
+		<arguments>
+			<argument name="extensionActions" xsi:type="array">
+				<item name="Magezon\ShopByBrand\Api\Data\BrandInterface" xsi:type="array">
+					<item name="read" xsi:type="array">
+						<item name="categoryBrandLinksRead" xsi:type="string">Magezon\ShopByBrand\Model\ResourceModel\Brand\Relation\Category\ReadHandler</item>
+					</item>
+					<item name="create" xsi:type="array">
+						<item name="categoryBrandLinksSave" xsi:type="string">Magezon\ShopByBrand\Model\ResourceModel\Brand\Relation\Category\SaveHandler</item>
+					</item>
+					<item name="update" xsi:type="array">
+						<item name="categoryBrandLinksSave" xsi:type="string">Magezon\ShopByBrand\Model\ResourceModel\Brand\Relation\Category\SaveHandler</item>
+					</item>
+				</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Magento\LayeredNavigation\Block\Navigation\FilterRenderer">
+		<plugin name="brand_layered_renderer" type="Magezon\ShopByBrand\Plugin\Model\FilterRenderer" sortOrder="1" />
+	</type>
+	<virtualType name="brandFilterList" type="Magento\Catalog\Model\Layer\FilterList">
+		<arguments>
+			<argument name="filterableAttributes" xsi:type="object">Magento\Catalog\Model\Layer\Category\FilterableAttributeList</argument>
+			<argument name="filters" xsi:type="array">
+				<item name="category" xsi:type="string">Magezon\ShopByBrand\Model\Layer\Filter\Category</item>
+                <item name="attribute" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Attribute</item>
+                <item name="price" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Decimal</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <!-- FIX in Magento2.1.x -->
+    <type name="Magento\Eav\Model\Entity\AttributeCache">
+        <arguments>
+            <argument name="unsupportedTypes" xsi:type="array">
+                <item name="shopbybrand_brand" xsi:type="string">shopbybrand_brand</item>
+                <item name="shopbybrand_category" xsi:type="string">shopbybrand_category</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+<!--    <preference for="Lof\ProductTags\Block\Tag\Product\TagProduct" type="GEnt\Gourvita\Block\Tag\TagProduct"/>-->
+    <virtualType name="Magento\Sales\Model\ResourceModel\Order\Grid" type="Magento\Sales\Model\ResourceModel\Grid">
+        <arguments>
+            <argument name="columns" xsi:type="array">
+                <item name="is_alcohol" xsi:type="string">sales_order.is_alcohol</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <preference for="Anowave\Pair\Observer\Cart\Update\Items\Before" type="GEnt\Gourvita\Observer\Update\Items\Before" />
+    <preference for="Anowave\Pair\Observer\Quote\AddAfter" type="GEnt\Gourvita\Observer\Update\Items\AddAfter" />
+    <preference for="Anowave\Pair\Observer\Remove" type="GEnt\Gourvita\Observer\Update\Items\Remove" />
+<!--    <preference for="Iways\PayPalPlus\Model\Api" type="GEnt\Gourvita\Model\PayPalPlus\Api" />-->
+    <preference for="Chessio\Matomo\Helper\Tracker" type="GEnt\Gourvita\Helper\Matomo\Tracker" />
+    <type name="Magento\Payment\Model\MethodList">
+        <plugin name="methodlist" type="GEnt\Gourvita\Plugin\Model\MethodList" sortOrder="1" />
+    </type>
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="minimumAmount" type="GEnt\Gourvita\Plugin\Model\MinimumAmount" sortOrder="1" />
+    </type>
+
+    <preference for="Magento\Catalog\Model\Layer\Filter\Attribute" type="GEnt\Gourvita\Model\Catalog\Layer\Filter\Attribute" />
+    <preference for="Magento\CatalogSearch\Model\Layer\Filter\Attribute" type="GEnt\Gourvita\Model\CatalogSearch\Layer\Filter\Attribute" />
+    <preference for="Magento\Catalog\Model\Layer\Filter\Item\DataBuilder" type="GEnt\Gourvita\Model\Catalog\Layer\Filter\Item\DataBuilder" />
+    <preference for="Magento\Search\Model\QueryFactory" type="GEnt\Gourvita\Model\Search\QueryFactory" />
+</config>

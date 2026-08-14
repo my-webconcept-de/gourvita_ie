@@ -1,0 +1,37 @@
+<!--
+/**
+ *
+ * @category : FME
+ * @Package  : FME_CheckoutOrderAttributesFields
+ * @Author   : FME Extensions <support@fmeextensions.com>
+ * @copyright Copyright 2018 © fmeextensions.com All right reserved
+ * @license https://fmeextensions.com/LICENSE.txt
+ */
+-->
+<select multiple class="admin__control-multiselect" data-bind="
+    attr: {
+        style: visibleHeight,
+        name: inputName,
+        id: uid,
+        size: size ? size : '6',
+        disabled: disabled,
+        'aria-describedby': noticeId,
+        placeholder: placeholder,
+        attribute_code: attributeCode,
+        acode: acode,
+        type: dtype,
+        dependable: dependable,
+        dcode: dcode,
+        did: did,
+        dvalue: dValue,
+        drequired: drequired,
+        cd: countryDepend,
+        cl: countryList,
+        dc: disableCountry
+    },
+    hasFocus: focused,
+    optgroup: options,
+    selectedOptions: value,
+    optionsValue: 'value',
+    optionsText: 'label'"
+></select>

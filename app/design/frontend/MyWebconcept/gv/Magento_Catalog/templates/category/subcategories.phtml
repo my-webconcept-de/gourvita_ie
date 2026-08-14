@@ -1,0 +1,25 @@
+<?php
+/**
+ * childcategories list template
+ *
+ * @var $block \MyWebconcept\Gourvita\Block\Catalog\Childcategories
+ */
+
+$ccats = $block->getCurrenChildCatetories();
+?>
+
+<?php if(null !== $ccats): ?>
+<div class="category-children parent-category-<?php $block->getCurrentCategory()->getId(); ?>">
+    <ul class="category-list category-children-list childlist-<?php $block->getCurrentCategory()->getId(); ?>">
+        <?php foreach($ccats as $c):
+            $cImageUrl = $iurl = $c->getImageUrl();
+            ?>
+            <li class="category-list-item child-category<?php echo ($cImageUrl)? ' has-image':''; ?>">
+                <a href="<?php echo $c->getUrl(); ?>" title="<?php echo __('Lint to subategory %1', $c->getName()); ?>"<?php echo ($cImageUrl)? ' style="background-image: url(\''.$iurl.'\');"':''; ?>>
+                    <span class="category-name"><?php echo $c->getName(); ?></span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</div>
+<?php endif; ?>

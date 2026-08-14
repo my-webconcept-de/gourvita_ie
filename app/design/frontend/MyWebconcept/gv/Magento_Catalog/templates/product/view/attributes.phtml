@@ -1,0 +1,138 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/**
+ * Product additional attributes template
+ *
+ * @var $block \Magento\Catalog\Block\Product\View\Attributes
+ */
+?>
+<?php
+    $_helper = $this->helper('Magento\Catalog\Helper\Output');
+    $_gourvitaHelper = $this->helper('MyWebconcept\Gourvita\Helper\Data');
+    $_product = $block->getProduct();
+    $coolinfo = [];
+
+    if ($attrObj = $_product->getResource()->getAttribute('productoption'))
+    {
+        $attrData = $_product->getData('productoption');
+        $attrData = explode(',', $attrData ?? '');
+        $values = [];
+        foreach ($attrData as $value) {
+            if ($attrObj->usesSource()) {
+                $text = $attrObj->getSource()->getOptionText($value);
+                $key = strtolower(preg_replace('#[^0-9a-z]+#i', '', $text));
+                if ($key == 'khlpflichtig')
+                {
+                    $coolinfo = [
+                        'label' => 'Kühlpflichtig',
+                        'text' => 'Dieser Artikel wird mit ausreichend Kühlakkus ausgeliefert.'
+                    ];
+                }
+            }
+        }
+    }
+
+?>
+<?php if ($_additional = $block->getAdditionalData()): ?>
+<?php $allergene = explode(', ', strtolower($_gourvitaHelper->getGeneralConfig('allergene/allergene', 0))); ?>
+    <div class="additional-attributes-wrapper table-wrapper">
+        <table class="data table additional-attributes" id="product-attribute-specs-table">
+            <caption class="table-caption"><?= /* @escapeNotVerified */ __('More Information') ?></caption>
+            <tbody>
+            <?php foreach ($_additional as $_data): ?>
+                <?php if ($_data['code'] == 'design_description') continue ?>
+                <tr>
+                    <?php $label = ($_data['code'] == 'nicht_rabattfahig') ? __('Rabattfähig') : __($_data['label']) ?>
+                    <th class="col label" scope="row"><?= $block->escapeHtml($label) ?></th>
+                    <td class="col data" data-th="<?= $block->escapeHtml($label) ?>">
+                        <?php if ($_data['code'] == 'nutrientcontenthint') {
+                            $data = explode(';', $_data['value']);
+                            $names = ['Energie (kJ)', 'Energie (kcal)', 'Fett (g)', 'davon gesättigte Fettsäuren (g)', 'Kohlenhydrate (g)', 'davon Zucker (g)', 'Eiweiß (g)', 'Salz (g)'];
+                            $value = '<dl class="nutrient">';
+                            foreach ($data as $idx => $d)
+                            {
+                                if (!isset($names[$idx])) continue;
+                                $value.= '<dt>'.$block->escapeHtml(__($names[$idx])).':&nbsp;</dt>';
+                                $value.= '<dd>'.str_replace(['(', ')'], '', $d).'</dd>';
+                            }
+                            $value .= '</dl>';
+                            echo $value;
+                        }
+                        elseif ($_data['code'] == 'zutaten_liste')
+                        {
+                            $zutaten = $_helper->productAttribute($_product, $_data['value'], $_data['code']);
+                            $_zutaten = explode(',', $zutaten);
+                            if (count($_zutaten))
+                            {
+                                foreach ($_zutaten as $k => $zutat)
+                                {
+                                    $zutat = trim($zutat ?? '');
+                                    $_zutat = strtolower($zutat);
+                                    $_zutaten[$k] = $zutat;
+
+                                    foreach ($allergene as $allergen)
+                                    {
+                                        if (strpos($_zutat ?? '', $allergen) !== false)
+                                        {
+                                            $_zutaten[$k] = "<strong>$zutat</strong>";
+                                            break;
+                                        }
+                                    }
+                                }
+                                $zutaten = implode(', ', $_zutaten);
+                            }
+
+                            echo '<div class="ingredients">'.$zutaten.'</div>';
+                        }
+                        elseif ($_data['code'] == 'nicht_rabattfahig') {
+                            echo in_array(mb_strtolower($_data['value']), ['nein', 'no']) ? __('Yes') : __('No');
+                        }
+                        elseif ($_data['code'] == 'rezeptlink') {
+                            echo '<a href="' . $_data['value'] . '" target="_blank">'. $_data['value'] . '</a>';
+                        }
+                        else
+                        {
+                            /* @escapeNotVerified */
+                            echo $_helper->productAttribute($_product, $_data['value'], $_data['code']);
+                        }
+                        ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            <?php if ($coolinfo): ?>
+                <tr>
+                    <th class="col label" scope="row"><?= $coolinfo['label'] ?></th>
+                    <td class="col data" data-th="<?= $coolinfo['label'] ?>"><?= $coolinfo['text'] ?></td>
+                </tr>
+            <?php endif; ?>
+
+            <?php $brandsHtml = $block->getChildHtml('brands') ?>
+            <?php if (!empty($brandsHtml)): ?>
+                <tr><th class="col label" scope="row"><?= __('Brand') ?></th><td class="col data" data-th="Marke"><?= $brandsHtml ?></td></tr>
+            <?php endif; ?>
+			<?php
+			$spt = $_gourvitaHelper->getGeneralConfig('datespecial/datespecial', 0);
+			if($_product->getSpecialPrice() != '' && $spt != '') :
+				?>
+				<tr>
+					<th class="col label" scope="row"><?php echo __('Specialprice valid min'); ?></th>
+					<td class="col data" data-th="<?php echo __('Specialprice valid min'); ?>"><?php echo $spt; ?></td>
+				</tr>
+			<?php endif; ?>
+
+            <?php $phone = $_gourvitaHelper->getConfigValue('general/imprint/telephone', 0) ?>
+            <tr>
+                <th class="col label" scope="row"><?= __("Questions?"); ?></th>
+                <td class="col data" data-th="<?= __("Questions?"); ?>"><?php echo __("Questions about the product, e.g. about ingredients, nutritional values, allergens or other information, can also be answered by telephone during business hours at %1 (normal landline rate).", $phone); ?></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+<?php endif;?>
+<?= $this->getChildHtml('catalog.product.related'); ?>

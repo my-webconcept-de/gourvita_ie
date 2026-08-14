@@ -1,0 +1,64 @@
+<?php
+// @codingStandardsIgnoreFile
+
+/** @var \MyWebconcept\Gourvita\Block\Catalog\Productattributes $block */
+
+$value = $block->getSelect('productclass', true);
+if(!empty($value)) {
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $fileSystem = $objectManager->create('\Magento\Framework\Filesystem');
+    $mediaPath = $fileSystem->getDirectoryRead(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA)->getAbsolutePath();
+
+    $key = strtolower(preg_replace('#[^0-9a-z]+#i', '', $value['admin']));
+    $dir = $mediaPath.DIRECTORY_SEPARATOR.'productclass'.DIRECTORY_SEPARATOR.$key;
+    $ddir = $mediaPath.DIRECTORY_SEPARATOR.'productclass'.DIRECTORY_SEPARATOR.'__default';
+
+    if(is_dir($dir)) {
+        $dirimages = glob($dir.DIRECTORY_SEPARATOR."*.{jpg,jpeg,png,JPG,JPEG,PNG}",GLOB_BRACE);
+        $value['image'] = (!empty($dirimages))? str_replace($dir.DIRECTORY_SEPARATOR, $block->getUrl('pub/media/productclass/').$key.'/', $dirimages[rand(0, count($dirimages)-1)]):null;
+    } elseif(is_dir($ddir)) {
+        $dirimages = glob($dir.DIRECTORY_SEPARATOR."*.{jpg,jpeg,png,JPG,JPEG,PNG}",GLOB_BRACE);
+        $value['image'] = (!empty($dirimages))? str_replace($ddir.DIRECTORY_SEPARATOR, $block->getUrl('pub/media/productclass/').'__default/', $dirimages[rand(0, count($dirimages)-1)]):null;
+    } else {
+        $value['image'] = null;
+    }
+}
+
+if(!empty($value) && isset($value['image']) && !empty($value['image'])) {
+    $wrpclass = ' has-image';
+    $groupcls = ' col-xs-12 col-sm-12 col-md-6 col-lg-6';
+    $imagecls = ' col-md-6 col-lg-6 hidden-xs hidden-sm';
+} else {
+    $wrpclass = '';
+    $groupcls = '';
+}
+?>
+<div id="gv-detailed-info-wrapper" class="product info detailed-wrapper row<?php echo $wrpclass; ?>">
+    <div id="gv-detailed-info-wrapper-groups" class="info-groups<?php echo $groupcls; ?>">
+        <?php echo $block->getChildBlock('product.info.details')->toHtml(); ?>
+    </div>
+    <?php if(!empty($value) && isset($value['image']) && !empty($value['image'])): ?>
+    <div id="gv-detailed-info-wrapper-image" class="info-image<?php echo $imagecls; ?>" style="background-image: url('<?php echo $value['image']; ?>');"></div>
+    <?php endif; ?>
+    <div class="clearfix"></div>
+</div>
+<div class="clearfix"></div>
+<script>
+    require(['jquery'],
+        function ($) {
+            $('.amrec-product-view').on('change', 'input[type=radio]', function (event) {
+                let tierpricesVisible = ($('#radio_subscribe_product').attr('checked') != 'checked');
+                $('ul.prices-tier.items').toggle(tierpricesVisible);
+            });
+        }
+    );
+</script>
+<?php if(!empty($value) && isset($value['image']) && !empty($value['image'])): ?>
+<script>
+    require(['jquery', 'Magento_Catalog/js/infoDetailsWrapper'],
+        function ($, infoDetailsWrapper) {
+            infoDetailsWrapper.init($('#gv-detailed-info-wrapper-image'), $('#gv-detailed-info-wrapper-groups'));
+        }
+    );
+</script>
+<?php endif; ?>

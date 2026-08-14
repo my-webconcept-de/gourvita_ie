@@ -1,0 +1,10 @@
+#!/bin/bash
+
+php bin/magento cache:flush
+
+rm var/cache/* -rf
+rm var/cache/page_cache/* -rf
+rm var/view_preprocessed/* -rf
+rm generated/* -rf
+rm pub/static/* -rf
+

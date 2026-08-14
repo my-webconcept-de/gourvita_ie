@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+	<default>
+		<pair>
+			<settings>
+				<pair_note><![CDATA[REFUNDABLE]]></pair_note>
+				<pair_zero_price>0</pair_zero_price>
+			</settings>
+		</pair>
+	</default>
+</config>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Shipping & Payment By Customer Groups for Magento 2
+ */-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+  <table name="amasty_methods_payment" resource="default" engine="innodb" comment="Amasty Methods Payment">
+    <column xsi:type="smallint" name="entity_id" padding="5" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+    <column xsi:type="smallint" name="website_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Website ID"/>
+    <column xsi:type="varchar" name="method" nullable="true" length="255" comment="Method"/>
+    <column xsi:type="varchar" name="group_ids" nullable="true" length="255" comment="Group Ids"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="entity_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="AMASTY_METHODS_PAYMENT_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID" table="amasty_methods_payment" column="website_id" referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+  </table>
+  <table name="amasty_methods_shipping" resource="default" engine="innodb" comment="Amasty Methods Shipping">
+    <column xsi:type="smallint" name="entity_id" padding="5" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+    <column xsi:type="smallint" name="website_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Website ID"/>
+    <column xsi:type="varchar" name="method" nullable="true" length="255" comment="Method"/>
+    <column xsi:type="varchar" name="group_ids" nullable="true" length="255" comment="Group Ids"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="entity_id"/>
+    </constraint>
+    <constraint xsi:type="foreign" referenceId="AMASTY_METHODS_SHIPPING_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID" table="amasty_methods_shipping" column="website_id" referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+  </table>
+</schema>

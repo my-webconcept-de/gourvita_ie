@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+	<event name="checkout_cart_update_items_before">
+	    <observer name="pair" instance="Anowave\Pair\Observer\Cart\Update\Items\Before" />
+	</event>
+	<event name="catalog_product_get_final_price">
+		<observer name="pair" instance="Anowave\Pair\Observer\FinalPrice" />
+	</event>
+</config>

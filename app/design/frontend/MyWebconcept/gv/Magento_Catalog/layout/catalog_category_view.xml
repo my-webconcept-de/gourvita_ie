@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="main.content">
+            <container name="category.columns.bottom" after="-" />
+
+            <referenceContainer name="category.view.container">
+                <block class="MyWebconcept\Gourvita\Block\Catalog\Childcategories" name="category.childs" template="Magento_Catalog::category/subcategories.phtml" after="-"/>
+            </referenceContainer>
+        </referenceContainer>
+        <move element="category.cms" destination="category.columns.bottom" before="-"/>
+    </body>
+</page>

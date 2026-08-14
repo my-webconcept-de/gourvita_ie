@@ -1,0 +1,25 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\Category\View
+ */
+$category        = $block->getCurrentCategory();
+$brandHelper     = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$showDescription = $brandHelper->getConfig('categorypage/show_description');
+$showBanner      = $brandHelper->getConfig('categorypage/show_banner');
+?>
+<?php if ($category->getImage() || $category->getDescription()) { ?>
+	<div class="brand-view">
+		<?php if ($category->getImage() && $showBanner) { ?>
+			<div class="brand-image">
+				<img src="<?php echo $category->getImageUrl() ?>" title="<?php echo $block->escapeHtml($category->getName()) ?>" class="image" />
+			</div>
+		<?php } ?>
+		<?php if ($category->getLogo() || $category->getDescription()) { ?>
+			<div class="brand-info-bottom">
+				<?php if ($category->getDescription() && $showDescription) { ?>
+					<div class="brand-description"><?php echo $category->getDescription(true); ?></div>
+				<?php } ?>
+			</div>
+		<?php } ?>
+	</div>
+<?php } ?>

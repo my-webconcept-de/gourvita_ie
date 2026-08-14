@@ -1,0 +1,18 @@
+{
+    "name": "mywebconcept/gv",
+    "description": "N/A",
+    "require": {
+        "weltpixel/m2-theme-frontend-weltpixel": "*"
+    },
+    "type": "magento2-theme",
+    "version": "1.0.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ]
+    }
+}

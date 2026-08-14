@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\CustomerData\AbstractItem">
+	    <plugin name="pair" type="Anowave\Pair\Plugin\Checkout\CustomerData\DefaultItem" sortOrder="10"  disabled="false" />
+	</type>
+	<type name="Magento\Framework\View\Element\Template">
+        <plugin name="pair" type="Anowave\Pair\Plugin\Template" sortOrder="100" />
+    </type>
+	<type name="Magento\Checkout\Model\Cart">
+       <plugin name="pair" type="Anowave\Pair\Plugin\Cart" sortOrder="10" disabled="false"/>
+	</type>
+</config>

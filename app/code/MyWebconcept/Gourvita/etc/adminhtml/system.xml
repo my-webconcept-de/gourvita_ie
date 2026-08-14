@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../Config/etc/system_file.xsd">
+	<system>
+		<tab id="mywebcobcept" translate="label" sortOrder="1000" class="mywebcobcept-tab">
+			<label>MyWebconcept</label>
+		</tab>
+		<section id="mwcgourvita" translate="label" type="text" showInDefault="1" showInWebsite="1" showInStore="1">
+			<class>separator-top</class>
+			<label>MyWebconcept Gourvita</label>
+			<tab>mywebcobcept</tab>
+			<resource>MyWebconcept_Gourvita::settings</resource>
+			<group id="productcallouts" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Product-Detail Callouts</label>
+				<field id="product_banner_block_first" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Product-Banner-Block First</label>
+					<comment>BannerBlock after Product-Info-Tabs</comment>
+				</field>
+				<field id="product_banner_block_closure" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Product-Banner-Block Closure</label>
+					<comment>BannerBlock before Product-Detail ends (above Blog)</comment>
+				</field>
+			</group>
+			<group id="sociallinks" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Social Top-Links</label>
+				<field id="facebook" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Facebook</label>
+				</field>
+				<field id="instagram" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Instagram</label>
+				</field>
+			</group>
+			<group id="subnavblockoptions" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Sub-Navigation-Block Options</label>
+				<field id="status" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Anzeigen auf kleinen Geräten?</label>
+					<comment>Diesen Container auf kleinen Geräten anzeigen?</comment>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="container_color" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Container Hintergrundfarbe</label>
+					<comment>HEX, RGB oder RGBA möglich, z.B. #112233, rgb(0,0,0) oder rgba(250,250,250, 0.5)</comment>
+				</field>
+				<field id="cmsblock_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>CMS-Block Id</label>
+					<comment>Kennung des CMS-Blocks</comment>
+				</field>
+			</group>
+			<group id="allergene" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Allergene</label>
+				<field id="allergene" translate="label comment" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Allergene</label>
+					<comment>komma-getrennte Liste von Wörtern die fett ausgegeben werden sollen</comment>
+				</field>
+			</group>
+			<group id="plusproductdiscount" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Rabatt für Plusprodukte und 4er-Sets</label>
+				<field id="pluscategory" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>ID der Kategorie mit Plusprodukten</label>
+					<comment>(z.B. 77 für Eilles)</comment>
+				</field>
+				<field id="plusdiscount" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>prozentualer Rabatt für Plusprodukt</label>
+					<comment>(z.B. 15)</comment>
+				</field>
+				<field id="setdiscount" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>prozentualer Rabatt für Set aus vier Produkten</label>
+					<comment>(z.B. 15)</comment>
+				</field>
+			</group>
+			<group id="wunschtext" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Wunschtext</label>
+				<field id="skus" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>SKUs der Artikel mit Wunschtext</label>
+					<comment>(kommasepariert, z.B. V0001001,V0001002)</comment>
+				</field>
+				<field id="label" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>eingestelltes Label der Option Wunschtext zur Erkennung</label>
+					<comment>(z.B. Wunschtext)</comment>
+				</field>
+			</group>
+			<group id="datespecial" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Datum für Ende Spezialpreis</label>
+				<field id="datespecial" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Datum für Ende des Spezialspreises</label>
+					<comment>(31.12.2021, wenn das Feld leer ist, wird die Datumszeile nicht angezeigt)</comment>
+				</field>
+			</group>
+			<group id="lieferrueckstand" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+				<label>Lieferrückstand</label>
+				<field id="ampeltext" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+					<label>Text vor Ampel bei Lieferrückstand</label>
+					<comment>(z.B. "Artikel ist derzeit nicht auf Lager")</comment>
+				</field>
+				<field id="extratext" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+					<label>Text zur Verfügbarkeit</label>
+					<comment>(z.B. "wieder verfügbar in 10 Tagen")</comment>
+				</field>
+			</group>
+		</section>
+	</system>
+</config>

@@ -1,0 +1,20 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+<!--    <preference for="Magenerds\BasePrice\Helper\Data" type="MyWebconcept\Gourvita\Helper\BasePrice\Data" />-->
+<!--    <preference for="FireGento\MageSetup\Plugin\Pricing\AddPriceDetailsPlugin" type="MyWebconcept\Gourvita\Plugin\MageSetup\Pricing\AddPriceDetailsPlugin" />-->
+    <preference for="Magento\Checkout\CustomerData\DefaultItem" type="MyWebconcept\Gourvita\CustomerData\DefaultItem"/>
+    <preference for="Magento\Checkout\Block\Cart\Item\Renderer" type="MyWebconcept\Gourvita\Block\Cart\Item\Renderer"/>
+    <preference for="FME\CheckoutOrderAttributesFields\Plugin\Checkout\LayoutProcessor" type="MyWebconcept\Gourvita\Plugin\Checkout\LayoutPlugin"/>
+    <preference for="Magezon\ShopByBrand\Helper\Data" type="MyWebconcept\Gourvita\Helper\Brand"/>
+
+    <!--    <type name="Magento\Theme\Model\View\Design">-->
+<!--        <arguments>-->
+<!--             <argument name="themes" xsi:type="array">-->
+<!--                 <item name="adminhtml" xsi:type="string">MyWebconcept/gv</item>-->
+<!--             </argument>-->
+<!--         </arguments>-->
+<!--    </type>-->
+
+    <type name="Magento\Catalog\Model\Product">
+        <plugin name="mywebcondept_gourvita_catalog_product" type="MyWebconcept\Gourvita\Plugin\Catalog\ProductPlugin"/>
+    </type>
+</config>

@@ -1,0 +1,895 @@
+.chockeyboard-table {
+    border-spacing: 0;
+    border-collapse: separate;
+    width: 147px;
+}
+
+.chockeyboard-preview-table{
+    margin-right: 10px;
+}
+
+.chockeyboard-table-container{
+    overflow: auto;
+    margin: 15px 0;
+}
+
+.chockeyboard-table-full td{
+    min-width: 42px;
+}
+
+.chockeyboard-table-full{
+    margin: 0 auto;
+}
+
+.active-letter{
+    opacity:0.4;
+    filter:alpha(opacity=40);
+}
+
+#chockeyboard-size-select {
+    margin: 5px 0;
+    max-width: 300px;
+    padding: 5px 35px 5px 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    height: 34px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVQ4T82STQ5AMBBGn3AI5+EubBzABeyx8nMXB+IEdjJJRwTVJhZ02fS9fPN1Al6e4CXPPwQRMAAlMHuOFAMVkOkIBZADqYdE4Aloge7YgUoSYLEkUbgBenlzLvFJcoHvBHInksyMo0kUrk1fe0DbNx4loZn5AtsSqF0lIhB4vOvFtUgiWW2wK4HXSrgSOCXfCzYpORoU1SJ0uwAAAABJRU5ErkJggg==) 96% 50% no-repeat #fff;
+    position: relative;
+}
+
+/* CAUTION: IE hackery ahead */
+#chockeyboard-size-select::-ms-expand {
+    display: none; /* remove default arrow in IE 10 and 11 */
+}
+
+/* target Internet Explorer 9 to undo the custom arrow */
+@media screen and (min-width:0\0) {
+    #chockeyboard-size-select {
+        background:none\9;
+        padding: 5px\9;
+    }
+}
+
+.letter {
+    background-image: url('../images/sprite.png');
+    margin: 0;
+    padding: 0;
+}
+
+.preview{
+    background-image: url('../images/sprite.png') !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 21px;
+    height: 21px;
+    border: 0 !important;
+}
+
+
+
+.letter-input{
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.extra-letter{
+    display: inline-block;
+    float: left;
+}
+
+.letter {
+    background-image: url('../images/sprite.png');
+    width: 42px;
+    height: 42px;
+}
+
+.chockeyboard-preview{
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.chockeyboard-extras{
+    clear: both;
+}
+
+.remodal-wrapper h1{
+    margin-top: -20px;
+}
+
+
+.preview.letter-0 {
+    background-position: -0px -0px;
+}
+.preview.letter-Ó {
+    background-position: -0px -21px;
+}
+.preview.letter-Ñ {
+    background-position: -0px -42px;
+}
+.preview.letter-Ë {
+    background-position: -0px -63px;
+}
+.preview.letter-É {
+    background-position: -0px -84px;
+}
+.preview.letter-Z {
+    background-position: -0px -105px;
+}
+.preview.letter-Y {
+    background-position: -0px -126px;
+}
+.preview.letter-X {
+    background-position: -0px -147px;
+}
+.preview.letter-W {
+    background-position: -0px -168px;
+}
+.preview.letter-V {
+    background-position: -0px -189px;
+}
+.preview.letter-U {
+    background-position: -0px -210px;
+}
+.preview.letter-T {
+    background-position: -0px -231px;
+}
+.preview.letter-S {
+    background-position: -0px -252px;
+}
+.preview.letter-R {
+    background-position: -0px -273px;
+}
+.preview.letter-Q {
+    background-position: -0px -294px;
+}
+.preview.letter-P {
+    background-position: -0px -315px;
+}
+.preview.letter-O {
+    background-position: -0px -336px;
+}
+.preview.letter-N {
+    background-position: -0px -357px;
+}
+.preview.letter-M {
+    background-position: -0px -378px;
+}
+.preview.letter-L {
+    background-position: -0px -399px;
+}
+.preview.letter-K {
+    background-position: -0px -420px;
+}
+.preview.letter-J {
+    background-position: -0px -441px;
+}
+.preview.letter-I {
+    background-position: -0px -462px;
+}
+.preview.letter-H {
+    background-position: -0px -483px;
+}
+.preview.letter-G {
+    background-position: -0px -504px;
+}
+.preview.letter-F {
+    background-position: -0px -525px;
+}
+.preview.letter-E {
+    background-position: -0px -546px;
+}
+.preview.letter-D {
+    background-position: -0px -567px;
+}
+.preview.letter-C {
+    background-position: -0px -588px;
+}
+.preview.letter-B {
+    background-position: -0px -609px;
+}
+.preview.letter-A {
+    background-position: -0px -630px;
+}
+.preview.letter-91P {
+    background-position: -0px -651px;
+}
+.preview.letter-90P {
+    background-position: -0px -672px;
+}
+.preview.letter-9 {
+    background-position: -0px -693px;
+}
+.preview.letter-89P {
+    background-position: -0px -714px;
+}
+.preview.letter-88P {
+    background-position: -0px -735px;
+}
+.preview.letter-87P {
+    background-position: -0px -756px;
+}
+.preview.letter-86P {
+    background-position: -0px -777px;
+}
+.preview.letter-85P {
+    background-position: -0px -798px;
+}
+.preview.letter-84P {
+    background-position: -0px -819px;
+}
+.preview.letter-83P {
+    background-position: -0px -840px;
+}
+.preview.letter-82P {
+    background-position: -0px -861px;
+}
+.preview.letter-81P {
+    background-position: -0px -882px;
+}
+.preview.letter-80P {
+    background-position: -0px -903px;
+}
+.preview.letter-8 {
+    background-position: -0px -924px;
+}
+.preview.letter-79P {
+    background-position: -0px -945px;
+}
+.preview.letter-78P {
+    background-position: -0px -966px;
+}
+.preview.letter-77P {
+    background-position: -0px -987px;
+}
+.preview.letter-76P {
+    background-position: -0px -1008px;
+}
+.preview.letter-75P {
+    background-position: -0px -1029px;
+}
+.preview.letter-74P {
+    background-position: -0px -1050px;
+}
+.preview.letter-73P {
+    background-position: -0px -1071px;
+}
+.preview.letter-72P {
+    background-position: -0px -1092px;
+}
+.preview.letter-71P {
+    background-position: -0px -1113px;
+}
+.preview.letter-70P {
+    background-position: -0px -1134px;
+}
+.preview.letter-7 {
+    background-position: -0px -1155px;
+}
+.preview.letter-69P {
+    background-position: -0px -1176px;
+}
+.preview.letter-68P {
+    background-position: -0px -1197px;
+}
+.preview.letter-67P {
+    background-position: -0px -1218px;
+}
+.preview.letter-66P {
+    background-position: -0px -1239px;
+}
+.preview.letter-65P {
+    background-position: -0px -1260px;
+}
+.preview.letter-64P {
+    background-position: -0px -1281px;
+}
+.preview.letter-63P {
+    background-position: -0px -1302px;
+}
+.preview.letter-62P {
+    background-position: -0px -1323px;
+}
+.preview.letter-61P {
+    background-position: -0px -1344px;
+}
+.preview.letter-60P {
+    background-position: -0px -1365px;
+}
+.preview.letter-6 {
+    background-position: -0px -1386px;
+}
+.preview.letter-59P {
+    background-position: -0px -1407px;
+}
+.preview.letter-58P {
+    background-position: -0px -1428px;
+}
+.preview.letter-57P {
+    background-position: -0px -1449px;
+}
+.preview.letter-56P {
+    background-position: -0px -1470px;
+}
+.preview.letter-55P {
+    background-position: -0px -1491px;
+}
+.preview.letter-54P {
+    background-position: -0px -1512px;
+}
+.preview.letter-53P {
+    background-position: -0px -1533px;
+}
+.preview.letter-52P {
+    background-position: -0px -1554px;
+}
+.preview.letter-51P {
+    background-position: -0px -1575px;
+}
+.preview.letter-50P {
+    background-position: -0px -1596px;
+}
+.preview.letter-5 {
+    background-position: -0px -1617px;
+}
+.preview.letter-49P {
+    background-position: -0px -1638px;
+}
+.preview.letter-48P {
+    background-position: -0px -1659px;
+}
+.preview.letter-47P {
+    background-position: -0px -1680px;
+}
+.preview.letter-46P {
+    background-position: -0px -1701px;
+}
+.preview.letter-45P {
+    background-position: -0px -1722px;
+}
+.preview.letter-44P {
+    background-position: -0px -1743px;
+}
+.preview.letter-43P {
+    background-position: -0px -1764px;
+}
+.preview.letter-4 {
+    background-position: -0px -1785px;
+}
+.preview.letter-35P {
+    background-position: -0px -1806px;
+}
+.preview.letter-32P {
+    background-position: -0px -1827px;
+}
+.preview.letter-31P {
+    background-position: -0px -1848px;
+}
+.preview.letter-3 {
+    background-position: -0px -1869px;
+}
+.preview.letter-29P {
+    background-position: -0px -1890px;
+}
+.preview.letter-28P {
+    background-position: -0px -1911px;
+}
+.preview.letter-26P {
+    background-position: -0px -1932px;
+}
+.preview.letter-24P {
+    background-position: -0px -1953px;
+}
+.preview.letter-23P {
+    background-position: -0px -1974px;
+}
+.preview.letter-22P {
+    background-position: -0px -1995px;
+}
+.preview.letter-21P {
+    background-position: -0px -2016px;
+}
+.preview.letter-2 {
+    background-position: -0px -2037px;
+}
+.preview.letter-15P {
+    background-position: -0px -2058px;
+}
+.preview.letter-14P {
+    background-position: -0px -2079px;
+}
+.preview.letter-13P {
+    background-position: -0px -2100px;
+}
+.preview.letter-12P {
+    background-position: -0px -2121px;
+}
+.preview.letter-1 {
+    background-position: -0px -2142px;
+}
+.preview.letter-09M {
+    background-position: -0px -2163px;
+}
+.preview.letter-08M {
+    background-position: -0px -2184px;
+}
+.preview.letter-07P {
+    background-position: -0px -2205px;
+}
+.preview.letter-07M {
+    background-position: -0px -2226px;
+}
+.preview.letter-06M {
+    background-position: -0px -2247px;
+}
+.preview.letter-05M {
+    background-position: -0px -2268px;
+}
+.preview.letter-04M {
+    background-position: -0px -2289px;
+}
+.preview.letter-04D {
+    background-position: -0px -2310px;
+}
+.preview.letter-03M {
+    background-position: -0px -2331px;
+}
+.preview.letter-03D {
+    background-position: -0px -2352px;
+}
+.preview.letter-02M {
+    background-position: -0px -2373px;
+}
+.preview.letter-02D {
+    background-position: -0px -2394px;
+}
+.preview.letter-023M {
+    background-position: -0px -2415px;
+}
+.preview.letter-022M {
+    background-position: -0px -2436px;
+}
+.preview.letter-021M {
+    background-position: -0px -2457px;
+}
+.preview.letter-020M {
+    background-position: -0px -2478px;
+}
+.preview.letter-01W {
+    background-position: -0px -2499px;
+}
+.preview.letter-01M {
+    background-position: -0px -2520px;
+}
+.preview.letter-01D {
+    background-position: -0px -2541px;
+}
+.preview.letter-019M {
+    background-position: -0px -2562px;
+}
+.preview.letter-018M {
+    background-position: -0px -2583px;
+}
+.preview.letter-017M {
+    background-position: -0px -2604px;
+}
+.preview.letter-016M {
+    background-position: -0px -2625px;
+}
+.preview.letter-015M {
+    background-position: -0px -2646px;
+}
+.preview.letter-014M {
+    background-position: -0px -2667px;
+}
+.preview.letter-013M {
+    background-position: -0px -2688px;
+}
+.preview.letter-012M {
+    background-position: -0px -2709px;
+}
+.preview.letter-011M {
+    background-position: -0px -2730px;
+}
+.preview.letter-010M {
+    background-position: -0px -2751px;
+}
+.letter.letter-6 {
+    background-position: -0px -2772px;
+}
+.letter.letter-010M {
+    background-position: -0px -2814px;
+}
+.letter.letter-Ñ {
+    background-position: -0px -2856px;
+}
+.letter.letter-Ë {
+    background-position: -0px -2898px;
+}
+.letter.letter-É {
+    background-position: -0px -2940px;
+}
+.letter.letter-Z {
+    background-position: -0px -2982px;
+}
+.letter.letter-Y {
+    background-position: -0px -3024px;
+}
+.letter.letter-X {
+    background-position: -0px -3066px;
+}
+.letter.letter-W {
+    background-position: -0px -3108px;
+}
+.letter.letter-V {
+    background-position: -0px -3150px;
+}
+.letter.letter-U {
+    background-position: -0px -3192px;
+}
+.letter.letter-T {
+    background-position: -0px -3234px;
+}
+.letter.letter-S {
+    background-position: -0px -3276px;
+}
+.letter.letter-R {
+    background-position: -0px -3318px;
+}
+.letter.letter-Q {
+    background-position: -0px -3360px;
+}
+.letter.letter-P {
+    background-position: -0px -3402px;
+}
+.letter.letter-O {
+    background-position: -0px -3444px;
+}
+.letter.letter-N {
+    background-position: -0px -3486px;
+}
+.letter.letter-M {
+    background-position: -0px -3528px;
+}
+.letter.letter-L {
+    background-position: -0px -3570px;
+}
+.letter.letter-K {
+    background-position: -0px -3612px;
+}
+.letter.letter-J {
+    background-position: -0px -3654px;
+}
+.letter.letter-I {
+    background-position: -0px -3696px;
+}
+.letter.letter-H {
+    background-position: -0px -3738px;
+}
+.letter.letter-G {
+    background-position: -0px -3780px;
+}
+.letter.letter-F {
+    background-position: -0px -3822px;
+}
+.letter.letter-E {
+    background-position: -0px -3864px;
+}
+.letter.letter-D {
+    background-position: -0px -3906px;
+}
+.letter.letter-C {
+    background-position: -0px -3948px;
+}
+.letter.letter-B {
+    background-position: -0px -3990px;
+}
+.letter.letter-A {
+    background-position: -0px -4032px;
+}
+.letter.letter-91P {
+    background-position: -0px -4074px;
+}
+.letter.letter-90P {
+    background-position: -0px -4116px;
+}
+.letter.letter-9 {
+    background-position: -0px -4158px;
+}
+.letter.letter-89P {
+    background-position: -0px -4200px;
+}
+.letter.letter-88P {
+    background-position: -0px -4242px;
+}
+.letter.letter-87P {
+    background-position: -0px -4284px;
+}
+.letter.letter-86P {
+    background-position: -0px -4326px;
+}
+.letter.letter-85P {
+    background-position: -0px -4368px;
+}
+.letter.letter-84P {
+    background-position: -0px -4410px;
+}
+.letter.letter-83P {
+    background-position: -0px -4452px;
+}
+.letter.letter-82P {
+    background-position: -0px -4494px;
+}
+.letter.letter-81P {
+    background-position: -0px -4536px;
+}
+.letter.letter-80P {
+    background-position: -0px -4578px;
+}
+.letter.letter-8 {
+    background-position: -0px -4620px;
+}
+.letter.letter-79P {
+    background-position: -0px -4662px;
+}
+.letter.letter-78P {
+    background-position: -0px -4704px;
+}
+.letter.letter-77P {
+    background-position: -0px -4746px;
+}
+.letter.letter-76P {
+    background-position: -0px -4788px;
+}
+.letter.letter-75P {
+    background-position: -0px -4830px;
+}
+.letter.letter-74P {
+    background-position: -0px -4872px;
+}
+.letter.letter-73P {
+    background-position: -0px -4914px;
+}
+.letter.letter-72P {
+    background-position: -0px -4956px;
+}
+.letter.letter-71P {
+    background-position: -0px -4998px;
+}
+.letter.letter-70P {
+    background-position: -0px -5040px;
+}
+.letter.letter-7 {
+    background-position: -0px -5082px;
+}
+.letter.letter-69P {
+    background-position: -0px -5124px;
+}
+.letter.letter-68P {
+    background-position: -0px -5166px;
+}
+.letter.letter-67P {
+    background-position: -0px -5208px;
+}
+.letter.letter-66P {
+    background-position: -0px -5250px;
+}
+.letter.letter-65P {
+    background-position: -0px -5292px;
+}
+.letter.letter-64P {
+    background-position: -0px -5334px;
+}
+.letter.letter-63P {
+    background-position: -0px -5376px;
+}
+.letter.letter-62P {
+    background-position: -0px -5418px;
+}
+.letter.letter-61P {
+    background-position: -0px -5460px;
+}
+.letter.letter-60P {
+    background-position: -0px -5502px;
+}
+.letter.letter-Ó {
+    background-position: -0px -5544px;
+}
+.letter.letter-59P {
+    background-position: -0px -5586px;
+}
+.letter.letter-58P {
+    background-position: -0px -5628px;
+}
+.letter.letter-57P {
+    background-position: -0px -5670px;
+}
+.letter.letter-56P {
+    background-position: -0px -5712px;
+}
+.letter.letter-55P {
+    background-position: -0px -5754px;
+}
+.letter.letter-54P {
+    background-position: -0px -5796px;
+}
+.letter.letter-53P {
+    background-position: -0px -5838px;
+}
+.letter.letter-52P {
+    background-position: -0px -5880px;
+}
+.letter.letter-51P {
+    background-position: -0px -5922px;
+}
+.letter.letter-50P {
+    background-position: -0px -5964px;
+}
+.letter.letter-5 {
+    background-position: -0px -6006px;
+}
+.letter.letter-49P {
+    background-position: -0px -6048px;
+}
+.letter.letter-48P {
+    background-position: -0px -6090px;
+}
+.letter.letter-47P {
+    background-position: -0px -6132px;
+}
+.letter.letter-46P {
+    background-position: -0px -6174px;
+}
+.letter.letter-45P {
+    background-position: -0px -6216px;
+}
+.letter.letter-44P {
+    background-position: -0px -6258px;
+}
+.letter.letter-43P {
+    background-position: -0px -6300px;
+}
+.letter.letter-4 {
+    background-position: -0px -6342px;
+}
+.letter.letter-35P {
+    background-position: -0px -6384px;
+}
+.letter.letter-32P {
+    background-position: -0px -6426px;
+}
+.letter.letter-31P {
+    background-position: -0px -6468px;
+}
+.letter.letter-3 {
+    background-position: -0px -6510px;
+}
+.letter.letter-29P {
+    background-position: -0px -6552px;
+}
+.letter.letter-28P {
+    background-position: -0px -6594px;
+}
+.letter.letter-26P {
+    background-position: -0px -6636px;
+}
+.letter.letter-24P {
+    background-position: -0px -6678px;
+}
+.letter.letter-23P {
+    background-position: -0px -6720px;
+}
+.letter.letter-22P {
+    background-position: -0px -6762px;
+}
+.letter.letter-21P {
+    background-position: -0px -6804px;
+}
+.letter.letter-2 {
+    background-position: -0px -6846px;
+}
+.letter.letter-15P {
+    background-position: -0px -6888px;
+}
+.letter.letter-14P {
+    background-position: -0px -6930px;
+}
+.letter.letter-13P {
+    background-position: -0px -6972px;
+}
+.letter.letter-12P {
+    background-position: -0px -7014px;
+}
+.letter.letter-1 {
+    background-position: -0px -7056px;
+}
+.letter.letter-09M {
+    background-position: -0px -7098px;
+}
+.letter.letter-08M {
+    background-position: -0px -7140px;
+}
+.letter.letter-07P {
+    background-position: -0px -7182px;
+}
+.letter.letter-07M {
+    background-position: -0px -7224px;
+}
+.letter.letter-06M {
+    background-position: -0px -7266px;
+}
+.letter.letter-05M {
+    background-position: -0px -7308px;
+}
+.letter.letter-04M {
+    background-position: -0px -7350px;
+}
+.letter.letter-04D {
+    background-position: -0px -7392px;
+}
+.letter.letter-03M {
+    background-position: -0px -7434px;
+}
+.letter.letter-03D {
+    background-position: -0px -7476px;
+}
+.letter.letter-02M {
+    background-position: -0px -7518px;
+}
+.letter.letter-02D {
+    background-position: -0px -7560px;
+}
+.letter.letter-023M {
+    background-position: -0px -7602px;
+}
+.letter.letter-022M {
+    background-position: -0px -7644px;
+}
+.letter.letter-021M {
+    background-position: -0px -7686px;
+}
+.letter.letter-020M {
+    background-position: -0px -7728px;
+}
+.letter.letter-01W {
+    background-position: -0px -7770px;
+}
+.letter.letter-01M {
+    background-position: -0px -7812px;
+}
+.letter.letter-01D {
+    background-position: -0px -7854px;
+}
+.letter.letter-019M {
+    background-position: -0px -7896px;
+}
+.letter.letter-018M {
+    background-position: -0px -7938px;
+}
+.letter.letter-017M {
+    background-position: -0px -7980px;
+}
+.letter.letter-016M {
+    background-position: -0px -8022px;
+}
+.letter.letter-015M {
+    background-position: -0px -8064px;
+}
+.letter.letter-014M {
+    background-position: -0px -8106px;
+}
+.letter.letter-013M {
+    background-position: -0px -8148px;
+}
+.letter.letter-012M {
+    background-position: -0px -8190px;
+}
+.letter.letter-011M {
+    background-position: -0px -8232px;
+}
+.letter.letter-0 {
+    background-position: -0px -8274px;
+}

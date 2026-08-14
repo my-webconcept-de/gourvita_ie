@@ -1,0 +1,66 @@
+diff --git a/vendor/magento/module-customer/Controller/Account/ForgotPasswordPost.php b/vendor/magento/module-customer/Controller/Account/ForgotPasswordPost.php
+index 1234567..abcdef0 100644
+--- a/vendor/magento/module-customer/Controller/Account/ForgotPasswordPost.php
++++ b/vendor/magento/module-customer/Controller/Account/ForgotPasswordPost.php
+@@ -6,6 +6,7 @@
+ use Magento\Customer\Model\Session;
+ use Magento\Customer\Model\Url;
+ use Magento\Framework\App\Action\HttpPostActionInterface;
++use Laminas\Validator\EmailAddress;
+
+ class ForgotPasswordPost extends \Magento\Customer\Controller\AbstractAccount implements HttpPostActionInterface
+ {
+@@ -62,7 +63,9 @@
+         $email = (string)$this->getRequest()->getParam('email');
+         if ($email) {
+             try {
+-                if (!\Zend_Validate::is($email, \Magento\Framework\Validator\EmailAddress::class)) {
++                $validator = new EmailAddress();
++                if (!$validator->isValid($email)) {
+                     throw new \Exception(__('Invalid email address.'));
+                 }
+
+diff --git a/vendor/magento/module-wishlist/Controller/Index/Send.php b/vendor/magento/module-wishlist/Controller/Index/Send.php
+index 1234567..abcdef0 100644
+--- a/vendor/magento/module-wishlist/Controller/Index/Send.php
++++ b/vendor/magento/module-wishlist/Controller/Index/Send.php
+@@ -21,6 +21,7 @@
+ use Magento\Wishlist\Model\WishlistProvider;
+ use Magento\Framework\Data\Form\FormKey\Validator;
+ use Magento\Framework\App\Action\HttpPostActionInterface;
++use Laminas\Validator\EmailAddress;
+
+ class Send extends \Magento\Wishlist\Controller\Index implements HttpPostActionInterface
+ {
+@@ -154,7 +155,9 @@
+             foreach ($emails as $email) {
+                 $email = trim($email);
+                 try {
+-                    if (!\Zend_Validate::is($email, \Magento\Framework\Validator\EmailAddress::class)) {
++                    $validator = new EmailAddress();
++                    if (!$validator->isValid($email)) {
+                         throw new \Exception(__('Invalid email address: %1', $email));
+                     }
+
+diff --git a/vendor/magento/module-send-friend/Model/SendFriend.php b/vendor/magento/module-send-friend/Model/SendFriend.php
+index 1234567..abcdef0 100644
+--- a/vendor/magento/module-send-friend/Model/SendFriend.php
++++ b/vendor/magento/module-send-friend/Model/SendFriend.php
+@@ -6,6 +6,7 @@
+ use Magento\Store\Model\StoreManagerInterface;
+ use Magento\Framework\Translate\Inline\StateInterface;
+ use Magento\Framework\Mail\Template\TransportBuilder;
++use Laminas\Validator\EmailAddress;
+
+ class SendFriend extends \Magento\Framework\DataObject
+ {
+@@ -262,7 +263,9 @@
+         foreach ($emails as $email) {
+             $email = trim($email);
+             try {
+-                if (!\Zend_Validate::is($email, \Magento\Framework\Validator\EmailAddress::class)) {
++                $validator = new EmailAddress();
++                if (!$validator->isValid($email)) {
+                     throw new \Exception(__('Invalid email address: %1', $email));
+                 }
+

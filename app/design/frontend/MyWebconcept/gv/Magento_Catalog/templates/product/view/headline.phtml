@@ -1,0 +1,10 @@
+<?php
+    $_product = $block->getCurrentProduct();
+    $cnt = $_product->getData('headline');
+?>
+
+<?php if (trim($cnt ?? '') != ''): ?>
+<div class="headline">
+    <?php echo $cnt; ?>
+</div>
+<?php endif; ?>

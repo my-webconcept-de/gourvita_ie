@@ -1,0 +1,15 @@
+<?php
+/** @var \MyWebconcept\Gourvita\Block\Brand $block */
+if ($brandDescription = $block->getDescription()): ?>
+
+    <?php foreach ($brandDescription as $description): ?>
+
+        <div><?php echo $block->output($description) ?></div>
+
+    <?php endforeach; ?>
+
+<?php else: ?>
+
+    <div><?php echo $block->getDefaultDescription() ?></div>
+
+<?php endif; ?>

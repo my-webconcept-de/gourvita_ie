@@ -1,0 +1,105 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\SearchForm
+ */
+$items                = $block->getItems();
+$title                = $block->getData('title');
+$placeholder          = $block->getData('placeholder');
+$showLogo             = $this->hasData('show_logo') ? $this->getData('show_logo'):true;
+$logoWidth            = $this->hasData('logo_width') ? (int) $this->getData('logo_width'):'';
+$logoHeight           = $this->hasData('logo_height') ? (int) $this->getData('logo_height'):'';
+$showProductCount     = $this->getData('show_product_count');
+$showShortDescription = $this->getData('show_short_description');
+$brands               = [];
+$k                    = 0;
+foreach ($items as $_brand) {
+	$brands[$k] = [
+		'value' => $_brand->getName(),
+		'label' => $_brand->getName(),
+		'url'   => $_brand->getUrl()
+	];
+	if ($showLogo && $_brand->getLogo()) {
+		$brands[$k]['logo'] = $_brand->getLogoUrl($logoWidth, $logoHeight);
+	}
+	if ($showProductCount) {
+		$brands[$k]['productCount'] = $_brand->getProductCount();
+	}
+	if ($showShortDescription) {
+		$brands[$k]['desc'] = $_brand->getShortDescription(true);
+	}
+	$k++;
+}
+?>
+<div class="block shopbybrand-block brand-searchform">
+	<?php if ($title): ?>
+		<div class="block-title">
+			<strong><?= $block->escapeHtml($title) ?></strong>
+		</div>
+	<?php endif ?>
+	<div class="block-content">
+		<div class="brand-searchform-inner">
+			<input type="text" placeholder="<?= $placeholder ?>" id="brand-search"/>
+		</div>
+		<div id="brand_search_autocomplete"></div>
+		<script>
+			require(['jquery','jquery/ui'], function($) {
+				var brands = <?= json_encode($brands) ?>;
+				$( "#brand-search" ).autocomplete({
+					messages: {
+						noResults: '',
+						results: function( amount ) {
+							return '';
+						}
+					},
+					source: brands,
+					appendTo: '#brand_search_autocomplete',
+					select: function( event, ui ) {
+						window.location.href = ui.item.url;
+					}
+				}).data( "ui-autocomplete" )._renderItem = function(ul,item) {
+					var $html = '<div class="brand-search_item"><a>';
+					if (item.logo) {
+						$html += '<div class="brand-search_left"><img src="' + item.logo + '" alt="' + item.label + '"/></div>';
+					}
+					$html += '<div class="brand-search_right">';
+					$html += '<div class="brand-search_item_title">' + item.label;
+					if (typeof(item.productCount)!='undefined') {
+						$html += ' <span class="brand-productcount">(' + parseInt(item.productCount) + ')</span>';
+					}
+					$html += '</div>';
+					if (item.desc) {
+						$html += '<div class="brand-search_item_shortdescription">' + item.desc + '</div>';
+					}
+					$html += '</div>';
+					$html += '</a></div>';
+					return $('<li class="ui-menu-item" data-label=' + item.label + '>').data("ui-autocomplete-item",item).append($html).appendTo( ul );
+				};
+
+				$( "#brand-search" ).focus(function(e) {
+					$('#brand_search_autocomplete .ui-autocomplete').show();
+				});
+
+				$('#brand-search').keyup(function (e) {
+		            if (e.keyCode == 38 || e.keyCode == 40) {
+		            	var $val = $(this).val();
+		            	$('#brand_search_autocomplete .ui-autocomplete li').removeClass('selected');
+		            	$('#brand_search_autocomplete .ui-autocomplete').find('li').each(function(index, el) {
+		            		if ($(this).data('label') == $val) {
+		            			$(this).addClass('selected');
+		            		}
+		            	});
+		            }
+		        });
+
+		        $('#brand_search_autocomplete').mouseout(function() {
+		        	$('#brand_search_autocomplete .ui-autocomplete li').removeClass('selected');
+		        });
+
+		        $(document).on('mouseover', '#brand_search_autocomplete .ui-autocomplete li', function(e) {
+		        	$('#brand_search_autocomplete .ui-autocomplete li').removeClass('selected');
+		        	$(this).addClass('selected');
+		        });
+			})
+		</script>
+	</div>
+</div>

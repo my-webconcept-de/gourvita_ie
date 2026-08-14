@@ -1,0 +1,724 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../Config/etc/system_file.xsd">
+	<system>
+		<section id="shopbybrand" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+			<class>separator-top</class>
+			<label>Shop By Brand</label>
+			<tab>magezon</tab>
+			<resource>Magezon_ShopByBrand::settings</resource>
+			<group id="general" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>General Settings</label>
+				<field id="version" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Current Version</label>
+					<frontend_model>Magezon\ShopByBrand\Block\Adminhtml\Renderer\Config\Version</frontend_model>
+				</field>
+				<field id="enable" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Enable Shop By Brand</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="route" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Brand Route</label>
+   					<validate>required-entry</validate> 
+					<comment><![CDATA[https://domain.com/<strong>BRAND_ROUTE</strong>]]></comment>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="url_suffix" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Url Suffix</label>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="show_toplinks" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show in Top Links</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="main_color" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Main Color</label>
+					<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Minicolors</frontend_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+			</group>
+			<group id="menu" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Menu Bar</label>
+				<field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Brand Item on Main Menu</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Title</label>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="show_logo" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Brand Logo</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="show_product_count" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Number of Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="hide_without_product" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Hide Brands Without Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="limit" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Limit</label>
+   					<validate>required-entry validate-number</validate>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+			</group>
+			<group id="brandspage" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>All Brands Page</label>
+				<group id="seo" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Search Engine Optimization</label>
+					<field id="page_title" type="text"  translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="10">
+						<label>Page Title</label>
+					</field>
+					<field id="meta_description" type="textarea"  translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="20">
+						<label>Meta Description</label>
+					</field>
+					<field id="meta_keywords" type="textarea"  translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="30">
+						<label>Meta Keywords</label>
+					</field>
+				</group>
+				<group id="featuredbrands" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Featured Brands</label>
+					<field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Enable</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Title</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="limit" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Limit</label>
+   						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="hide_without_product" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Hide Brands Without Products</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="brand_heading" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Brand Settings</label>
+						<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="show_name" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Name</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="logo_width" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Logo Width(px)</label>
+						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="logo_height" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Logo Height(px)</label>
+						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="show_product_count" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Number of Products</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_heading" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>OWL Carousel Settings</label>
+						<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_320" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Custom, iPhone Retina(>320px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_480" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Extra Small Devices, Phones(>480px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_768" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Small Devices, Tablets(>768px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_992" translate="label comment" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Medium Devices, Desktops(>992px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_1200" translate="label comment" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Large Devices, Wide Screens(>1200px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_nav" translate="label comment" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Next/Prev Buttons</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_dots" translate="label comment" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Dots Navigation</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_loop" translate="label comment" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Loop</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_margin" translate="label comment" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Margin</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="order_by" translate="label comment" type="select" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Order By</label>
+						<source_model>Magezon\ShopByBrand\Model\Config\Source\SortBy</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+				</group>
+				<group id="search_filter" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Search and Filter</label>
+					<field id="title" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Title</label>
+					</field>
+					<field id="show_searchform" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Search Form</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="show_alphabet" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Alphabet Filter</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="show_category" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Category Filter</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="hide_without_brand" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Hide Categories Without Brands</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="show_category">1</field>
+						</depends>
+					</field>
+				</group>
+				<group id="brand_listing" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Brand Listing</label>
+					<field id="group_by" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Group Brands by</label>
+						<source_model>Magezon\ShopByBrand\Model\Config\Source\GroupBy</source_model>
+					</field>
+					<field id="column" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>List Character Column</label>
+						<source_model>Magezon\ShopByBrand\Model\Config\Source\Column</source_model>
+						<depends>
+							<field id="group_by">first-character</field>
+						</depends>
+					</field>
+					<field id="brand_column" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Brand Column</label>
+						<source_model>Magezon\ShopByBrand\Model\Config\Source\BrandColumn</source_model>
+					</field>
+					<field id="hide_without_product" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Hide Brands Without Products</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="show_logo" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Brand Logo</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="logo_width" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Logo Width(px)</label>
+						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="show_logo">1</field>
+						</depends>
+					</field>
+					<field id="logo_height" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Logo Height(px)</label>
+						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="show_logo">1</field>
+						</depends>
+					</field>
+					<field id="show_name" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Brand Name</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="show_product_count" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Number of Products</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="show_name">1</field>
+						</depends>
+					</field>
+					<field id="order_by" translate="label comment" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Order By</label>
+						<source_model>Magezon\ShopByBrand\Model\Config\Source\SortBy</source_model>
+					</field>
+				</group>
+			</group>
+			<group id="productpage" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Product Page</label>
+				<field id="brand_heading" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Brand Settings</label>
+					<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+				</field>
+				<field id="enable_logo" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Enable</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="show_name" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Name</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable_logo">1</field>
+					</depends>
+				</field>
+				<field id="show_product_count" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Number of Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable_logo">1</field>
+					</depends>
+				</field>
+				<field id="show_logo" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Brand Logo</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable_logo">1</field>
+					</depends>
+				</field>
+				<field id="related_products" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Related Product Settings</label>
+					<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+				</field>
+				<field id="enable_related_products" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Enable</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="related_products_title" translate="label comment" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Title</label>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="related_products_limit" translate="label comment" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Limit</label>
+   					<validate>required-entry validate-number</validate>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_heading" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>OWL Carousel Settings</label>
+					<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_item_320" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Custom, iPhone Retina(>320px)</label>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_item_480" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Extra Small Devices, Phones(>480px)</label>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_item_768" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Small Devices, Tablets(>768px)</label>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_item_992" translate="label comment" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Medium Devices, Desktops(>992px)</label>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_item_1200" translate="label comment" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Large Devices, Wide Screens(>1200px)</label>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_nav" translate="label comment" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Next/Prev Buttons</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_dots" translate="label comment" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Dots Navigation</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+				<field id="owl_loop" translate="label comment" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Loop</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable_related_products">1</field>
+					</depends>
+				</field>
+			</group>
+			<group id="sidebar" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Sidebar</label>
+				<group id="layerednavigation" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Layered Navigation</label>
+					<field id="show_logo" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Brand Logo</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+				</group>
+				<group id="featuredbrands" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Featured Brands</label>
+					<field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Enable</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Title</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="limit" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Limit</label>
+   						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="hide_without_product" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Hide Brands Without Products</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="brand_heading" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Brand Settings</label>
+						<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="show_name" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Name</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="logo_width" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Logo Width(px)</label>
+						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="logo_height" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Logo Height(px)</label>
+						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="show_product_count" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Show Number of Products</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_heading" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>OWL Carousel Settings</label>
+						<frontend_model>Magezon\Core\Block\Adminhtml\System\Config\Form\Field\Heading</frontend_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_320" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Custom, iPhone Retina(>320px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_480" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Extra Small Devices, Phones(>480px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_768" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Small Devices, Tablets(>768px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_992" translate="label comment" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Medium Devices, Desktops(>992px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_item_1200" translate="label comment" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Large Devices, Wide Screens(>1200px)</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_nav" translate="label comment" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Next/Prev Buttons</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_dots" translate="label comment" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Dots Navigation</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_loop" translate="label comment" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Loop</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="owl_margin" translate="label comment" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Margin</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+				</group>
+				<group id="brandcategory" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Brand Category</label>
+					<field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Enable</label>
+						<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					</field>
+					<field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Title</label>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+					<field id="limit" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+						<label>Limit</label>
+   						<validate>required-entry validate-number</validate>
+						<depends>
+							<field id="enable">1</field>
+						</depends>
+					</field>
+				</group>
+			</group>
+			<group id="searchform" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Search Form</label>
+				<field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Enable</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Title</label>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="placeholder" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Place Holder</label>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="show_short_description" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Short Description</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="show_product_count" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Number of Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="show_logo" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Brand Logo</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="order_by" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Order By</label>
+					<source_model>Magezon\ShopByBrand\Model\Config\Source\SortBy</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+				<field id="hide_without_product" translate="label comment" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Hide Brands Without Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<depends>
+						<field id="enable">1</field>
+					</depends>
+				</field>
+			</group>
+			<group id="brandpage" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Brand Page</label>
+				<field id="show_logo" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Brand Logo</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="logo_width" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Logo Width(px)</label>
+					<validate>validate-number</validate>
+					<depends>
+						<field id="show_logo">1</field>
+					</depends>
+				</field>
+				<field id="logo_height" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Logo Height(px)</label>
+					<validate>validate-number</validate>
+					<depends>
+						<field id="show_logo">1</field>
+					</depends>
+				</field>
+				<field id="show_description" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Description</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="show_banner" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Banner</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+			</group>
+			<group id="categorypage" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Category Page</label>
+				<field id="show_featuredbrands" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Featured Brands</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="show_description" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Description</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="show_banner" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Show Banner</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+			</group>
+			<group id="productlisting" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Brand Names in Product Listing</label>
+				<field id="category" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Category Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="relatedproducts" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Related Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="upsellproducts" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Upsell Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="crosssellproducts" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Crossell Products</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+				<field id="catalogwidget" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Catalog Products List Widget</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+				</field>
+			</group>
+		</section>
+	</system>
+</config>

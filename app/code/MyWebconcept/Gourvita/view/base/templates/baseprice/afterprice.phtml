@@ -1,0 +1,10 @@
+<?php
+/**
+ * @var $block \MyWebconcept\Gourvita\Block\BasePrice\AfterPrice
+ */
+?>
+<?php if ($block->isEnabled() && $bptxt = $block->getBasePrice()): ?>
+    <div class="baseprice <?= $block->getRenderZone(); ?>">
+        <?php echo $bptxt ?><?php echo $block->getBasePriceEffortAddition() ?>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="top.links">
+            <referenceBlock name="header" remove="true"/>
+            <!--<block class="Magento\Theme\Block\Html\Header" name="header" as="header" before="-"></block>-->
+        </referenceBlock>
+        <referenceContainer name="header-global-promo">
+            <block name="awin.cookie" template="Magento_Theme::tracking/awin.phtml"/>
+        </referenceContainer>
+
+        <referenceBlock name="header.panel">
+            <!--<referenceContainer name="header.right" remove="true" />-->
+
+            <block class="MyWebconcept\Extend\Block\Theme\NavigationSortable" name="custom.links" after="-">
+                <arguments>
+                    <argument name="css_class" xsi:type="string">header links custom</argument>
+                </arguments>
+
+                <!--<block class="MyWebconcept\Extend\Block\Theme\LinkSortable" name="comapny-link">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Über Uns</argument>
+                        <argument name="href" xsi:type="string">ueber-uns</argument>
+                        <argument name="sortOrder" xsi:type="number">1</argument>
+                    </arguments>
+                </block>
+
+                <block class="MyWebconcept\Gourvita\Block\SocialIconLinks" name="social-icons" />-->
+            </block>
+
+            <container name="header.promo" label="Page Header Promo" htmlTag="div" htmlClass="panel headpromo" after="-">
+                <!--<block class="Magento\Framework\View\Element\Html\Link" name="aboutus.link">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">About us</argument>
+                        <argument name="path" xsi:type="string" translate="false">ueber-uns</argument>
+                        <argument name="class" xsi:type="string">about-us</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Framework\View\Element\Html\Link" name="blog.link">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Blog</argument>
+                        <argument name="path" xsi:type="string" translate="false">blog</argument>
+                        <argument name="class" xsi:type="string">about-us</argument>
+                    </arguments>
+                </block>-->
+
+                <block class="Magento\Cms\Block\Block" name="Promo">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">gourvita_topheader_links</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceBlock>
+
+<!--        <referenceBlock name="store.links">-->
+            <!-- <arguments>
+                <argument name="title" translate="true" xsi:type="string"><![CDATA[Account & Service]]></argument>
+            </arguments>-->
+<!--        </referenceBlock>-->
+
+        <referenceContainer name="header.right">
+        	<block class="Magento\Framework\View\Element\Html\Link" name="blog.link">
+        		<arguments>
+        			<argument name="label" xsi:type="string" translate="true">Blog</argument>
+        			<argument name="path" xsi:type="string" translate="false">blog</argument>
+        			<argument name="class" xsi:type="string">about-us</argument>
+            </arguments>
+        	</block>
+        </referenceContainer>
+
+    </body>
+</page>

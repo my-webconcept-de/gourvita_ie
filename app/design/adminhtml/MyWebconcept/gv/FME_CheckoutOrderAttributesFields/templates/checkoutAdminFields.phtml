@@ -1,0 +1,43 @@
+
+<?php
+    $helper = $this->helper('FME\CheckoutOrderAttributesFields\Helper\Data');
+    $order = '';
+    if ($block->getOrder()) {
+        $order = $block->getOrder();
+    } elseif ($block->getInvoice()->getOrder()) {
+        $order = $block->getInvoice()->getOrder();
+    } elseif ($block->getCreditmemo()->getOrder()) {
+        $order = $block->getCreditmemo()->getOrder();
+    } elseif ($block->getShipment()->getOrder()) {
+        $order = $block->getShipment()->getOrder();
+    }
+    if ($order) :
+        $_coaf = $order->getCoaf() ?>
+        <?php if ($_coaf != '' && count(json_decode($_coaf, true))):
+        $coafFields = json_decode($_coaf);
+        ?>
+        <section class="admin__page-section order-addresses">
+            <div class="admin__page-section-title">
+                <span class="title"><?php echo $helper->getHeading(); ?></span>
+            </div>
+            <div class="admin__page-section-item-content">
+                <table class="admin__table-secondary order-account-information-table">
+                    <?php foreach ($coafFields as $field): ?>
+                        <tr rel="">
+                            <td><?php /* @escapeNotVerified */ echo $field->admin_label ?></td>
+                            <td>
+                                <?php $value = property_exists($field, 'value') ? (is_array($field->value) ? implode(', ',$field->value) : $field->value) : ''; ?>
+                                <?php if ($field->attribute_code == 'dsgvo_dhl'): ?>
+                                    <?= empty(trim($value)) ? __('no') : __('yes') ?>
+                                <?php else: ?>
+                                    <?= $value ?>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </table>
+            </div>
+        </section>
+    <?php endif; ?>
+<?php endif; ?>
+

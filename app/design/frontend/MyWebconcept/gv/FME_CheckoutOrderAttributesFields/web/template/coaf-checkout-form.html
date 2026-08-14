@@ -1,0 +1,32 @@
+<!--
+/**
+ *
+ * @category : FME
+ * @Package  : FME_CheckoutOrderAttributesFields
+ * @Author   : FME Extensions <support@fmeextensions.com>
+ * @copyright Copyright 2018 � fmeextensions.com All right reserved
+ * @license https://fmeextensions.com/LICENSE.txt
+ */
+-->
+<div data-bind="fadeVisible: isVisible">
+    <form id="coaf-checkout-form" class="form" data-mage-init='{"validation": {}}' data-bind="attr: {'data-hasrequired': $t('* Required Fields')}">
+        <!-- ko if: isCustomerLoggedIn == 1 -->
+            <fieldset class="fieldset" data-role="coaf-fields">
+                <!-- ko foreach: getRegion('coaf-shipping-checkout-form-fields') -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+                <!--/ko-->
+            </fieldset>
+        <!--/ko-->
+            <fieldset class="fieldset" data-role="coaf-fields">
+                <!-- ko foreach: getRegion('coaf-checkout-form-fields') -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+                <!--/ko-->
+            </fieldset>
+        <!--<button type="reset">
+            <span data-bind="i18n: 'Reset'"></span>
+        </button>-->
+        <button type="button" data-bind="click: onSubmit" style="visibility:hidden" class="action">
+            <span data-bind="i18n: 'Submit'"></span>
+        </button>
+    </form>
+</div>

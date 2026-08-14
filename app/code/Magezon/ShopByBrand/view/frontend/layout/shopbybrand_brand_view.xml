@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+	<head>
+		<css src="Magento_Swatches::css/swatches.css"/>
+	</head>
+	<body>
+		<referenceContainer name="columns.top">
+			<block class="Magezon\ShopByBrand\Block\Brand\View" name="brand.info" template="brand/info.phtml"/>
+		</referenceContainer>
+
+		<referenceContainer name="content">
+			<block class="Magezon\ShopByBrand\Block\Product\ListProduct" name="layerednavigation_index_index" as="product_list" template="Magento_Catalog::product/list.phtml">
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Magento\Catalog\ViewModel\Product\OptionsData</argument>
+                </arguments>
+                <container name="category.product.list.additional" as="additional" />
+				<block class="Magento\Framework\View\Element\RendererList" name="category.product.type.details.renderers" as="details.renderers">
+					<block class="Magento\Framework\View\Element\Template" name="category.product.type.details.renderers.default" as="default"/>
+				</block>
+				<block class="Magento\Catalog\Block\Product\ProductList\Item\Container" name="category.product.addto" as="addto">
+					<block class="Magento\Catalog\Block\Product\ProductList\Item\AddTo\Compare"
+						name="category.product.addto.compare" as="compare"
+						template="Magento_Catalog::product/list/addto/compare.phtml"/>
+                </block>
+                <block class="Magento\Catalog\Block\Product\ProductList\Toolbar" name="product_list_toolbar" template="Magento_Catalog::product/list/toolbar.phtml">
+                    <block class="Magento\Theme\Block\Html\Pager" name="product_list_toolbar_pager"/>
+                </block>
+                <action method="setToolbarBlockName">
+                    <argument name="name" xsi:type="string">product_list_toolbar</argument>
+                </action>
+            </block>
+        </referenceContainer>
+			<!-- <referenceContainer name="sidebar.main">
+				<block class="Magezon\ShopByBrand\Block\Navigation" name="catalog.leftnav" as="navigation" before="-" template="Magento_LayeredNavigation::layer/view.phtml">
+					<block class="Magezon\ShopByBrand\Block\Navigation\State" name="catalog.navigation.state" as="state" template="Magento_LayeredNavigation::layer/state.phtml" />
+					<block class="Magento\LayeredNavigation\Block\Navigation\FilterRenderer" name="catalog.navigation.renderer" as="renderer" template="Magento_LayeredNavigation::layer/filter.phtml">
+						<arguments>
+							<argument name="product_layer_view_model" xsi:type="object">Magento\LayeredNavigation\ViewModel\Layer\Filter</argument>
+						</arguments>
+					</block>
+				</block>
+			</referenceContainer> -->
+		<!-- <referenceContainer name="content">
+			<block class="Magezon\ShopByBrand\Block\Brand\View" name="brand.products" template="Magento_Catalog::category/products.phtml">
+				<block class="Magezon\ShopByBrand\Block\Product\ListProduct" name="brand.products.list" as="product_list" template="Magento_Catalog::product/list.phtml">
+					<container name="category.product.list.additional" as="additional" />
+					<block class="Magento\Framework\View\Element\RendererList" name="category.product.type.details.renderers" as="details.renderers">
+						<block class="Magento\Framework\View\Element\Template" as="default"/>
+					</block>
+					<block class="Magento\Catalog\Block\Product\ProductList\Item\Container" name="category.product.addto" as="addto">
+					<block class="Magento\Catalog\Block\Product\ProductList\Item\AddTo\Compare"
+							name="category.product.addto.compare" as="compare"
+							template="Magento_Catalog::product/list/addto/compare.phtml"/>
+					</block>
+					<block class="Magento\Catalog\Block\Product\ProductList\Toolbar" name="product_list_toolbar" template="Magento_Catalog::product/list/toolbar.phtml">
+						<block class="Magento\Theme\Block\Html\Pager" name="product_list_toolbar_pager"/>
+					</block>
+					<action method="setToolbarBlockName">
+						<argument name="name" xsi:type="string">product_list_toolbar</argument>
+					</action>
+				</block>
+			</block>
+			<referenceBlock name="category.product.addto">
+				<block class="Magento\Wishlist\Block\Catalog\Product\ProductList\Item\AddTo\Wishlist"
+				name="category.product.addto.wishlist" as="wishlist" before="compare"
+				template="Magento_Wishlist::catalog/product/list/addto/wishlist.phtml"/>
+			</referenceBlock>
+			<referenceContainer name="category.product.list.additional">
+				<block class="Magento\Wishlist\Block\AddToWishlist" template="Magento_Wishlist::addto.phtml" />
+			</referenceContainer>
+		</referenceContainer> -->
+		<referenceBlock name="category.product.type.details.renderers">
+			<block class="Magento\Swatches\Block\Product\Renderer\Listing\Configurable"
+				name="category.product.type.details.renderers.configurable" as="configurable"
+				template="Magento_Swatches::product/listing/renderer.phtml"
+				ifconfig="catalog/frontend/show_swatches_in_product_list">
+				<arguments>
+					<argument name="configurable_view_model"
+						xsi:type="object">Magento\Swatches\ViewModel\Product\Renderer\Configurable</argument>
+					</arguments>
+				</block>
+			</referenceBlock>
+		<referenceContainer name="sidebar.main">
+            <!-- <block class="Magezon\ShopByBrand\Block\Navigation\Brand" name="shopbybrand.leftnav" before="-" template="Magento_LayeredNavigation::layer/view.phtml">
+                <block class="Magento\LayeredNavigation\Block\Navigation\State" name="catalogsearch.navigation.state" as="state" />
+                <block class="Magento\LayeredNavigation\Block\Navigation\FilterRenderer" name="catalogsearch.navigation.renderer" as="renderer" template="Magento_LayeredNavigation::layer/filter.phtml"
+                	>
+                	<arguments>
+                        <argument name="product_layer_view_model" xsi:type="object">Magento\LayeredNavigation\ViewModel\Layer\Filter</argument>
+                    </arguments>
+                </block>
+            </block> -->
+			<block class="Magezon\ShopByBrand\Block\SearchForm" after="shopbybrand.leftnav" name="shopbybrand.searchform" template="search_form.phtml"/>
+			<block class="Magezon\ShopByBrand\Block\ListCategory" after="shopbybrand.searchform"/>
+            <block class="Magezon\ShopByBrand\Block\Brand\FeaturedBrand" after="shopbybrand.category" ifconfig="shopbybrand/sidebar/featuredbrands/enable"/>
+        </referenceContainer>
+    </body>
+</page>

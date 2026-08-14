@@ -1,0 +1,14 @@
+<?php
+/** @var \MyWebconcept\Gourvita\Block\Catalog\Productattributes $block */
+$values = $block->getMultiselect('productoption', true);
+if(!empty($values))
+{
+    foreach ($values as $k => $d)
+    {
+        $key = strtolower(preg_replace('#[^0-9a-z]+#i', '', $d['admin']));
+        if ($key == 'khlpflichtig')
+        {
+            echo $block->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('coolinfo')->toHtml();
+        }
+    }
+}

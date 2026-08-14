@@ -1,0 +1,14 @@
+<?php
+/** @var \MyWebconcept\Gourvita\Block\Catalog\Productattributes $block */
+$values = $block->getMultiselect('productoption', true);
+if(!empty($values))
+{
+    foreach ($values as $k => $d)
+    {
+        $key = strtolower($d['admin']);
+        if ($key == 'pfand')
+        {
+            echo $block->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('pfand')->toHtml();
+        }
+    }
+}

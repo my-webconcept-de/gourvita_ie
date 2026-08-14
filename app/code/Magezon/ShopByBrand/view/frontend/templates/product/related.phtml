@@ -1,0 +1,33 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\Product\Related
+ */
+$brandHelper      = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$collection       = $block->getCollection();
+$showName         = $this->hasData('show_name') ? $this->getData('show_name') : $brandHelper->getConfig('productpage/show_name');
+$showProductCount = $this->hasData('show_product_count') ? $this->getData('show_product_count') : $brandHelper->getConfig('productpage/show_product_count');
+$showLogo         = $this->hasData('show_logo') ? (int) $this->getData('show_logo') : (int) $brandHelper->getConfig('productpage/show_logo');
+$logoWidth        = $this->hasData('logo_width') ? (int) $this->getData('logo_width') : 120;
+?>
+<?php if ($collection->count()): ?>
+<div class="product-brands shopbybrand-block">
+	<ul>
+		<?php foreach ($collection as $_brand) { ?>
+			<li>
+				<?php if ($showLogo && $_brand->getLogo()): ?>
+					<a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>">
+						<?php $logoUrl = $_brand->getLogoUrl($logoWidth); ?>
+						<img class="brand-logo" src="<?php echo $logoUrl ?>" alt="<?php echo $block->escapeHtml($_brand->getName()) ?>"/>
+					</a>
+				<?php endif; ?>
+					<p>
+						<a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>">
+							<?php if ($showName) echo $block->escapeHtml($_brand->getName()) ?>
+							<?php if ($showProductCount) { ?><span class="brand-productcount">(<?php echo $_brand->getProductCount() ?>)</span><?php } ?>
+						</a>
+					</p>
+			</li>
+		<?php } ?>
+	</ul>
+</div>
+<?php endif; ?>

@@ -1,0 +1,33 @@
+.admin__action-multiselect-menu-inner-item {
+	display: block;
+}
+
+.col-position .admin__grid-control-value {
+	display: none;
+}
+
+.col-position,
+.col-is_active {
+	width: 100px;
+}
+
+.col-position input {
+	max-width: 80px;
+}
+
+#shopbybrand_brand_solditems_table .col-period{
+	width: 180px;
+}
+
+#shopbybrand_brand_solditems_table .col-qty_ordered {
+	width: 120px;
+}
+
+#shopbybrand_category_brands .col-action {
+	width: 10px;
+	text-align: center;
+}
+
+#shopbybrand_category_brands .col-entity_id {
+	width: 1%;
+}

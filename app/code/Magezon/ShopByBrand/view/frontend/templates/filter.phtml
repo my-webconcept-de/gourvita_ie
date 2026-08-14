@@ -1,0 +1,257 @@
+<?php
+/**
+ * @var $block \Magezon\ShopByBrand\Block\Filter
+ */
+$brandHelper        = $this->helper('Magezon\ShopByBrand\Helper\Data');
+$filters            = $block->getFilters();
+$title              = $brandHelper->getConfig('brandspage/search_filter/title');
+$column             = $brandHelper->getConfig('brandspage/brand_listing/column');
+$groupBy            = $brandHelper->getConfig('brandspage/brand_listing/group_by');
+$brandColumn        = $brandHelper->getConfig('brandspage/brand_listing/brand_column');
+$showLogo           = $brandHelper->getConfig('brandspage/brand_listing/show_logo');
+$logoWidth          = $brandHelper->getConfig('brandspage/brand_listing/logo_width');
+$logoHeight         = $brandHelper->getConfig('brandspage/brand_listing/logo_height');
+$showName           = $brandHelper->getConfig('brandspage/brand_listing/show_name');
+$showProductCount   = $brandHelper->getConfig('brandspage/brand_listing/show_product_count');
+$showSearchForm     = $brandHelper->getConfig('brandspage/search_filter/show_searchform');
+$showAlphabetFilter = $brandHelper->getConfig('brandspage/search_filter/show_alphabet');
+$showCategoryFilter = $this->getCurrentCategory() ? false : $brandHelper->getConfig('brandspage/search_filter/show_category');
+$hideWithoutBrand   = $brandHelper->getConfig('brandspage/search_filter/hide_without_brand');
+?>
+<div id="brand-filter" class="block shopbybrand-block">
+	<?php if ($title || $showSearchForm): ?>
+		<div class="block-title">
+			<?php if ($title): ?>
+				<strong><?php echo $title; ?></strong>
+			<?php endif; ?>
+			<?php if ($showSearchForm): ?>
+				<?php echo $block->getChildHtml('search.form'); ?>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
+	<div class="block-content">
+		<?php if ($showAlphabetFilter) { ?>
+			<ul class="filter-items">
+				<li class="filter-item"><a class="filter-item selected" data-filter="all"><?php echo __('All') ?></a></li>
+				<?php foreach ($filters as $k => $_filter) { ?>
+					<li><a class="<?php echo count($_filter	['brands']) ? 'filter-item' : 'disabled' ?>" data-filter="<?php echo $k ?>"><?php echo $_filter['label'] ?></a></li>
+				<?php } ?>
+			</ul>
+		<?php } ?>
+
+		<?php if ($showCategoryFilter) { ?>
+			<?php $categoryCollection = $block->getCategoryCollection(); ?>
+			<ul class="brand-category">
+				<?php foreach ($categoryCollection as $_category) { ?>
+					<li><a id="brand-cat-<?php echo $_category->getId() ?>" data-id="<?php echo $_category->getId() ?>" class="category-item cat-<?php echo $_category->getId() ?>"><span class="cat-close">x</span><span><?php echo $_category->getName() ?></span> (<span class="brand-count">0</span>)</a></li>
+				<?php } ?>
+			</ul>
+		<?php } ?>
+
+		<div class="brand-items filter-col<?php echo $column ?> brand-col<?php echo $brandColumn ?>">
+
+			<?php if ($groupBy == 'first-character') { ?>
+				<?php foreach ($filters as $k => $_filter) { ?>
+					<?php if (count($_filter['brands'])) { ?>
+						<div class="brand-item-block brand-filter-<?php echo $k ?> selected">
+							<div class="brand-item-block_inner">
+								<?php if ($groupBy == 'first-character'): ?>
+									<div class="brand-item-title">
+										<strong><?php echo $_filter['label'] ?></strong>
+									</div>
+								<?php endif; ?>
+								<ul>
+									<?php foreach ($_filter['brands'] as $_brand): ?>
+										<?php if ($showName || $showLogo): ?>
+											<li class="brand-item brand-item-<?php echo $_brand->getNameFirstCharacter() ?>" data-id="<?php echo $_brand->getId(); ?>" data-char="<?php echo $_brand->getNameFirstCharacter() ?>" data-cat="<?php echo implode(',', $_brand->getCategoryIds()); ?>">
+												<div class="brand-item-inner <?php echo $showLogo ? 'show-logo':'' ?>">
+													<div class="brand-item-info">
+														<?php if ($showLogo && $_brand->getLogo()) { ?>
+														<?php if ($logoWidth) {
+															$logoUrl = $_brand->getLogoUrl($logoWidth, $logoHeight);
+														} else {
+															$logoUrl = $_brand->getLogoUrl();
+														} ?>
+															<a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>"><img  src="<?php echo $logoUrl ?>" alt="<?php echo $block->escapeHtml($_brand->getName()) ?>" <?php echo $logoWidth ? 'width="' . $logoWidth . '"' : '' ?> <?php echo $logoHeight ? 'height="' . $logoHeight . '"' : '' ?> /></a>
+														<?php } ?>
+														<?php if ($showName) { ?>
+														<div class="brand-item-name"><a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>"><?php echo $block->escapeHtml($_brand->getName()); ?> <?php if ($showProductCount) { ?><span class="brand-productcount">(<?php echo $_brand->getProductCount() ?>)</span><?php } ?></a></div>
+														<?php } ?>
+													</div>
+												</div>
+											</li>
+										<?php endif; ?>
+									<?php endforeach; ?>
+								</ul>
+							</div>
+						</div>
+					<?php } ?>
+				<?php } ?>
+			<?php } ?>
+
+			<?php if ($groupBy == 'grid') { ?>
+				<?php $collection = $block->getCollection(); ?>
+				<ul>
+					<?php foreach ($collection as $_brand): ?>
+						<?php if ($showName || $showLogo): ?>
+							<li class="brand-item brand-item-<?php echo $_brand->getNameFirstCharacter() ?>" data-id="<?php echo $_brand->getId(); ?>" data-char="<?php echo $_brand->getNameFirstCharacter() ?>" data-cat="<?php echo implode(',', $_brand->getCategoryIds()); ?>">
+								<div class="brand-item-inner <?php echo $showLogo ? 'show-logo':'' ?>">
+									<div class="brand-item-info">
+										<?php if ($showLogo && $_brand->getLogo()) { ?>
+										<?php if ($logoWidth) {
+											$logoUrl = $_brand->getLogoUrl($logoWidth, $logoHeight);
+										} else {
+											$logoUrl = $_brand->getLogoUrl();
+										} ?>
+											<a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>"><img  src="<?php echo $logoUrl ?>" alt="<?php echo $block->escapeHtml($_brand->getName()) ?>" <?php echo $logoWidth ? 'width="' . $logoWidth . '"' : '' ?> <?php echo $logoHeight ? 'height="' . $logoHeight . '"' : '' ?> /></a>
+										<?php } ?>
+										<?php if ($showName) { ?>
+										<div class="brand-item-name"><a href="<?php echo $_brand->getUrl() ?>" title="<?php echo $block->escapeHtml($_brand->getName()) ?>"><?php echo $block->escapeHtml($_brand->getName()); ?> <?php if ($showProductCount) { ?><span class="brand-productcount">(<?php echo $_brand->getProductCount() ?>)</span><?php } ?></a></div>
+										<?php } ?>
+									</div>
+								</div>
+							</li>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</ul>
+			<?php } ?>
+		</div>
+
+		<script>
+			require(['jquery'], function($) {
+				$( window ).resize(function() {
+					$('.brand-items .brand-item-inner').height('');
+					var brandItemHeight = 0;
+					$('.brand-items').find('.brand-item-inner').each(function(i, e) {
+						if ($(this).height() > brandItemHeight) {
+							brandItemHeight = $(this).height();
+						}
+					});
+					$('.brand-items .brand-item-inner').height(brandItemHeight);
+				}).resize();
+
+				<?php if ($showCategoryFilter) { ?>
+					var loadCategoryBrandCount = function() {
+						$('.brand-category .category-item .brand-count').text(0);
+						$('.brand-items').find('.brand-item').each(function(i, e) {
+							if (!$(this).height() || $(this).hasClass('cat-disabled') || $(this).hasClass('char-disabled')) return;
+							var $categories = $(this).data('cat');
+							if ($categories) {
+								if ($.isNumeric($categories)) {
+									$categories = [$categories.toString()];
+								} else {
+									$categories = $categories.split(',');
+								}
+								for (var x = 0; x < $categories.length; x++) {
+									var $count = parseInt($('#brand-cat-' + $categories[x] + ' .brand-count').text()) + 1;
+									$('#brand-cat-' + $categories[x] + ' .brand-count').text($count);
+								}
+							}
+						});
+						$('.brand-category .category-item .brand-count').each(function(index, el) {
+							if (parseInt($(this).text()) > 0) {
+								$(this).parent().removeClass('hidden');
+							} else {
+								$(this).parent().addClass('hidden');
+							}
+						});
+					}
+					loadCategoryBrandCount();
+					<?php if ($hideWithoutBrand) { ?>
+					jQuery(document).ready(function($) {
+						$('.brand-category .category-item .brand-count').each(function(index, el) {
+							if (parseInt($(this).text()) <= 0) {
+								$(this).parents('li').remove();
+							}
+						});
+					});
+					<?php } ?>
+				<?php } ?>
+
+				<?php if ($showAlphabetFilter) { ?>
+					$('.filter-items .filter-item').click(function(e) {
+						$('.brand-items .cat-disabled').removeClass('cat-disabled');
+						<?php if ($showCategoryFilter) { ?>
+							$('.brand-category .category-item').removeClass('selected');
+						<?php } ?>
+
+						var $filter = $(this).data('filter');
+						if ($filter) {
+							if ($filter == 'all') {
+								$('.brand-items .brand-item').removeClass('char-disabled');
+							} else if ($filter == 'number') {
+								$('.brand-items .brand-item').addClass('char-disabled');
+								for (var i = 0; i < 9; i++) {
+									console.log($('.brand-items .brand-item-' + i));
+									$('.brand-items .brand-item-' + i).removeClass('char-disabled');
+								}
+							} else {
+								$('.brand-items .brand-item').addClass('char-disabled');
+								$('.brand-items .brand-item-' + $filter).removeClass('char-disabled');
+							}
+							$('.brand-items').find('.brand-item-block').each(function(index, el) {
+								if ($(this).find('.brand-item').length == $(this).find('.char-disabled').length) {
+									$(this).removeClass('selected');
+								} else {
+									$(this).addClass('selected');
+								}
+							});
+							$('.filter-items .filter-item').removeClass('selected');
+							$(this).toggleClass('selected');
+							<?php if ($showCategoryFilter) { ?>
+								loadCategoryBrandCount();
+							<?php } ?>
+						}
+					});
+				<?php } ?>
+
+				<?php if ($showCategoryFilter) { ?>
+					var categoryFilter = function() {
+						var $catFilters = [];
+						$('.brand-category .category-item.selected').each(function(i, el) {
+							$catFilters[i] = $(this).data('id').toString();
+						});
+						if ($catFilters.length) {
+								$('.brand-items').find('.brand-item').each(function(i, e) {
+									if ($(this).hasClass('char-disabled')) {
+										return;
+									}
+									var $categories = $(this).data('cat');
+									if ($categories) {
+										if ($.isNumeric($categories)) {
+											$categories = [$categories.toString()];
+										} else {
+											$categories = $categories.split(',');
+										}
+										var $validate = true;
+										for (var x = 0; x < $catFilters.length; x++) {
+											if ($.inArray($catFilters[x], $categories) == -1) {
+												$validate = false;
+											}
+										}
+										if (!$validate) {
+											$(this).addClass('cat-disabled');
+										} else {
+											$(this).removeClass('cat-disabled');
+										}
+									} else {
+										$(this).addClass('cat-disabled');
+									}
+								});
+
+						} else {
+							$('.brand-items').find('.cat-disabled').removeClass('cat-disabled');
+						}
+						loadCategoryBrandCount();
+					}
+
+					$('.brand-category .category-item').click(function(e) {
+						if ($(this).hasClass('hidden')) return;
+						$(this).toggleClass('selected');
+						categoryFilter();
+					});
+				<?php } ?>
+			})
+		</script>
+	</div>
+</div>

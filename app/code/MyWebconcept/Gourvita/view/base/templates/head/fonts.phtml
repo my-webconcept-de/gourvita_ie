@@ -1,0 +1,15 @@
+<?php
+
+// @codingStandardsIgnoreFile
+
+/** @var $block \WeltPixel\FrontendOptions\Block\Head\Fonts */
+?>
+<?php
+    $loadFontsAsync = $block->isAsyncFontLoadEnabled();
+    $asyncFontOptions = $block->getAsyncFontFamilyOptions();
+    $fontUrl = $block->getGoogleFonts();
+
+?>
+<?php if (!$loadFontsAsync && $fontUrl) : ?>
+<?php elseif ($loadFontsAsync && count($asyncFontOptions)) : ?>
+<?php endif; ?>

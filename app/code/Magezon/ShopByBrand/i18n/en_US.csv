@@ -1,0 +1,217 @@
+Back,Back
+"Delete Brand","Delete Brand"
+"Are you sure you want to do this?","Are you sure you want to do this?"
+Save,Save
+"Save & New","Save & New"
+"Save & Duplicate","Save & Duplicate"
+"Save & Close","Save & Close"
+"View Brand","View Brand"
+ID,ID
+Name,Name
+SKU,SKU
+Price,Price
+"Attribute Set","Attribute Set"
+Status,Status
+Visibility,Visibility
+Position,Position
+Interval,Interval
+Total,Total
+Product,Product
+"Order Quantity","Order Quantity"
+CSV,CSV
+"Excel XML","Excel XML"
+Refresh,Refresh
+"Delete Category","Delete Category"
+"View Category","View Category"
+"URL Key","URL Key"
+Action,Action
+"Create Brand","Create Brand"
+"Add New Category","Add New Category"
+"Manage Categories","Manage Categories"
+Settings,Settings
+"Add New Brand","Add New Brand"
+"Manage Brands","Manage Brands"
+"Flush Images Cache","Flush Images Cache"
+"User Guide","User Guide"
+"Change Log","Change Log"
+"Get Support","Get Support"
+Brands,Brands
+"You deleted the brand.","You deleted the brand."
+"We can't find a brand to delete.","We can't find a brand to delete."
+"This brand no longer exists.","This brand no longer exists."
+"Please correct the data sent.","Please correct the data sent."
+"Something went wrong while saving the brand.","Something went wrong while saving the brand."
+"A total of %1 record(s) have been deleted.","A total of %1 record(s) have been deleted."
+"A total of %1 record(s) have been updated.","A total of %1 record(s) have been updated."
+"Something went wrong while updating the brand(s) status.","Something went wrong while updating the brand(s) status."
+"New Brand","New Brand"
+"Manage ShopByBrand Brands","Manage ShopByBrand Brands"
+"Attribute ""%1"" is required.","Attribute ""%1"" is required."
+"You saved the brand.","You saved the brand."
+"You duplicated the brand.","You duplicated the brand."
+"An error occured while clearing the image cache.","An error occured while clearing the image cache."
+"You deleted the category.","You deleted the category."
+"We can't find a category to delete.","We can't find a category to delete."
+"This category no longer exists.","This category no longer exists."
+Categories,Categories
+"Manage Brand Categories","Manage Brand Categories"
+"Something went wrong while saving the category.","Something went wrong while saving the category."
+"Something went wrong while updating the category(s) status.","Something went wrong while updating the category(s) status."
+"New Category","New Category"
+"Manage ShopByBrand Categories","Manage ShopByBrand Categories"
+"You saved the category.","You saved the category."
+"You duplicated the category.","You duplicated the category."
+"Something went wrong while getting the image url.","Something went wrong while getting the image url."
+"Please make sure attribute ""%s"" is not empty.","Please make sure attribute ""%s"" is not empty."
+"Brand with specified URL Key not found","Brand with specified URL Key not found"
+"Invalid in Store column(store doesn't exist?)","Invalid in Store column(store doesn't exist?)"
+"URL Key is empty","URL Key is empty"
+"Orphan rows that will be skipped due default row errors","Orphan rows that will be skipped due default row errors"
+"Could not save brand: %1","Could not save brand: %1"
+"Cannot delete brand with id %1","Cannot delete brand with id %1"
+"Could not save category: %1","Could not save category: %1"
+"Cannot delete category with id %1","Cannot delete category with id %1"
+"First Character","First Character"
+Grid,Grid
+"Newest First","Newest First"
+Random,Random
+Alphabetically,Alphabetically
+"Product Count","Product Count"
+Brand,Brand
+"We cannot determine the field name.","We cannot determine the field name."
+"The brand URL key for specificed store already exists.","The brand URL key for specificed store already exists."
+"The brand URL key contains capital letters or disallowed symbols.","The brand URL key contains capital letters or disallowed symbols."
+"The brand URL key cannot be made of only numbers.","The brand URL key cannot be made of only numbers."
+"Invalid attribute identifier for filter (%1)","Invalid attribute identifier for filter (%1)"
+"URL key for specificed store already exists.","URL key for specificed store already exists."
+ShopByBrand,ShopByBrand
+Edit,Edit
+Delete,Delete
+"Delete %1","Delete %1"
+"Are you sure you want to delete a %1 record?","Are you sure you want to delete a %1 record?"
+[GLOBAL],[GLOBAL]
+[WEBSITE],[WEBSITE]
+"[STORE VIEW]","[STORE VIEW]"
+From,From
+To,To
+"Show By","Show By"
+"Empty Rows","Empty Rows"
+Yes,Yes
+No,No
+"Select Date","Select Date"
+All,All
+item,item
+items,items
+"Add to Cart","Add to Cart"
+"In stock","In stock"
+"Out of stock","Out of stock"
+Category,Category
+"General Settings","General Settings"
+"Current Version","Current Version"
+"Enable ShopByBrand","Enable ShopByBrand"
+"Brand Route","Brand Route"
+https://domain.com/<strong>BRAND_ROUTE</strong>,https://domain.com/<strong>BRAND_ROUTE</strong>
+"Show in Top Links","Show in Top Links"
+"Menu Bar","Menu Bar"
+"Show Brand Item on Main Menu","Show Brand Item on Main Menu"
+Title,Title
+"Show Number of Products","Show Number of Products"
+"Hide Brands Without Products","Hide Brands Without Products"
+Limit,Limit
+"All Brands Page","All Brands Page"
+"Search Engine Optimization","Search Engine Optimization"
+"Page Title","Page Title"
+"Meta Description","Meta Description"
+"Meta Keywords","Meta Keywords"
+"Featured Brands","Featured Brands"
+Enable,Enable
+"Brand Settings","Brand Settings"
+"Show Name","Show Name"
+"Logo Width(px)","Logo Width(px)"
+"Logo Height(px)","Logo Height(px)"
+"OWL Carousel Settings","OWL Carousel Settings"
+"Custom, iPhone Retina(>320px)","Custom, iPhone Retina(>320px)"
+"Extra Small Devices, Phones(>480px)","Extra Small Devices, Phones(>480px)"
+"Small Devices, Tablets(>768px)","Small Devices, Tablets(>768px)"
+"Medium Devices, Desktops(>992px)","Medium Devices, Desktops(>992px)"
+"Large Devices, Wide Screens(>1200px)","Large Devices, Wide Screens(>1200px)"
+"Next/Prev Buttons","Next/Prev Buttons"
+"Dots Navigation","Dots Navigation"
+Loop,Loop
+Margin,Margin
+"Order By","Order By"
+"Search and Filter","Search and Filter"
+"Show Search Form","Show Search Form"
+"Show Alphabet Filter","Show Alphabet Filter"
+"Show Category Filter","Show Category Filter"
+"Hide Categories Without Brands","Hide Categories Without Brands"
+"Brand Listing","Brand Listing"
+"Group Brands by","Group Brands by"
+Column,Column
+"Brand Column","Brand Column"
+"Show Brand Logo","Show Brand Logo"
+"Show Brand Name","Show Brand Name"
+"Product Page","Product Page"
+"Related Product Settings","Related Product Settings"
+Sidebar,Sidebar
+"Layered Navigation","Layered Navigation"
+"Brand Category","Brand Category"
+"Search Form","Search Form"
+"Place Holder","Place Holder"
+"Show Short Description","Show Short Description"
+"Brand Page","Brand Page"
+"Show Description","Show Description"
+"Show Banner","Show Banner"
+"Category Page","Category Page"
+"Show FeaturedBrands","Show FeaturedBrands"
+"ShopByBrand Brand List","ShopByBrand Brand List"
+"Custom Class","Custom Class"
+"Brand IDs","Brand IDs"
+"Brand Ids which you want to show. Example: 1, 5, 8, 10,etc","Brand Ids which you want to show. Example: 1, 5, 8, 10,etc"
+"Featured Brand","Featured Brand"
+"Number of Brands to Display","Number of Brands to Display"
+"Logo Width","Logo Width"
+"Logo Height","Logo Height"
+"OwlCarousel Settings","OwlCarousel Settings"
+"Items per Column","Items per Column"
+"Auto Play","Auto Play"
+"Auto Play Hover Pause","Auto Play Hover Pause"
+"Auto Play Timeout","Auto Play Timeout"
+"Lazy Load","Lazy Load"
+"Right To Left","Right To Left"
+"Mouse Drag","Mouse Drag"
+"Touch Drag","Touch Drag"
+"Pull Drag","Pull Drag"
+"General Information","General Information"
+"Enable Brand","Enable Brand"
+"Brand Name","Brand Name"
+"Is Featured2","Is Featured2"
+Logo,Logo
+Banner,Banner
+Layout,Layout
+Content,Content
+"Short Description","Short Description"
+Description,Description
+"Meta Title","Meta Title"
+"Brand Information","Brand Information"
+"Is Featured","Is Featured"
+"Include in Menu","Include in Menu"
+"Products in Brand","Products in Brand"
+"Sold Items","Sold Items"
+"All Store Views","All Store Views"
+"Store View","Store View"
+"Are you sure you want to delete selected items?","Are you sure you want to delete selected items?"
+"Delete items","Delete items"
+"Change status","Change status"
+Disable,Disable
+Featured,Featured
+"Meta KeyWords","Meta KeyWords"
+Created,Created
+Modified,Modified
+"Store Id","Store Id"
+"Category Information","Category Information"
+"Enable Category","Enable Category"
+"Category Name","Category Name"
+"Include in Sidebar","Include in Sidebar"
+"Brands in Category","Brands in Category"
+Image,Image

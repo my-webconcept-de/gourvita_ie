@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+	<!-- CATEGORY -->
+	<route url="/V1/shopByBrandCategory/:categoryId" method="GET">
+		<service class="Magezon\ShopByBrand\Api\CategoryRepositoryInterface" method="get"/>
+		<resources>
+			<resource ref="Magezon_ShopByBrand::category"/>
+		</resources>
+	</route>
+	<route url="/V1/shopByBrandCategory/search" method="GET">
+        <service class="Magezon\ShopByBrand\Api\CategoryRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::category"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandCategory" method="POST">
+        <service class="Magezon\ShopByBrand\Api\CategoryRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::category"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandCategory/:id" method="PUT">
+        <service class="Magezon\ShopByBrand\Api\CategoryRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::category"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandCategory/:categoryId" method="DELETE">
+        <service class="Magezon\ShopByBrand\Api\CategoryRepositoryInterface" method="deleteById"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::category"/>
+        </resources>
+    </route>
+
+    <!-- BRAND -->
+    <route url="/V1/shopByBrandBrand/:brandId" method="GET">
+        <service class="Magezon\ShopByBrand\Api\BrandRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::brand"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandBrand/search" method="GET">
+        <service class="Magezon\ShopByBrand\Api\BrandRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::brand"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandBrand" method="POST">
+        <service class="Magezon\ShopByBrand\Api\BrandRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::brand"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandBrand/:id" method="PUT">
+        <service class="Magezon\ShopByBrand\Api\BrandRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::brand"/>
+        </resources>
+    </route>
+    <route url="/V1/shopByBrandBrand/:brandId" method="DELETE">
+        <service class="Magezon\ShopByBrand\Api\BrandRepositoryInterface" method="deleteById"/>
+        <resources>
+            <resource ref="Magezon_ShopByBrand::brand"/>
+        </resources>
+    </route>
+</routes>

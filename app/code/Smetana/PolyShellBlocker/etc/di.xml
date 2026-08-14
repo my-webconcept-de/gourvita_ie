@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Model\Webapi\Product\Option\Type\File\Processor">
+        <plugin name="smetana_polyshell_blocker_webapi_file_processor"
+                type="Smetana\PolyShellBlocker\Plugin\Webapi\File\ProcessorPlugin"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\Catalog\Model\Product\Option\Type\File\ValidatorFile">
+        <plugin name="smetana_polyshell_blocker_validator_file"
+                type="Smetana\PolyShellBlocker\Plugin\Catalog\Product\Option\Type\File\ValidatorFilePlugin"
+                sortOrder="10"/>
+    </type>
+</config>

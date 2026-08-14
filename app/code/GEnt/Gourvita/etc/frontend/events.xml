@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="checkout_cart_product_add_after">
+        <observer name="gent_addtocart" instance="GEnt\Gourvita\Observer\AddToCart" />
+    </event>
+    <event name="catalog_product_type_prepare_full_options">
+        <observer name="gent_addtocart_option" instance="GEnt\Gourvita\Observer\AddToCartOption" />
+    </event>
+    <event name="sales_quote_remove_item">
+        <observer name="gent_updatecart" instance="GEnt\Gourvita\Observer\UpdateCart" />
+    </event>
+    <event name="checkout_cart_update_items_after">
+   	    <observer name="gent_anowave" instance="GEnt\Gourvita\Observer\Update\Items\After" />
+   	</event>
+</config>

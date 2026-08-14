@@ -1,0 +1,26 @@
+{
+    "amasty_methods_payment": {
+        "column": {
+            "entity_id": true,
+            "website_id": true,
+            "method": true,
+            "group_ids": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "AMASTY_METHODS_PAYMENT_WS_ID_STORE_WS_WS_ID": true
+        }
+    },
+    "amasty_methods_shipping": {
+        "column": {
+            "entity_id": true,
+            "website_id": true,
+            "method": true,
+            "group_ids": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "AMASTY_METHODS_SHPP_WS_ID_STORE_WS_WS_ID": true
+        }
+    }
+}

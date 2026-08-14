@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Magezon
+ *
+ * This source file is subject to the Magezon Software License, which is available at https://www.magezon.com/license/.
+ * Do not edit or add to this file if you wish to upgrade the to newer versions in the future.
+ * If you wish to customize this module for your needs.
+ * Please refer to https://www.magezon.com for more information.
+ *
+ * @category  Magezon
+ * @package   Magezon_ShopByBrand
+ * @copyright Copyright (C) 2018 Magezon (https://www.magezon.com)
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="shopbybrand_brand_list" class="Magezon\ShopByBrand\Block\ListBrand">
+        <label translate="true">ShopByBrand Brand List</label>
+        <description translate="true"></description>
+        <parameters>
+            <parameter name="title" xsi:type="text" visible="true">
+                <label translate="true">Title</label>
+            </parameter>
+            <parameter name="custom_class" xsi:type="text" visible="true">
+                <label translate="true">Custom Class</label>
+            </parameter>
+            <parameter name="categories" xsi:type="multiselect" visible="true" source_model="Magezon\ShopByBrand\Model\Brand\Attribute\Source\Category">
+                <label translate="true">Categories</label>
+            </parameter>
+            <parameter name="brand_ids" xsi:type="text" visible="true">
+                <label translate="true">Brand IDs</label>
+                <description translate="true">Brand Ids which you want to show. Example: 1, 5, 8, 10,etc</description>
+            </parameter>
+            <parameter name="featurebrand" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Featured Brand</label>
+            </parameter>
+            <parameter name="order_by" xsi:type="select" visible="true" source_model="Magezon\ShopByBrand\Model\Config\Source\SortBy">
+                <label translate="true">Order By</label>
+            </parameter>
+            <parameter name="limit" xsi:type="text" visible="true">
+                <label translate="true">Number of Brands to Display</label>
+                <value>12</value>
+            </parameter>
+            <parameter name="brand_settings" xsi:type="conditions" visible="true" class="Magezon\Core\Block\Adminhtml\Widget\Field\Heading">
+                <label translate="true">Brand Settings</label>
+            </parameter>
+            <parameter name="show_product_count" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Show Number of Products</label>
+            </parameter>
+            <parameter name="hide_without_product" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Hide Brands Without Products</label>
+            </parameter>
+            <parameter name="logo_width" xsi:type="text" visible="true">
+                <label translate="true">Logo Width</label>
+            </parameter>
+            <parameter name="logo_height" xsi:type="text" visible="true">
+                <label translate="true">Logo Height</label>
+            </parameter>
+            <parameter name="show_name" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Show Name</label>
+            </parameter>
+            <parameter name="show_short_description" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Show Short Description</label>
+            </parameter>
+            <parameter name="owlcarousel_settings" xsi:type="conditions" visible="true" class="Magezon\Core\Block\Adminhtml\Widget\Field\Heading">
+                <label translate="true">OwlCarousel Settings</label>
+            </parameter>
+            <parameter name="items_per_column" xsi:type="text" visible="true">
+                <label translate="true">Items per Column</label>
+                <value>1</value>
+            </parameter>
+            <parameter name="owl_item_320" xsi:type="text" visible="true">
+                <label translate="true">Custom, iPhone Retina(>320px)</label>
+                <value>1</value>
+            </parameter>
+            <parameter name="owl_item_480" xsi:type="text" visible="true">
+                <label translate="true">Extra Small Devices, Phones(>480px)</label>
+                <value>2</value>
+            </parameter>
+            <parameter name="owl_item_768" xsi:type="text" visible="true">
+                <label translate="true">Small Devices, Tablets(>768px)</label>
+                <value>3</value>
+            </parameter>
+            <parameter name="owl_item_992" xsi:type="text" visible="true">
+                <label translate="true">Medium Devices, Desktops(>992px)</label>
+                <value>4</value>
+            </parameter>
+            <parameter name="owl_item_1200" xsi:type="text" visible="true">
+                <label translate="true">Large Devices, Wide Screens(>1200px)</label>
+                <value>5</value>
+            </parameter>
+            <parameter name="owl_autoplay" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Auto Play</label>
+            </parameter>
+            <parameter name="owl_autoplay_hover_pause" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Auto Play Hover Pause</label>
+                <depends>
+                    <parameter name="owl_autoplay" value="1" />
+                </depends>
+            </parameter>
+            <parameter name="owl_autoplay_timeout" xsi:type="text" visible="true">
+                <label translate="true">Auto Play Timeout</label>
+                <depends>
+                    <parameter name="owl_autoplay" value="1" />
+                </depends>
+                <value>5000</value>
+            </parameter>
+            <parameter name="owl_nav" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Next/Prev Buttons</label>
+            </parameter>
+            <parameter name="owl_dots" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Dots Navigation</label>
+            </parameter>
+            <parameter name="owl_lazyload" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Lazy Load</label>
+            </parameter>
+            <parameter name="owl_rtl" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Right To Left</label>
+            </parameter>
+            <parameter name="owl_loop" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Loop</label>
+            </parameter>
+            <parameter name="owl_margin" xsi:type="text" visible="true">
+                <label translate="true">Margin</label>
+            </parameter>
+            <parameter name="owl_mousedrag" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Mouse Drag</label>
+            </parameter>
+            <parameter name="owl_touchdrag" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Touch Drag</label>
+            </parameter>
+            <parameter name="owl_pulldrag" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Pull Drag</label>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

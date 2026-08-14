@@ -1,0 +1,35 @@
+<?php
+/**
+ * This file is part of something not seen so far
+ * (c) Michael Grüner <info@gruener-entwickler.de>
+ * All rights reserved
+ *
+ * Reuse or modification of this source code is allowed
+ * without written permission from the author
+ *
+ * @category   GEnt
+ * @package    GEnt_Gourvita
+ * @copyright  Copyright (c) 2021 Michael Grüner (https://gruener-entwickler.de)
+ * @author     Michael Grüner <info@gruener-entwickler.de>
+ */
+/** @var \GEnt\Gourvita\Block\Catalog\Feinkost $block */
+
+$_helper = $this->helper('Magento\Catalog\Helper\Output');
+$_product = $block->getProduct();
+$_code = $block->getAtCode();
+$_attributeValue = $_product->getData('feinkostpaket_beschreibung');
+$_attributeAddAttribute = $block->getAddAttribute();
+?>
+
+<?php if ($_attributeValue): ?>
+    <div class="product attribute feinkost">
+        <div class="value" <?= /* @escapeNotVerified */ $_attributeAddAttribute ?>><?= /* @escapeNotVerified */ $_attributeValue ?></div>
+    </div>
+<?php endif; ?>
+
+<?php if ($feinkostBilder = $block->getFeinkostBilder()): ?>
+    <div class="feinkost-pictures">
+        <?= $feinkostBilder ?>
+    </div>
+<?php endif; ?>
+

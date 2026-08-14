@@ -1,0 +1,158 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+?>
+<?php /* @var $block \Magento\Catalog\Block\Product\View\Options\Type\Text */ ?>
+<?php
+$_option = $block->getOption();
+$class = ($_option->getIsRequire()) ? ' required' : '';
+$_gentHelper = $this->helper('GEnt\Gourvita\Helper\Data');
+$isWunschtext = $_gentHelper->isWunschtext($block->getProduct());
+?>
+
+<div class="field<?php if ($_option->getType() == \Magento\Catalog\Api\Data\ProductCustomOptionInterface::OPTION_TYPE_AREA) {
+    echo ' textarea';
+} ?><?= /* @escapeNotVerified */ $class ?>">
+    <?php if (!$isWunschtext): ?>
+        <label class="label" for="options_<?= /* @escapeNotVerified */ $_option->getId() ?>_text">
+            <span><?= $block->escapeHtml($_option->getTitle()) ?></span>
+            <?= /* @escapeNotVerified */ $block->getFormattedPrice() ?>
+        </label>
+    <?php endif; ?>
+
+    <div class="control">
+        <?php if ($_option->getType() == \Magento\Catalog\Api\Data\ProductCustomOptionInterface::OPTION_TYPE_FIELD): ?>
+            <?php $_textValidate = null;
+            if ($_option->getIsRequire()) {
+                $_textValidate['required'] = true;
+            }
+            if ($_option->getMaxCharacters()) {
+                $_textValidate['maxlength'] = $_option->getMaxCharacters();
+            }
+            $_textValidate['validate-no-utf8mb4-characters'] = true;
+            ?>
+
+                <input type="text"
+                       id="options_<?= /* @escapeNotVerified */ $_option->getId() ?>_text"
+                       class="input-text product-custom-option"
+                       <?php if (!empty($_textValidate)) {?>
+                       data-validate="<?= $block->escapeHtml(json_encode($_textValidate)) ?>"
+                       <?php } ?>
+                       name="options[<?= /* @escapeNotVerified */ $_option->getId() ?>]"
+                       data-selector="options[<?= /* @escapeNotVerified */ $_option->getId() ?>]"
+                       value="<?= $block->escapeHtml($block->getDefaultValue()) ?>"
+                        style="<?= $isWunschtext ? 'visibility: hidden; height: 0;' : '' ?>"
+                />
+
+            <?php if ($isWunschtext): ?>
+
+                <?php // wenn chockey button zum konfigurieren/ändern einblenden ?>
+                <button type="button" id="chockeyboard-configure" name="configure" data-mfp-src="#chockeyboard-popup"><?= __('Schokotelegramm schreiben') ?></button>
+                <div id="chockeyboard-popup" class="chockeyboard-popup popup-content mfp-hide" style="">
+                    <h1><?= __('Schokotelegramm') ?></h1>
+                    <span class="chockeyboard-small-desc"><?= __('Schreiben Sie mit Ihrer Tastatur den Wunschtext. Sie können ihn auch mit unten dargestellten Sonderzeichen anreichern.') ?></span>
+                    <div class="chockeyboard chockeyboard-container">
+                        <div class="chockeyboard-table-container">
+                            <table class="chockeyboard-table chockeyboard-table-full">
+                                <tbody>
+                                <tr>
+                                    <td class="letter letter-01W active-letter"></td>
+                                    <td class="letter letter-01W"></td>
+                                    <td class="letter letter-01W"></td>
+                                    <td class="letter letter-01W"></td>
+                                    <td class="letter letter-01W"></td>
+                                    <td class="letter letter-01W"></td>
+                                    <td class="letter letter-01W"></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="chockeyboard-extras">
+                            <div class="extra-letter letter letter-021M"></div>
+                            <div class="extra-letter letter letter-022M"></div>
+                            <div class="extra-letter letter letter-023M"></div>
+                            <div class="extra-letter letter letter-01M"></div>
+                            <div class="extra-letter letter letter-02M"></div>
+                            <div class="extra-letter letter letter-03M"></div>
+                            <div class="extra-letter letter letter-04M"></div>
+                            <div class="extra-letter letter letter-05M"></div>
+                            <div class="extra-letter letter letter-06M"></div>
+                            <div class="extra-letter letter letter-07M"></div>
+                            <div class="extra-letter letter letter-08M"></div>
+                            <div class="extra-letter letter letter-09M"></div>
+                            <div class="extra-letter letter letter-010M"></div>
+                            <div class="extra-letter letter letter-011M"></div>
+                            <div class="extra-letter letter letter-012M"></div>
+                            <div class="extra-letter letter letter-013M"></div>
+                            <div class="extra-letter letter letter-014M"></div>
+                            <div class="extra-letter letter letter-015M"></div>
+                            <div class="extra-letter letter letter-016M"></div>
+                            <div class="extra-letter letter letter-017M"></div>
+                            <div class="extra-letter letter letter-018M"></div>
+                            <div class="extra-letter letter letter-019M"></div>
+                            <div class="extra-letter letter letter-020M"></div>
+                        </div>
+                    </div>
+                    <div class="control">
+                        <div id="choc_qtycontrols_decrease" class="qtycontrols decrease">-</div>
+                        <input type="number" name="qty" id="choc_qty" title="<?= __('Qty') ?>" class="input-text qty" value="1" min="1" max=""/>
+                        <div id="choc_qtycontrols_increase" class="qtycontrols increase">+</div>
+                    </div>
+                    <button type="button" class="primary button" id="chockeyboard-update"><?= __('Add to Cart') ?></button>
+                </div>
+                <script type="text/x-magento-init">
+                    {
+                        "*": {
+                            "js/choc_config": {"maxchars":<?= (intval($_option->getMaxCharacters()) - 100) ?>}
+                        }
+                    }
+                </script>
+
+            <?php endif; ?>
+
+        <?php elseif ($_option->getType() == \Magento\Catalog\Api\Data\ProductCustomOptionInterface::OPTION_TYPE_AREA): ?>
+            <?php $_textAreaValidate = null;
+            if ($_option->getIsRequire()) {
+                $_textAreaValidate['required'] = true;
+            }
+            if ($_option->getMaxCharacters()) {
+                $_textAreaValidate['maxlength'] = $_option->getMaxCharacters();
+            }
+            $_textAreaValidate['validate-no-utf8mb4-characters'] = true;
+            ?>
+            <textarea id="options_<?= /* @escapeNotVerified */ $_option->getId() ?>_text"
+                      class="product-custom-option"
+                    <?php if (!empty($_textAreaValidate)) {?>
+                        data-validate="<?= $block->escapeHtml(json_encode($_textAreaValidate)) ?>"
+                    <?php } ?>
+                      name="options[<?= /* @escapeNotVerified */ $_option->getId() ?>]"
+                      data-selector="options[<?= /* @escapeNotVerified */ $_option->getId() ?>]"
+                      rows="5"
+                      cols="25"><?= $block->escapeHtml($block->getDefaultValue()) ?></textarea>
+        <?php endif; ?>
+        <?php if ($_option->getMaxCharacters() AND !$isWunschtext): ?>
+            <p class="note note_<?= /* @escapeNotVerified */ $_option->getId() ?>">
+                <?= /* @escapeNotVerified */ __('Maximum %1 characters', $_option->getMaxCharacters()) ?>
+                <span class="character-counter no-display"></span>
+            </p>
+        <?php endif; ?>
+    </div>
+    <?php if ($_option->getMaxCharacters()): ?>
+        <script type="text/x-magento-init">
+        {
+            "[data-selector='options[<?= /* @escapeNotVerified */ $_option->getId() ?>]']": {
+                "Magento_Catalog/js/product/remaining-characters": {
+                    "maxLength":  "<?= /* @escapeNotVerified */ $_option->getMaxCharacters() ?>",
+                    "noteSelector": ".note_<?= /* @escapeNotVerified */ $_option->getId() ?>",
+                    "counterSelector": ".note_<?= /* @escapeNotVerified */ $_option->getId() ?> .character-counter"
+                }
+            }
+        }
+    </script>
+    <?php endif; ?>
+</div>
