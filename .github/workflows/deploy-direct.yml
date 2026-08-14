@@ -1,0 +1,347 @@
+name: Deploy Magento 2 (staging/production) - Direct Upload
+
+on:
+  push:
+    branches:
+      - staging
+      - production
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch oder Tag zum Deployen (z.B. main, staging, v1.0.0)
+        required: false
+        default: ''
+        type: string
+      target:
+        description: Target environment (override)
+        required: true
+        default: Staging
+        type: choice
+        options:
+          - Staging
+          - Production
+      staging_deploy_mode:
+        description: Nur bei Target Staging – m2-deploy-staging.sh (dev = Theme gv + developer, prod = alle Themes + production)
+        required: false
+        default: prod
+        type: choice
+        options:
+          - prod
+          - dev
+      production_deploy_mode:
+        description: Nur bei Target Production – m2-deploy-production.sh (dev = nur Theme gv + developer, prod = alle Themes + production)
+        required: false
+        default: prod
+        type: choice
+        options:
+          - prod
+          - dev
+
+concurrency:
+  group: magento2-direct-${{ github.event.inputs.target || (github.ref_name == 'staging' && 'Staging' || 'Production') }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      target: ${{ steps.pick.outputs.target }}
+      short: ${{ steps.pick.outputs.short }}
+      ref: ${{ steps.pick.outputs.ref }}
+    steps:
+      - id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.target }}" ]; then
+            echo "target=${{ github.event.inputs.target }}" >> $GITHUB_OUTPUT
+          else
+            if [ "${{ github.ref_name }}" = "staging" ]; then
+              echo "target=Staging" >> $GITHUB_OUTPUT
+            else
+              echo "target=Production" >> $GITHUB_OUTPUT
+            fi
+          fi
+
+          if [ -n "${{ github.event.inputs.branch }}" ]; then
+            echo "ref=${{ github.event.inputs.branch }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            echo "ref=${{ github.event.release.tag_name }}" >> $GITHUB_OUTPUT
+          else
+            echo "ref=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+          fi
+
+          if [ "$(grep '^target=' "$GITHUB_OUTPUT" | cut -d= -f2)" = "Staging" ]; then
+            echo "short=staging" >> $GITHUB_OUTPUT
+          else
+            echo "short=production" >> $GITHUB_OUTPUT
+          fi
+
+          echo "Deploying ref: $(grep '^ref=' "$GITHUB_OUTPUT" | cut -d= -f2)"
+          echo "Target environment: $(grep '^target=' "$GITHUB_OUTPUT" | cut -d= -f2)"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: ${{ needs.plan.outputs.target }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.ref }}
+          fetch-depth: 0
+
+      # Magento 2.4.5 (magento/framework 103.0.5) verlangt php ~7.4.0||~8.1.0 –
+      # mit 8.2 bricht composer install ab. Serverseitig ebenfalls PHP 8.1 nutzen.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          coverage: none
+          tools: composer
+
+      - name: Setup Composer auth
+        env:
+          COMPOSER_AUTH_JSON: ${{ vars.COMPOSER_AUTH }}
+        run: |
+          mkdir -p ~/.composer
+          if [ -z "${COMPOSER_AUTH_JSON}" ]; then
+            echo "::error::Variable COMPOSER_AUTH ist nicht gesetzt (repo.magento.com + private Repos)."
+            exit 1
+          fi
+          echo "$COMPOSER_AUTH_JSON" > ~/.composer/auth.json
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      # Nur Composer-Download-Cache — vendor NICHT cachen: bei Lock-Änderungen sonst
+      # gemischter alter vendor + composer install → ZipDownloader "aborted by another package operation".
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-files-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-files-
+
+      - name: Install Composer dependencies
+        run: |
+          rm -rf vendor
+          composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-interaction
+
+      - name: Apply ece-patches
+        run: |
+          if [ -x "./vendor/bin/ece-patches" ]; then
+            ./vendor/bin/ece-patches apply || echo "WARN: ece-patches apply exited with non-zero status"
+          else
+            echo "INFO: ece-patches binary not found, skipping"
+          fi
+
+      - name: Test DI compile
+        if: needs.plan.outputs.short == 'production'
+        run: |
+          php -d memory_limit=-1 bin/magento setup:di:compile -n
+          echo "✓ DI compile test successful"
+
+      - name: Create deploy artifact
+        run: |
+          mkdir -p artifact
+          shopt -s dotglob
+          for item in *; do
+            if [ "$item" != "artifact" ]; then
+              cp -R "$item" artifact/
+            fi
+          done
+
+          if [ -f m2-deploy-staging.sh ]; then
+            cp m2-deploy-staging.sh artifact/m2-deploy-staging.sh
+            chmod +x artifact/m2-deploy-staging.sh
+            echo "✓ m2-deploy-staging.sh copied to artifact root"
+          fi
+
+          if [ -f m2-build-staging.sh ]; then
+            cp m2-build-staging.sh artifact/m2-build-staging.sh
+            chmod +x artifact/m2-build-staging.sh
+            echo "✓ m2-build-staging.sh copied to artifact root"
+          fi
+
+          if [ -f m2-deploy-production.sh ]; then
+            cp m2-deploy-production.sh artifact/m2-deploy-production.sh
+            chmod +x artifact/m2-deploy-production.sh
+            echo "✓ m2-deploy-production.sh copied to artifact root"
+          fi
+
+          rm -rf artifact/generated
+
+          echo "Deploy scripts in artifact:"
+          ls -lh artifact/m2-deploy-*.sh 2>/dev/null || echo "⚠ No deploy scripts found (will use server scripts as fallback)"
+
+          echo "✓ Artifact created in artifact/"
+          du -sh artifact/
+
+      - name: Create compressed artifact (tar.gz)
+        run: |
+          tar czf artifact.tar.gz -C artifact .
+          ls -lh artifact.tar.gz
+
+      - name: Upload artifact directly to server (no GitHub Artifacts)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ vars.SSH_HOST }}
+          username: ${{ vars.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
+          port: 22
+          source: "artifact.tar.gz"
+          target: /tmp/
+          rm: false
+          overwrite: true
+
+      - name: Extract artifact on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ vars.SSH_HOST }}
+          username: ${{ vars.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
+          port: 22
+          script: |
+            ARTIFACT_DIR="/tmp/m2-artifact-${{ needs.plan.outputs.short }}/artifact"
+            rm -rf "$ARTIFACT_DIR"
+            mkdir -p "$ARTIFACT_DIR"
+            tar xzf /tmp/artifact.tar.gz -C "$ARTIFACT_DIR"
+            rm -f /tmp/artifact.tar.gz
+            echo "✓ Artifact extracted to $ARTIFACT_DIR"
+            ls -lh "$ARTIFACT_DIR" | head -20
+
+  deploy:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: ${{ needs.plan.outputs.target }}
+    steps:
+      - name: Copy and run deploy script on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ vars.SSH_HOST }}
+          username: ${{ vars.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
+          port: 22
+          # Standard 10m reicht für setup:static-content:deploy (viele Themes) nicht
+          command_timeout: 40m
+          script: |
+            # Magento-Root (ohne /pub). Plesk-DocumentRoot = APP_PATH/pub -> current/pub
+            # Reihenfolge: Environment APP_PATH, dann APP_PATH_STAGING/PRODUCTION, dann Default
+            STAGING_DEFAULT="/var/www/vhosts/ie.gourvita.com/staging"
+            PROD_DEFAULT="/var/www/vhosts/ie.gourvita.com/production"
+            if [ "${{ needs.plan.outputs.short }}" = "staging" ]; then
+              export APP_PATH="${{ vars.APP_PATH }}"
+              if [ -z "$APP_PATH" ]; then
+                export APP_PATH="${{ vars.APP_PATH_STAGING }}"
+              fi
+              export APP_PATH="${APP_PATH:-$STAGING_DEFAULT}"
+            else
+              export APP_PATH="${{ vars.APP_PATH }}"
+              if [ -z "$APP_PATH" ]; then
+                export APP_PATH="${{ vars.APP_PATH_PRODUCTION }}"
+              fi
+              export APP_PATH="${APP_PATH:-$PROD_DEFAULT}"
+            fi
+
+            export PHP_CLI="${{ vars.PHP_CLI }}"
+            export PHP_CLI="${PHP_CLI:-/opt/plesk/php/8.1/bin/php}"
+            export COMPOSER_BIN="${{ vars.COMPOSER_BIN }}"
+            export COMPOSER_BIN="${COMPOSER_BIN:-/usr/local/psa/var/modules/composer/composer.phar}"
+
+            export ARTIFACT_DIR="/tmp/m2-artifact-${{ needs.plan.outputs.short }}/artifact"
+            DEPLOY_SCRIPT_SOURCE="$ARTIFACT_DIR/m2-deploy-${{ needs.plan.outputs.short }}.sh"
+            DEPLOY_SCRIPT_TARGET="$APP_PATH/m2-deploy-${{ needs.plan.outputs.short }}.sh"
+            BUILD_SCRIPT_SOURCE="$ARTIFACT_DIR/m2-build-staging.sh"
+            BUILD_SCRIPT_TARGET="$APP_PATH/m2-build-staging.sh"
+
+            if [ -f "$DEPLOY_SCRIPT_SOURCE" ]; then
+              echo "Copying deploy script from artifact to $DEPLOY_SCRIPT_TARGET"
+              cp "$DEPLOY_SCRIPT_SOURCE" "$DEPLOY_SCRIPT_TARGET"
+              chmod +x "$DEPLOY_SCRIPT_TARGET"
+              echo "✓ Script copied and made executable"
+            else
+              echo "⚠ WARNING: Deploy script not found in artifact: $DEPLOY_SCRIPT_SOURCE"
+              if [ -f "$DEPLOY_SCRIPT_TARGET" ]; then
+                echo "Using existing server script: $DEPLOY_SCRIPT_TARGET"
+                chmod +x "$DEPLOY_SCRIPT_TARGET"
+              else
+                echo "❌ ERROR: No deploy script found (neither in artifact nor on server)"
+                exit 1
+              fi
+            fi
+
+            if [ -f "$BUILD_SCRIPT_SOURCE" ]; then
+              cp "$BUILD_SCRIPT_SOURCE" "$BUILD_SCRIPT_TARGET"
+              chmod +x "$BUILD_SCRIPT_TARGET"
+              echo "✓ m2-build-staging.sh copied to $BUILD_SCRIPT_TARGET"
+            fi
+
+            if [ "${{ needs.plan.outputs.short }}" = "staging" ]; then
+              export STAGING_DEPLOY_MODE=prod
+              if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+                export STAGING_DEPLOY_MODE="${{ github.event.inputs.staging_deploy_mode }}"
+              else
+                echo "Push/Release: STAGING_DEPLOY_MODE aus Repo-Variable (Settings → Variables), sonst prod"
+                export STAGING_DEPLOY_MODE="${{ vars.STAGING_DEPLOY_MODE }}"
+              fi
+              export STAGING_DEPLOY_MODE="${STAGING_DEPLOY_MODE:-prod}"
+              export STAGING_SKIP_BUILD="${{ vars.STAGING_SKIP_BUILD }}"
+              export STAGING_SKIP_BUILD="${STAGING_SKIP_BUILD:-0}"
+              echo "Staging-Deploy-Modus: STAGING_DEPLOY_MODE=$STAGING_DEPLOY_MODE"
+              echo "Staging-Skip-Build: STAGING_SKIP_BUILD=$STAGING_SKIP_BUILD"
+            else
+              export PRODUCTION_DEPLOY_MODE=prod
+              if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+                export PRODUCTION_DEPLOY_MODE="${{ github.event.inputs.production_deploy_mode }}"
+              else
+                echo "Push/Release: PRODUCTION_DEPLOY_MODE aus Repo-Variable (Settings → Variables), sonst prod"
+                export PRODUCTION_DEPLOY_MODE="${{ vars.PRODUCTION_DEPLOY_MODE }}"
+              fi
+              export PRODUCTION_DEPLOY_MODE="${PRODUCTION_DEPLOY_MODE:-prod}"
+              echo "Production-Deploy-Modus: PRODUCTION_DEPLOY_MODE=$PRODUCTION_DEPLOY_MODE"
+            fi
+
+            echo "Executing deploy script: $DEPLOY_SCRIPT_TARGET (APP_PATH=$APP_PATH)"
+            DEPLOY_ARGS=()
+            if [ "${{ needs.plan.outputs.short }}" = "staging" ] && [ "${STAGING_SKIP_BUILD:-0}" = "1" ]; then
+              DEPLOY_ARGS+=(--skip-build)
+            fi
+            if [ "${{ needs.plan.outputs.short }}" = "production" ]; then
+              if [ "${PRODUCTION_DEPLOY_MODE:-prod}" = "dev" ]; then
+                DEPLOY_ARGS+=(--dev)
+              else
+                DEPLOY_ARGS+=(--prod)
+              fi
+            fi
+            bash "$DEPLOY_SCRIPT_TARGET" "${DEPLOY_ARGS[@]}"
+
+      - name: Deployment summary
+        if: success()
+        run: |
+          echo "### Deployment erfolgreich" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Umgebung**: ${{ needs.plan.outputs.target }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ needs.plan.outputs.short }}" = "staging" ]; then
+            echo "- **Staging (m2-deploy)**: bei Push über Repo-Variable \`STAGING_DEPLOY_MODE\` (dev|prod); bei manuellem Run: Eingabe staging_deploy_mode" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- **Production (m2-deploy)**: bei Push über Repo-Variable \`PRODUCTION_DEPLOY_MODE\` (dev|prod); bei manuellem Run: Eingabe production_deploy_mode" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "- **Ref**: ${{ needs.plan.outputs.ref }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Commit**: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Server**: ${{ vars.SSH_HOST }}" >> $GITHUB_STEP_SUMMARY
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "### Deployment fehlgeschlagen" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Umgebung**: ${{ needs.plan.outputs.target }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Ref**: ${{ needs.plan.outputs.ref }}" >> $GITHUB_STEP_SUMMARY
+          echo "Siehe Logs oben." >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,17 @@
+RewriteEngine on
+RewriteCond %{REQUEST_URI} !^/pub/
+RewriteCond %{REQUEST_URI} !^/setup/
+RewriteCond %{REQUEST_URI} !^/update/
+RewriteCond %{REQUEST_URI} !^/dev/
+RewriteRule .* /pub/$0 [L]
+DirectoryIndex index.php
+
+# Optionaler Passwortschutz fuer Staging. Das Modul MyWebconcept_StagingGate ist in
+# diesem Projekt nicht installiert, daher Basic Auth. Zum Aktivieren die Datei nach
+# shared/.htaccess kopieren, .htpasswd anlegen und den Block einkommentieren.
+# Siehe deploy/STAGING-SERVER-STEPS.md, Abschnitt "Zugangssperre fuer Staging".
+#
+# AuthType Basic
+# AuthName "Staging"
+# AuthUserFile /var/www/vhosts/ie.gourvita.com/staging/shared/.htpasswd
+# Require valid-user
