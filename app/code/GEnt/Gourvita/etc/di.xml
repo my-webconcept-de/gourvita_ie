@@ -25,4 +25,6 @@
     <preference for="Magento\CatalogSearch\Model\Layer\Filter\Attribute" type="GEnt\Gourvita\Model\CatalogSearch\Layer\Filter\Attribute" />
     <preference for="Magento\Catalog\Model\Layer\Filter\Item\DataBuilder" type="GEnt\Gourvita\Model\Catalog\Layer\Filter\Item\DataBuilder" />
     <preference for="Magento\Search\Model\QueryFactory" type="GEnt\Gourvita\Model\Search\QueryFactory" />
+    <preference for="Magento\Framework\Setup\Declaration\Schema\Db\StatementAggregator"
+                type="GEnt\Gourvita\Setup\Declaration\Schema\Db\StatementAggregator"/>
 </config>
