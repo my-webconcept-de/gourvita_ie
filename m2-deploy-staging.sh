@@ -205,6 +205,11 @@ else { echo "OPcache nicht verfügbar\n"; }
 php_mage bin/magento maintenance:enable || true
 php_mage bin/magento cache:flush || true
 
+if [[ -f deploy/pre-upgrade-fixes.php ]]; then
+  echo "[INFO] Pre-upgrade DB-Fixes (Swissup checkoutfields 1071)"
+  php_mage deploy/pre-upgrade-fixes.php "$NEW_RELEASE"
+fi
+
 echo "[INFO] Maintenance an + DB-Upgrade"
 php_mage bin/magento setup:upgrade -n
 
