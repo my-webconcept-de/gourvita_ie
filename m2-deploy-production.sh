@@ -179,7 +179,7 @@ fi
 cd "$NEW_RELEASE"
 
 echo "[INFO] Composer install (no-dev)"
-$PHP_CLI -d memory_limit=-1 "$COMPOSER_BIN" install --no-progress
+$PHP_CLI -d memory_limit=-1 "$COMPOSER_BIN" install --no-dev --no-progress
 
 if [[ -x "./vendor/bin/ece-patches" ]]; then
   echo "[INFO] Wende ECE-Patches an"

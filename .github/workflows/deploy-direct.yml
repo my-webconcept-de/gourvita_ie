@@ -182,8 +182,8 @@ jobs:
 
       - name: Create compressed artifact (tar.gz)
         run: |
-          tar czf artifact.tar.gz -C artifact .
-          ls -lh artifact.tar.gz
+          tar czf "artifact-${{ github.run_id }}.tar.gz" -C artifact .
+          ls -lh "artifact-${{ github.run_id }}.tar.gz"
 
       - name: Upload artifact directly to server (no GitHub Artifacts)
         uses: appleboy/scp-action@v0.1.7
@@ -193,7 +193,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
           port: 22
-          source: "artifact.tar.gz"
+          source: "artifact-${{ github.run_id }}.tar.gz"
           target: /tmp/
           rm: false
           overwrite: true
@@ -207,13 +207,39 @@ jobs:
           passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
           port: 22
           script: |
-            ARTIFACT_DIR="/tmp/m2-artifact-${{ needs.plan.outputs.short }}/artifact"
-            rm -rf "$ARTIFACT_DIR"
+            set -euo pipefail
+
+            # Pro Run ein eigenes Verzeichnis: Reste eines früheren Laufs (ggf. mit
+            # fremdem Besitzer) können sonst nicht überschrieben werden und tar
+            # scheitert lautlos bei einzelnen Ordnern -> unvollständiges Release.
+            ARTIFACT_ROOT="/tmp/m2-artifact-${{ needs.plan.outputs.short }}-${{ github.run_id }}"
+            ARTIFACT_DIR="$ARTIFACT_ROOT/artifact"
+            TARBALL="/tmp/artifact-${{ github.run_id }}.tar.gz"
+
+            rm -rf "$ARTIFACT_ROOT" 2>/dev/null || true
+            if [ -e "$ARTIFACT_ROOT" ]; then
+              echo "ERROR: $ARTIFACT_ROOT liess sich nicht entfernen (fremder Besitzer?)"
+              ls -la "$ARTIFACT_ROOT"
+              exit 1
+            fi
+
             mkdir -p "$ARTIFACT_DIR"
-            tar xzf /tmp/artifact.tar.gz -C "$ARTIFACT_DIR"
-            rm -f /tmp/artifact.tar.gz
-            echo "✓ Artifact extracted to $ARTIFACT_DIR"
-            ls -lh "$ARTIFACT_DIR" | head -20
+            tar xzf "$TARBALL" -C "$ARTIFACT_DIR" --no-same-owner
+            rm -f "$TARBALL"
+
+            for required in vendor/autoload.php app/etc/config.php bin/magento; do
+              if [ ! -e "$ARTIFACT_DIR/$required" ]; then
+                echo "ERROR: $required fehlt im entpackten Artifact"
+                exit 1
+              fi
+            done
+
+            echo "Artifact entpackt nach $ARTIFACT_DIR"
+            du -sh "$ARTIFACT_DIR"
+
+            # Verwaiste Artefakte aelterer Laeufe aufraeumen (best effort)
+            find /tmp -maxdepth 1 -type d -name "m2-artifact-${{ needs.plan.outputs.short }}-*" \
+              ! -name "$(basename "$ARTIFACT_ROOT")" -mmin +720 -exec rm -rf {} + 2>/dev/null || true
 
   deploy:
     needs: [plan, build]
@@ -255,7 +281,12 @@ jobs:
             export COMPOSER_BIN="${{ vars.COMPOSER_BIN }}"
             export COMPOSER_BIN="${COMPOSER_BIN:-/usr/local/psa/var/modules/composer/composer.phar}"
 
-            export ARTIFACT_DIR="/tmp/m2-artifact-${{ needs.plan.outputs.short }}/artifact"
+            export ARTIFACT_DIR="/tmp/m2-artifact-${{ needs.plan.outputs.short }}-${{ github.run_id }}/artifact"
+
+            if [ ! -d "$ARTIFACT_DIR" ]; then
+              echo "❌ ERROR: Artifact-Verzeichnis fehlt: $ARTIFACT_DIR"
+              exit 1
+            fi
             DEPLOY_SCRIPT_SOURCE="$ARTIFACT_DIR/m2-deploy-${{ needs.plan.outputs.short }}.sh"
             DEPLOY_SCRIPT_TARGET="$APP_PATH/m2-deploy-${{ needs.plan.outputs.short }}.sh"
             BUILD_SCRIPT_SOURCE="$ARTIFACT_DIR/m2-build-staging.sh"
@@ -320,7 +351,16 @@ jobs:
                 DEPLOY_ARGS+=(--prod)
               fi
             fi
+            # Exit-Code sichern: ssh-action nimmt den Status des letzten Kommandos,
+            # sonst wuerde das Cleanup unten einen fehlgeschlagenen Deploy maskieren.
+            set +e
             bash "$DEPLOY_SCRIPT_TARGET" "${DEPLOY_ARGS[@]}"
+            DEPLOY_RC=$?
+            set -e
+
+            rm -rf "$(dirname "$ARTIFACT_DIR")" 2>/dev/null || true
+
+            exit $DEPLOY_RC
 
       - name: Deployment summary
         if: success()

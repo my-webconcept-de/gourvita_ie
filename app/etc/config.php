@@ -371,6 +371,7 @@ return [
         'Magezon_PageBuilderIconBox' => 1,
         'Magezon_PageBuilderPageableContainer' => 1,
         'MyWebconcept_Extend' => 1,
+        'MyWebconcept_DbCompat' => 1,
         'Magezon_ProductPageBuilder' => 1,
         'Magezon_ShopByBrand' => 1,
         'Magezon_UiBuilder' => 1,
